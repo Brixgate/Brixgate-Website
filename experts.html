@@ -14,7 +14,7 @@
    ============================================================ */
 :root{
   --g-navy:#021024; --g-card:#0D1C34; --g-steel:#1B3A5C;
-  --g-wine:#9A2335; --g-deep:#C4173A; --g-red:#FF294E; --g-orange:#FF5748;
+  --g-wine:#9A2335; --g-deep:#C4173A; --g-red:var(--red-ink); --g-orange:#FF5748;
 }
 body.ex{
   --ex-bg:#040B16; --ex-surface:#08111F; --ex-card:#0C1728;
@@ -540,7 +540,7 @@ html.ex-anim .ex-rise{ opacity:0; }
   /* ── Avatar: initials circle ── */
   function makeAvatar(name) {
     var av = document.createElement('div');
-    av.style.cssText = 'width:64px;height:64px;border-radius:50%;background:rgba(255,41,78,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.5rem;font-weight:800;color:rgba(255,41,78,0.8);';
+    av.style.cssText = 'width:64px;height:64px;border-radius:50%;background:rgba(255,41,78,0.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.5rem;font-weight:800;color:#A8001F;';
     av.textContent = (name || '?').charAt(0).toUpperCase();
     return av;
   }
@@ -629,7 +629,7 @@ html.ex-anim .ex-rise{ opacity:0; }
       liLink.href = e.linkedin_url;
       liLink.target = '_blank';
       liLink.rel = 'noopener noreferrer';
-      liLink.style.cssText = 'display:inline-flex;align-items:center;gap:7px;font-size:0.8rem;color:var(--red);font-weight:700;text-decoration:none;transition:opacity .2s;';
+      liLink.style.cssText = 'display:inline-flex;align-items:center;gap:7px;font-size:0.8rem;color:var(--red-ink);font-weight:700;text-decoration:none;transition:opacity .2s;';
       liLink.onmouseover = function() { this.style.opacity = '0.75'; };
       liLink.onmouseout  = function() { this.style.opacity = '1'; };
       var liSvg = document.createElementNS('http://www.w3.org/2000/svg','svg');

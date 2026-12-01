@@ -12,12 +12,12 @@
     .qf-question.qf-active { display: block; }
     .qf-options { display: flex; flex-direction: column; gap: 10px; }
     .qf-opt { padding: 14px 18px; border-radius: 10px; border: 1.5px solid var(--border-card); background: var(--bg-card); color: var(--muted); font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; line-height: 1.45; }
-    .qf-opt:hover { border-color: var(--red); color: var(--white); transform: translateX(4px); }
-    .qf-opt.qf-selected { border-color: var(--red); background: rgba(255,41,78,0.12); color: var(--white); }
+    .qf-opt:hover { border-color:var(--red-ink); color: var(--white); transform: translateX(4px); }
+    .qf-opt.qf-selected { border-color:var(--red-ink); background: rgba(255,41,78,0.12); color: var(--white); }
     .qf-progress-bar { height: 4px; background: var(--border-card); border-radius: 4px; margin-bottom: 28px; overflow: hidden; }
-    .qf-progress-fill { height: 100%; background: var(--red); border-radius: 4px; transition: width 0.35s ease; }
+    .qf-progress-fill { height: 100%; background:var(--red-fill); border-radius: 4px; transition: width 0.35s ease; }
     .qf-nav { display: flex; justify-content: flex-end; margin-top: 22px; }
-    .qf-next-btn { padding: 12px 28px; background: var(--red); color: #fff; border: none; border-radius: 8px; font-weight: 800; font-size: 0.9rem; cursor: pointer; opacity: 0.4; pointer-events: none; transition: opacity 0.2s; }
+    .qf-next-btn { padding: 12px 28px; background:var(--red-fill); color: #fff; border: none; border-radius: 8px; font-weight: 800; font-size: 0.9rem; cursor: pointer; opacity: 0.4; pointer-events: none; transition: opacity 0.2s; }
     .qf-next-btn.qf-enabled { opacity: 1; pointer-events: auto; }
     .qf-result { display: none; }
     .qf-result.qf-visible { display: block; }
@@ -99,9 +99,9 @@
     <div class="field-hero-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
       <div class="fade-up">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
-          <span style="background:rgba(255,41,78,0.15);color:var(--red);font-size:0.75rem;font-weight:800;padding:4px 14px;border-radius:50px;letter-spacing:.08em;text-transform:uppercase">Expert Practitioner Programme</span>
+          <span style="background:rgba(255,41,78,0.15);color:var(--red-ink);font-size:0.75rem;font-weight:800;padding:4px 14px;border-radius:50px;letter-spacing:.08em;text-transform:uppercase">Expert Practitioner Programme</span>
         </div>
-        <h1 style="font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:20px">AI in <span style="color:var(--red)">Cloud & DevOps</span></h1>
+        <h1 style="font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:20px">AI in <span style="color:var(--red-ink)">Cloud & DevOps</span></h1>
         <p style="font-size:1.2rem;color:var(--muted);line-height:1.4;margin-bottom:32px;max-width:530px">AI doesn't just accelerate your pipeline — it can run it. 4 live classes on embedding AI across CI/CD, observability, and incident response so your team ships faster and fixes less.</p>
         <!-- The hero price pill is gone. It advertised a tier that no longer
      exists (a flat self-enrolment fee) on a programme with no
@@ -114,7 +114,7 @@
         </div>
       </div>
       <div class="fade-in" style="background:var(--bg-card);border:1px solid var(--border-card);border-radius:20px;padding:36px 32px">
-        <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:16px">What AI Looks Like in Cloud / DevOps</div>
+        <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:16px">What AI Looks Like in Cloud / DevOps</div>
         <p style="font-size:1rem;color:var(--muted);line-height:1.7">When a DevOps engineer uses AI to auto-diagnose a failing deployment, right-size cloud spend in real time, and generate infrastructure-as-code from a plain English brief — that is AI native cloud operations.</p>
         <div style="margin-top:28px;padding-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center">
           <div><div style="font-size:1.6rem;font-weight:900;color:var(--white)">4</div><div style="font-size:0.72rem;color:var(--muted)">Week Sprint</div></div>
@@ -152,7 +152,7 @@
     <div style="max-width:800px;margin:0 auto">
       <div class="fade-up" style="text-align:center;margin-bottom:48px;max-width:750px;margin-left:auto;margin-right:auto">
         <div class="eyebrow-tag">Validate Your Skill Level</div>
-        <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;line-height:1.2;margin-bottom:16px">Where Are You on the<br /><span style="color:var(--red)">AI Readiness Spectrum in Cloud / DevOps?</span></h2>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;line-height:1.2;margin-bottom:16px">Where Are You on the<br /><span style="color:var(--red-ink)">AI Readiness Spectrum in Cloud / DevOps?</span></h2>
         <p style="font-size:1rem;color:var(--muted);max-width:520px;margin:0 auto;line-height:1.65">5 questions. 90 seconds.</p>
       </div>
       <div id="qf_devops_container" style="background:var(--bg-card);border:1.5px solid var(--border-card);border-radius:20px;padding:40px 36px;max-width:600px;margin:0 auto">
@@ -160,7 +160,7 @@
         
           <div class="qf-question" id="qf_devops_q0">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Pipeline Practice</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Pipeline Practice</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 1 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">How do you currently manage deployment pipelines and release quality in your engineering workflow?</p>
@@ -173,7 +173,7 @@
           </div>
           <div class="qf-question" id="qf_devops_q1">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Cloud Cost Management</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Cloud Cost Management</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 2 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">How do you currently manage and optimise cloud infrastructure costs?</p>
@@ -186,7 +186,7 @@
           </div>
           <div class="qf-question" id="qf_devops_q2">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">AI Tool Usage</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">AI Tool Usage</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 3 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">How do you currently use AI in your cloud or DevOps practice?</p>
@@ -199,7 +199,7 @@
           </div>
           <div class="qf-question" id="qf_devops_q3">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Incident Response</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Incident Response</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 4 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">How do you handle infrastructure incidents and outage diagnosis today?</p>
@@ -212,7 +212,7 @@
           </div>
           <div class="qf-question" id="qf_devops_q4">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Security & Compliance</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Security & Compliance</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 5 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">How do you approach security and compliance posture in your cloud infrastructure?</p>
@@ -228,7 +228,7 @@
           <div style="text-align:center;margin-bottom:28px">
             <span class="result-badge" id="qf_devops_badge">—</span>
             <h3 id="qf_devops_headline" style="font-size:1.5rem;font-weight:900;color:var(--white);line-height:1.3;margin-bottom:14px"></h3>
-            <div class="result-score-bar"><div class="result-score-fill" id="qf_devops_scorefill" style="width:0%;background:var(--red)"></div></div>
+            <div class="result-score-bar"><div class="result-score-fill" id="qf_devops_scorefill" style="width:0%;background:var(--red-fill)"></div></div>
             <p id="qf_devops_body" style="font-size:0.95rem;color:var(--muted);line-height:1.65;max-width:520px;margin:0 auto 28px"></p>
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
               <a href="apply.html?level=Professional" id="qf_devops_cta_link" class="btn btn-primary btn-lg">Apply Now</a>
@@ -246,7 +246,7 @@
 <section class="section-pad bg-white">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px" class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">What You Will Master</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">What You Will Master</div>
       <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;color:var(--bg-dark)">The Three AI Skills That Will Define<br />Your Edge in Cloud / DevOps</h2>
     </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
@@ -277,10 +277,10 @@
       <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900">How the Cloud / DevOps<br />Sprint Works</h2>
     </div>
     <div class="sprint-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
-      <div class="card fade-up" style="padding:28px 24px"><div style="font-size:1.8rem;margin-bottom:12px">🎯</div><div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px">Week 0</div><h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Field Assessment</h3><p style="font-size:0.82rem;color:var(--muted);line-height:1.55">Map your current AI maturity and identify the highest-leverage skills for your specific role in Cloud / DevOps.</p></div>
-      <div class="card fade-up" style="padding:28px 24px"><div style="font-size:1.8rem;margin-bottom:12px">👥</div><div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px">Week 1</div><h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Placed in Your Cohort</h3><p style="font-size:0.82rem;color:var(--muted);line-height:1.55">You join a small, curated cohort of Cloud / DevOps professionals — led by a verified Expert Practitioner who has deployed AI in your exact domain.</p></div>
-      <div class="card fade-up" style="padding:28px 24px"><div style="font-size:1.8rem;margin-bottom:12px">🚀</div><div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px">Weeks 2–4</div><h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Structured Sprint</h3><p style="font-size:0.82rem;color:var(--muted);line-height:1.55">Live sessions, applied projects, and peer accountability. Every session builds directly on your Cloud / DevOps context — not generic AI theory.</p></div>
-      <div class="card fade-up" style="padding:28px 24px"><div style="font-size:1.8rem;margin-bottom:12px">🏆</div><div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px">End of Sprint</div><h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Certification</h3><p style="font-size:0.82rem;color:var(--muted);line-height:1.55">Receive your Brixgate Expert Practitioner Certificate — field-verified, practitioner-assessed, and employer-ready in Cloud / DevOps.</p></div>
+      <div class="card fade-up" style="padding:28px 24px"><div style="font-size:1.8rem;margin-bottom:12px">🎯</div><div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:8px">Week 0</div><h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Field Assessment</h3><p style="font-size:0.82rem;color:var(--muted);line-height:1.55">Map your current AI maturity and identify the highest-leverage skills for your specific role in Cloud / DevOps.</p></div>
+      <div class="card fade-up" style="padding:28px 24px"><div style="font-size:1.8rem;margin-bottom:12px">👥</div><div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:8px">Week 1</div><h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Placed in Your Cohort</h3><p style="font-size:0.82rem;color:var(--muted);line-height:1.55">You join a small, curated cohort of Cloud / DevOps professionals — led by a verified Expert Practitioner who has deployed AI in your exact domain.</p></div>
+      <div class="card fade-up" style="padding:28px 24px"><div style="font-size:1.8rem;margin-bottom:12px">🚀</div><div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:8px">Weeks 2–4</div><h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Structured Sprint</h3><p style="font-size:0.82rem;color:var(--muted);line-height:1.55">Live sessions, applied projects, and peer accountability. Every session builds directly on your Cloud / DevOps context — not generic AI theory.</p></div>
+      <div class="card fade-up" style="padding:28px 24px"><div style="font-size:1.8rem;margin-bottom:12px">🏆</div><div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:8px">End of Sprint</div><h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Certification</h3><p style="font-size:0.82rem;color:var(--muted);line-height:1.55">Receive your Brixgate Expert Practitioner Certificate — field-verified, practitioner-assessed, and employer-ready in Cloud / DevOps.</p></div>
     </div>
   </div>
 </section>
@@ -290,15 +290,15 @@
   <div class="container">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center" class="fade-up">
       <div>
-        <div class="eyebrow-tag" style="color:var(--red)">Real Deliverables</div>
+        <div class="eyebrow-tag" style="color:var(--red-ink)">Real Deliverables</div>
         <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:900;color:var(--bg-dark);line-height:1.25;margin-bottom:20px">By the End of the Sprint, You Will Have Built Real Things.</h2>
         <p style="font-size:0.95rem;color:#4A5568;line-height:1.7;margin-bottom:28px">Not slide decks. Not theory. Applied tools, workflows, and frameworks that immediately improve how you work in Cloud / DevOps.</p>
         <a href="apply.html?level=Professional" class="btn btn-primary btn-lg">Apply Now</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:20px">
-        <div style="display:flex;align-items:flex-start;gap:14px"><span style="color:var(--red);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span><span style="font-size:0.92rem;color:var(--muted);line-height:1.5">An AI assisted CI/CD pipeline with intelligent quality gate and rollback logic</span></div><div style="display:flex;align-items:flex-start;gap:14px"><span style="color:var(--red);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span><span style="font-size:0.92rem;color:var(--muted);line-height:1.5">A cloud cost optimisation analysis using AI on your actual or sample spend data</span></div><div style="display:flex;align-items:flex-start;gap:14px"><span style="color:var(--red);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span><span style="font-size:0.92rem;color:var(--muted);line-height:1.5">A structured framework for using AI code generation in infrastructure safely</span></div>
+        <div style="display:flex;align-items:flex-start;gap:14px"><span style="color:var(--red-ink);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span><span style="font-size:0.92rem;color:var(--muted);line-height:1.5">An AI assisted CI/CD pipeline with intelligent quality gate and rollback logic</span></div><div style="display:flex;align-items:flex-start;gap:14px"><span style="color:var(--red-ink);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span><span style="font-size:0.92rem;color:var(--muted);line-height:1.5">A cloud cost optimisation analysis using AI on your actual or sample spend data</span></div><div style="display:flex;align-items:flex-start;gap:14px"><span style="color:var(--red-ink);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span><span style="font-size:0.92rem;color:var(--muted);line-height:1.5">A structured framework for using AI code generation in infrastructure safely</span></div>
         <div style="margin-top:8px;padding:20px;background:rgba(255,41,78,0.06);border:1.5px solid rgba(255,41,78,0.2);border-radius:12px">
-          <div style="font-size:0.78rem;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Plus</div>
+          <div style="font-size:0.78rem;font-weight:800;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Plus</div>
           <p style="font-size:0.88rem;color:#2E3A4A;line-height:1.5;margin:0">Brixgate Expert Practitioner Certificate — field-verified in Cloud / DevOps, practitioner-assessed, and recognised by employers across Africa and internationally.</p>
         </div>
       </div>
@@ -310,10 +310,10 @@
 <section class="section-pad bg-white">
   <div class="container">
     <div style="max-width:800px;margin:0 auto" class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Programme Curriculum</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Programme Curriculum</div>
       <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:900;color:var(--bg-dark);line-height:1.25;margin-bottom:12px">What You Will Cover</h2>
       <p style="font-size:0.92rem;color:#4A5568;line-height:1.7;margin-bottom:32px">Every week builds on the last — from foundations through to a deployed, practitioner-assessed capstone project.</p>
-      <details open style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024"><span><span style="font-size:0.72rem;font-weight:700;color:#FF294E;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 1</span>AI in DevOps & Platform Engineering</span><span style="font-size:1.1rem;color:#7A94A8">+</span></summary><div style="padding:0 24px 20px;background:#fff"><ul style="list-style:none;padding:0;margin:8px 0 0"><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>How AI is transforming CI/CD, observability, and platform reliability</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>LLMs for infrastructure-as-code generation and review</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Security implications of AI-generated code in production pipelines</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Evaluating AI DevOps tools against SRE and compliance standards</li></ul></div></details><details  style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024"><span><span style="font-size:0.72rem;font-weight:700;color:#FF294E;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 2</span>AI-Augmented CI/CD & Infrastructure</span><span style="font-size:1.1rem;color:#7A94A8">+</span></summary><div style="padding:0 24px 20px;background:#fff"><ul style="list-style:none;padding:0;margin:8px 0 0"><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>AI assisted pipeline configuration and optimisation</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Automated infrastructure-as-code generation with review gates</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>AI-powered code review and static analysis integration</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Building intelligent deployment approval and rollback workflows</li></ul></div></details><details  style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024"><span><span style="font-size:0.72rem;font-weight:700;color:#FF294E;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 3</span>Observability, Reliability & AIOps</span><span style="font-size:1.1rem;color:#7A94A8">+</span></summary><div style="padding:0 24px 20px;background:#fff"><ul style="list-style:none;padding:0;margin:8px 0 0"><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>AI assisted log analysis and anomaly detection at scale</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>AIOps for incident triage, root cause analysis, and resolution</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Automated runbook generation and SRE documentation</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Building a self-healing infrastructure alerting and response system</li></ul></div></details><details  style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024"><span><span style="font-size:0.72rem;font-weight:700;color:#FF294E;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 4</span>Capstone & Certification</span><span style="font-size:1.1rem;color:#7A94A8">+</span></summary><div style="padding:0 24px 20px;background:#fff"><ul style="list-style:none;padding:0;margin:8px 0 0"><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Capstone: deploy an AI-augmented DevOps or platform workflow</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Expert practitioner review and security audit</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Portfolio documentation — technically rigorous and platform-ready</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Brixgate Expert Practitioner Certificate — DevOps & Platform Engineering</li></ul></div></details>
+      <details open style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024"><span><span style="font-size:0.72rem;font-weight:700;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 1</span>AI in DevOps & Platform Engineering</span><span style="font-size:1.1rem;color:#7A94A8">+</span></summary><div style="padding:0 24px 20px;background:#fff"><ul style="list-style:none;padding:0;margin:8px 0 0"><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>How AI is transforming CI/CD, observability, and platform reliability</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>LLMs for infrastructure-as-code generation and review</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Security implications of AI-generated code in production pipelines</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Evaluating AI DevOps tools against SRE and compliance standards</li></ul></div></details><details  style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024"><span><span style="font-size:0.72rem;font-weight:700;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 2</span>AI-Augmented CI/CD & Infrastructure</span><span style="font-size:1.1rem;color:#7A94A8">+</span></summary><div style="padding:0 24px 20px;background:#fff"><ul style="list-style:none;padding:0;margin:8px 0 0"><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>AI assisted pipeline configuration and optimisation</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Automated infrastructure-as-code generation with review gates</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>AI-powered code review and static analysis integration</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Building intelligent deployment approval and rollback workflows</li></ul></div></details><details  style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024"><span><span style="font-size:0.72rem;font-weight:700;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 3</span>Observability, Reliability & AIOps</span><span style="font-size:1.1rem;color:#7A94A8">+</span></summary><div style="padding:0 24px 20px;background:#fff"><ul style="list-style:none;padding:0;margin:8px 0 0"><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>AI assisted log analysis and anomaly detection at scale</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>AIOps for incident triage, root cause analysis, and resolution</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Automated runbook generation and SRE documentation</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Building a self-healing infrastructure alerting and response system</li></ul></div></details><details  style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024"><span><span style="font-size:0.72rem;font-weight:700;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 4</span>Capstone & Certification</span><span style="font-size:1.1rem;color:#7A94A8">+</span></summary><div style="padding:0 24px 20px;background:#fff"><ul style="list-style:none;padding:0;margin:8px 0 0"><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Capstone: deploy an AI-augmented DevOps or platform workflow</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Expert practitioner review and security audit</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Portfolio documentation — technically rigorous and platform-ready</li><li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Brixgate Expert Practitioner Certificate — DevOps & Platform Engineering</li></ul></div></details>
     </div>
   </div>
 </section>
@@ -322,7 +322,7 @@
 <section class="section-pad bg-white">
   <div class="container">
     <div class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Tools &amp; Platforms</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Tools &amp; Platforms</div>
       <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark);margin-bottom:8px">Over 13+ AI Tools Used in This Sprint</h2>
       <p style="font-size:0.88rem;color:#4A5568;margin-bottom:28px">You will work hands-on with the tools that practitioners actually use in DevOps & Platform Engineering. Real stacks, not toy environments.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px"><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">GitHub Copilot</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">ChatGPT</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Cursor AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Terraform AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">AWS CodeWhisperer</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Dynatrace AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Datadog AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">PagerDuty AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Harness AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Pulumi AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Snyk AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Grafana ML</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Google Cloud Duet AI</div></div>
@@ -334,7 +334,7 @@
 <section class="section-pad bg-white">
   <div class="container">
     <div class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Programme Cohorts</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Programme Cohorts</div>
       <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark);margin-bottom:8px">Open Cohorts</h2>
       <p style="font-size:0.88rem;color:#4A5568;margin-bottom:28px">Cohort-based delivery means you learn alongside peers in your field and leave with a network, not just a certificate.</p>
       <div id="cohort-cards-container" style="display:flex;flex-wrap:wrap;gap:20px">
@@ -350,14 +350,14 @@
   <div class="container">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start" class="fade-up">
       <div>
-        <div class="eyebrow-tag" style="color:var(--red)">Who Is This For</div>
+        <div class="eyebrow-tag" style="color:var(--red-ink)">Who Is This For</div>
         <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark);margin-bottom:8px">Built for DevOps & Platform Engineering Professionals</h2>
         <p style="font-size:0.88rem;color:#4A5568;line-height:1.7;margin-bottom:28px">This programme is for practitioners, not beginners. If you are already working in DevOps & Platform Engineering and ready to operate at the level AI makes possible, this sprint is for you.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="padding:14px 20px;background:#EFF6FF;border-radius:10px;font-size:0.88rem;font-weight:700;color:#1D4ED8">DevOps Engineer</div><div style="padding:14px 20px;background:#FFF7ED;border-radius:10px;font-size:0.88rem;font-weight:700;color:#C2410C">Platform Engineer</div><div style="padding:14px 20px;background:#F0FFF4;border-radius:10px;font-size:0.88rem;font-weight:700;color:#15803D">SRE / Site Reliability Engineer</div><div style="padding:14px 20px;background:#FDF4FF;border-radius:10px;font-size:0.88rem;font-weight:700;color:#7E22CE">Cloud Architect</div><div style="padding:14px 20px;background:#FFF1F2;border-radius:10px;font-size:0.88rem;font-weight:700;color:#BE123C">Infrastructure Lead</div><div style="padding:14px 20px;background:#FFFBEB;border-radius:10px;font-size:0.88rem;font-weight:700;color:#B45309">Engineering Manager</div></div>
       </div>
       <div>
         <div style="font-size:0.75rem;font-weight:800;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px">Eligibility Criteria</div>
-        <ul style="list-style:none;padding:0;margin:0 0 28px"><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>DevOps, platform, or infrastructure professional with 2+ years of hands-on experience</li><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Familiarity with at least one CI/CD platform, cloud provider, or containerisation technology</li><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Readiness to integrate AI into live pipeline or infrastructure workflows</li></ul>
+        <ul style="list-style:none;padding:0;margin:0 0 28px"><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>DevOps, platform, or infrastructure professional with 2+ years of hands-on experience</li><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Familiarity with at least one CI/CD platform, cloud provider, or containerisation technology</li><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Readiness to integrate AI into live pipeline or infrastructure workflows</li></ul>
         <a href="apply.html?level=Professional" class="btn btn-primary btn-lg">Apply Now</a>
       </div>
     </div>
@@ -368,7 +368,7 @@
 <section class="section-pad bg-dark">
   <div class="container">
     <div class="fade-up" style="margin-bottom:36px">
-      <div class="eyebrow-tag" style="color:var(--red)">Your Practitioner</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Your Practitioner</div>
       <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900">Taught by Someone Who Has Done It</h2>
       <p style="font-size:0.88rem;color:var(--muted);margin-top:8px">Not a generalist trainer. A practitioner who has deployed AI in this exact field and will show you exactly how.</p>
     </div>
@@ -378,7 +378,7 @@
           <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#FF294E,#FF5748);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:14px">L</div>
           <div style="font-size:0.92rem;font-weight:800;color:#fff;margin-bottom:4px">Lanre Ogundimu</div>
           <div style="font-size:0.72rem;color:#7A94A8;line-height:1.5;margin-bottom:12px">Senior Practitioner, DevOps AI &amp; Platform Reliability</div>
-          <div style="font-size:0.72rem;font-weight:700;color:#FF294E">710+ live sessions</div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--red-ink)">710+ live sessions</div>
         </div>
         <div style="padding:36px 40px">
           <p style="font-size:0.9rem;color:var(--muted);line-height:1.75;margin-bottom:24px">Lanre is a platform engineer and SRE with 10 years building and running infrastructure for high-scale SaaS products across fintech and enterprise software in Nigeria and the UK. He has led AIOps adoption programmes and now helps DevOps professionals build AI-augmented workflows that reduce toil, accelerate delivery, and improve system reliability. Over 710 live sessions delivered.</p>
@@ -400,7 +400,7 @@
 <section class="section-pad bg-white">
   <div class="container">
     <div style="text-align:center;margin-bottom:36px" class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Alumni Reviews</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Alumni Reviews</div>
       <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark)">What Practitioners Say</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
@@ -428,7 +428,7 @@
   <div class="container">
     <div style="max-width:760px;margin:0 auto" class="fade-up">
       <div style="text-align:center;margin-bottom:32px">
-        <div class="eyebrow-tag" style="color:var(--red)">FAQ</div>
+        <div class="eyebrow-tag" style="color:var(--red-ink)">FAQ</div>
         <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark)">Common Questions</h2>
       </div>
       <details style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:18px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:700;font-size:0.92rem;color:#021024">Which cloud providers does the programme cover?<span style="font-size:1.1rem;color:#7A94A8;flex-shrink:0;margin-left:12px">+</span></summary><div style="padding:16px 24px 20px;background:#F9F8F7"><p style="font-size:0.88rem;color:#4A5568;line-height:1.75;margin:0">The core principles apply across AWS, GCP, Azure, and hybrid environments. Applied exercises use the platform most relevant to your current stack.</p></div></details>
@@ -443,7 +443,7 @@
 <section class="section-pad" style="background:#F6F4F2">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px" class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Why This Investment Pays Off</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Why This Investment Pays Off</div>
       <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;color:#021024;line-height:1.25">What This Sprint Actually Buys You</h2>
       <p style="font-size:0.95rem;color:#4A5568;max-width:600px;margin:16px auto 0;line-height:1.7">DevOps and platform engineers who build AI into their pipelines, observability, and incident response are leading engineering orgs — not maintaining them.</p>
     </div>
@@ -476,31 +476,31 @@
         <h3 style="font-size:1.2rem;font-weight:900;color:#021024;margin-bottom:28px">Everything Included. No Extras.</h3>
         <div style="display:flex;flex-direction:column;gap:16px">
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">8 Live Practitioner Sessions</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">2 sessions per week across 4 weeks — interactive, applied, no pre-recorded lectures.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Field Assessment Before You Start</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Know exactly where you are and what matters most for your specific DevOps & Platform Engineering role.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">All AI Tools &amp; Platform Access</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Every tool used in the sprint is provided. No additional subscriptions required.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Peer Cohort of DevOps & Platform Engineering Professionals</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Learn alongside practitioners solving the same problems you face — a network, not just a cohort.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Capstone Project &amp; Portfolio Artefact</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">A real AI-Augmented DevOps Toolkit — built during the sprint, reviewed by your practitioner, and yours to deploy.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Brixgate Expert Practitioner Certificate</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Verifiable digital credential, LinkedIn badge, and field-verified assessment — employer-ready in DevOps & Platform Engineering.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Lifetime Alumni Network Access</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Post-sprint access to the Brixgate Alumni community across all fields and cohorts.</div></div>
           </div>
         </div>
@@ -511,9 +511,9 @@
         <div style="background:#021024;border-radius:16px;padding:36px">
           <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#7A94A8;margin-bottom:16px">By the End of Week 4, You Will Have</div>
           <div style="display:flex;flex-direction:column;gap:14px">
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:#FF294E;font-size:1.1rem;line-height:1.3;flex-shrink:0">  </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Reduce pipeline build time by 40% with AI-identified optimisation opportunities</span></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:#FF294E;font-size:1.1rem;line-height:1.3;flex-shrink:0">  </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Build AI assisted incident triage that cuts MTTR from 45 minutes to under 8</span></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:#FF294E;font-size:1.1rem;line-height:1.3;flex-shrink:0">  </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Deploy AIOps log analysis that surfaces the right signal from terabytes of noise</span></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--red-ink);font-size:1.1rem;line-height:1.3;flex-shrink:0">  </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Reduce pipeline build time by 40% with AI-identified optimisation opportunities</span></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--red-ink);font-size:1.1rem;line-height:1.3;flex-shrink:0">  </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Build AI assisted incident triage that cuts MTTR from 45 minutes to under 8</span></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--red-ink);font-size:1.1rem;line-height:1.3;flex-shrink:0">  </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Deploy AIOps log analysis that surfaces the right signal from terabytes of noise</span></div>
           </div>
         </div>
 
@@ -533,7 +533,7 @@
               <div style="font-size:0.78rem;font-weight:800;color:#7A94A8;white-space:nowrap;margin-left:16px">₦500K–₦2M · No outcomes</div>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0">
-              <div><div style="font-size:0.82rem;font-weight:800;color:#FF294E">Brixgate Expert Practitioner Sprint</div><div style="font-size:0.75rem;color:#4A5568;margin-top:2px">Live. Built for your field. Led by practitioners. Real deliverable. Certified.</div></div>
+              <div><div style="font-size:0.82rem;font-weight:800;color:var(--red-ink)">Brixgate Expert Practitioner Sprint</div><div style="font-size:0.75rem;color:#4A5568;margin-top:2px">Live. Built for your field. Led by practitioners. Real deliverable. Certified.</div></div>
               <div style="font-size:0.78rem;font-weight:800;color:#021024;white-space:nowrap;margin-left:16px">Everything included</div>
             </div>
           </div>
@@ -559,13 +559,13 @@
 </section>
 
 <!-- CTA -->
-<section class="section-pad" style="background:var(--red);text-align:center">
+<section class="section-pad" style="background:var(--red-fill);text-align:center" data-on-red>
   <div class="container">
     <div class="fade-up">
       <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#fff;margin-bottom:16px">Ready to Become an AI Native<br />Cloud / DevOps Professional?</h2>
       <p style="font-size:1rem;color:rgba(255,255,255,0.82);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto">Seats are limited per cohort. Apply in under 2 minutes — no essays, no references required.</p>
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-        <a href="apply.html?level=Professional" class="btn btn-lg" style="background:#fff;color:var(--red);font-weight:900">Apply Now</a>
+        <a href="apply.html?level=Professional" class="btn btn-lg" style="background:#fff;color:var(--red-ink);font-weight:900">Apply Now</a>
         <a href="#quiz-field" class="btn btn-lg" style="background:transparent;border:2px solid rgba(255,255,255,0.5);color:#fff">Validate Your Level First</a>
       </div>
     </div>
@@ -826,7 +826,7 @@ function applyHref(extra) {
       if (!el) return;
       if (!visible.length) {
         var applyLink = applyHref();
-        el.innerHTML = '<p style="color:#7A94A8;font-size:0.9rem">No upcoming cohorts right now. <a href="' + applyLink + '" style="color:var(--red);font-weight:700">Register your interest</a> and we\'ll tell you the moment the next cohort opens.</p>';
+        el.innerHTML = '<p style="color:#7A94A8;font-size:0.9rem">No upcoming cohorts right now. <a href="' + applyLink + '" style="color:var(--red-ink);font-weight:700">Register your interest</a> and we\'ll tell you the moment the next cohort opens.</p>';
         return;
       }
       el.innerHTML = visible.map(renderCard).join('');
@@ -852,9 +852,9 @@ function applyHref(extra) {
     var ind  = plans.find(function(p) { return p.plan_type === 'INDIVIDUAL'; });
     var team = plans.find(function(p) { return p.plan_type === 'TEAM'; });
     var html = '';
-    if (ind)  html += '<div class="card fade-up" style="padding:32px 28px"><div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px">Individual</div><div style="font-size:2.2rem;font-weight:900;color:var(--white);margin-bottom:4px">' + priceSpans(ind.breakdowns) + '</div><div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Per person / programme</div><ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px"><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Full 4-week sprint</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Field assessment</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Expert-led cohort sessions</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Expert Practitioner Certificate</li></ul><a href="' + applyHref() + '" class="btn btn-outline" style="width:100%;justify-content:center;display:flex">Apply Now</a></div>';
-    if (team) html += '<div class="card fade-up" style="padding:32px 28px;border-color:var(--red);position:relative"><div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:4px 14px;border-radius:50px;white-space:nowrap">Most Popular</div><div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px">Team</div><div style="font-size:2.2rem;font-weight:900;color:var(--white);margin-bottom:4px">' + priceSpans(team.breakdowns) + '</div><div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Per seat / programme</div><ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px"><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Everything in Individual</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Organisation-aligned cohort</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Manager progress reporting</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Invoice billing available</li></ul><a href="' + applyHref('&type=team') + '" class="btn btn-primary" style="width:100%;justify-content:center;display:flex">Apply Now</a></div>';
-    html += '<div class="card fade-up" style="padding:32px 28px"><div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px">Corporate</div><div style="font-size:1.6rem;font-weight:900;color:var(--red);margin-bottom:4px">Custom Pricing</div><div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Tailored to your organisation</div><ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px"><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Everything in Teams tier</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Dedicated cohort manager</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Custom curriculum design</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Enterprise reporting</li></ul><a href="organisations.html#contact" class="btn btn-outline" style="width:100%;justify-content:center;display:flex">Contact Us</a></div>';
+    if (ind)  html += '<div class="card fade-up" style="padding:32px 28px"><div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px">Individual</div><div style="font-size:2.2rem;font-weight:900;color:var(--white);margin-bottom:4px">' + priceSpans(ind.breakdowns) + '</div><div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Per person / programme</div><ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px"><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Full 4-week sprint</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Field assessment</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Expert-led cohort sessions</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Expert Practitioner Certificate</li></ul><a href="' + applyHref() + '" class="btn btn-outline" style="width:100%;justify-content:center;display:flex">Apply Now</a></div>';
+    if (team) html += '<div class="card fade-up" style="padding:32px 28px;border-color:var(--red-ink);position:relative"><div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:4px 14px;border-radius:50px;white-space:nowrap">Most Popular</div><div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px">Team</div><div style="font-size:2.2rem;font-weight:900;color:var(--white);margin-bottom:4px">' + priceSpans(team.breakdowns) + '</div><div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Per seat / programme</div><ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px"><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Everything in Individual</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Organisation-aligned cohort</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Manager progress reporting</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Invoice billing available</li></ul><a href="' + applyHref('&type=team') + '" class="btn btn-primary" style="width:100%;justify-content:center;display:flex">Apply Now</a></div>';
+    html += '<div class="card fade-up" style="padding:32px 28px"><div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px">Corporate</div><div style="font-size:1.6rem;font-weight:900;color:var(--red-ink);margin-bottom:4px">Custom Pricing</div><div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Tailored to your organisation</div><ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px"><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Everything in Teams tier</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Dedicated cohort manager</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Custom curriculum design</li><li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Enterprise reporting</li></ul><a href="organisations.html#contact" class="btn btn-outline" style="width:100%;justify-content:center;display:flex">Contact Us</a></div>';
     el.innerHTML = html;
     el.querySelectorAll('.fade-up').forEach(function(el) { el.classList.add('visible'); });
   }

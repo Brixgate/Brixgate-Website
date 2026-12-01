@@ -15,7 +15,7 @@
    ============================================================ */
 :root{
   --g-navy:#021024; --g-card:#0D1C34; --g-steel:#1B3A5C;
-  --g-wine:#9A2335; --g-deep:#C4173A; --g-red:#FF294E; --g-orange:#FF5748;
+  --g-wine:#9A2335; --g-deep:#C4173A; --g-red:var(--red-ink); --g-orange:#FF5748;
 }
 body.pg{
   --pg-bg:#040B16;
@@ -764,7 +764,7 @@ html.pg-anim .pg-rise{ opacity:0; }
             </select>
           </div>
           <div id="wl-error" style="display:none;font-size:0.83rem;color:var(--red);margin-bottom:14px;text-align:center"></div>
-          <button type="submit" id="wl-btn" style="width:100%;padding:15px;background:var(--red);border:none;border-radius:10px;color:var(--white);font-size:0.95rem;font-weight:700;cursor:pointer;transition:opacity 0.2s;letter-spacing:0.01em">
+          <button type="submit" id="wl-btn" style="width:100%;padding:15px;background:var(--red-fill);border:none;border-radius:10px;color:var(--white);font-size:0.95rem;font-weight:700;cursor:pointer;transition:opacity 0.2s;letter-spacing:0.01em">
             Register your interest
           </button>
         </form>
@@ -802,7 +802,7 @@ html.pg-anim .pg-rise{ opacity:0; }
       <div style="font-size:2.2rem;margin-bottom:14px">🎉</div>
       <div style="font-size:1.2rem;font-weight:800;color:#021024;margin-bottom:8px">Got it. We'll be in touch!</div>
       <div style="font-size:0.9rem;color:#7A94A8;line-height:1.6">We've noted your interest. When we open that programme, you'll be the first to know.</div>
-      <button onclick="closeCustomWaitlist()" style="margin-top:24px;padding:12px 28px;background:var(--red);border:none;border-radius:10px;color:#fff;font-size:0.92rem;font-weight:700;cursor:pointer">Close</button>
+      <button onclick="closeCustomWaitlist()" style="margin-top:24px;padding:12px 28px;background:var(--red-fill);border:none;border-radius:10px;color:#fff;font-size:0.92rem;font-weight:700;cursor:pointer">Close</button>
     </div>
 
     <form id="cwl-form">
@@ -862,7 +862,7 @@ html.pg-anim .pg-rise{ opacity:0; }
           onfocus="this.style.borderColor='var(--red)'" onblur="this.style.borderColor='#E2E8F0'">
       </div>
       <div id="cwl-error" style="display:none;font-size:0.83rem;color:var(--red);margin-bottom:14px;text-align:center"></div>
-      <button type="submit" id="cwl-btn" style="width:100%;padding:15px;background:var(--red);border:none;border-radius:10px;color:#fff;font-size:0.95rem;font-weight:700;cursor:pointer;letter-spacing:0.01em;font-family:inherit">
+      <button type="submit" id="cwl-btn" style="width:100%;padding:15px;background:var(--red-fill);border:none;border-radius:10px;color:#fff;font-size:0.95rem;font-weight:700;cursor:pointer;letter-spacing:0.01em;font-family:inherit">
         Submit Interest
       </button>
     </form>

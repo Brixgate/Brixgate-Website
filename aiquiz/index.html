@@ -15,7 +15,7 @@
    ============================================================ */
 :root{
   --g-navy:#021024; --g-card:#0D1C34; --g-steel:#1B3A5C;
-  --g-wine:#9A2335; --g-deep:#C4173A; --g-red:#FF294E; --g-orange:#FF5748;
+  --g-wine:#9A2335; --g-deep:#C4173A; --g-red:var(--red-ink); --g-orange:#FF5748;
 }
 body.qz{
   --qz-bg:#040B16;
@@ -1211,7 +1211,7 @@ function showResults() {
 
   // CTA block — light mode colours
   document.getElementById('result-cta').innerHTML = `
-    <div style="font-size:0.7rem;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:10px">${tier.cta.eyebrow}</div>
+    <div style="font-size:0.7rem;font-weight:800;color:var(--red-ink);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:10px">${tier.cta.eyebrow}</div>
     <h3 style="font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:900;color:#021024;margin-bottom:12px;line-height:1.2">${tier.cta.headline}</h3>
     <p style="font-size:0.9rem;color:#4A5568;line-height:1.7;margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto">${tier.cta.body}</p>
     <a href="${tier.cta.href}" class="btn btn-primary btn-lg">${tier.cta.btn}</a>
@@ -1300,7 +1300,7 @@ function renderProfessionDropdown(matches, rawVal) {
   });
   // If no matches and user typed something, offer to add it
   if (matches.length === 0 && rawVal) {
-    html = '<div onclick="selectProfession(\'' + rawVal.replace(/'/g, "\\'") + '\')" style="padding:12px 16px;cursor:pointer;font-size:0.88rem;color:var(--red);border-bottom:1px solid var(--border-card)">Use "' + rawVal + '"</div>';
+    html = '<div onclick="selectProfession(\'' + rawVal.replace(/'/g, "\\'") + '\')" style="padding:12px 16px;cursor:pointer;font-size:0.88rem;color:var(--red-ink);border-bottom:1px solid var(--border-card)">Use "' + rawVal + '"</div>';
   }
   drop.innerHTML = html;
 }

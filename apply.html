@@ -153,7 +153,7 @@
       justify-content: center;
       font-size: 1rem;
       flex-shrink: 0;
-      color: var(--red);
+      color:var(--red-ink);
     }
 
     .trust-text h5 {
@@ -201,7 +201,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--red);
+      background:var(--red-fill);
       color: #fff;
       font-size: 0.7rem;
       font-weight: 900;
@@ -282,7 +282,7 @@
       transition: all 0.25s;
     }
 
-    .step-dot.active  { background: var(--red);    border-color: var(--red);    color: #fff; }
+    .step-dot.active  { background:var(--red-fill);    border-color:var(--red-ink);    color: #fff; }
     .step-dot.done    { background: #34C759;        border-color: #34C759;       color: #fff; }
 
     .step-line {
@@ -357,7 +357,7 @@
 
     .form-group input:focus,
     .form-group select:focus,
-    .form-group textarea:focus { border-color: var(--red); }
+    .form-group textarea:focus { border-color:var(--red-ink); }
 
     .form-group input::placeholder,
     .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
@@ -380,7 +380,7 @@
       line-height: 1.6;
     }
 
-    .form-note a { color: var(--red); text-decoration: none; }
+    .form-note a { color:var(--red-ink); text-decoration: none; }
 
     /* ---- Review state ---- */
     .review-section-label {
@@ -469,7 +469,7 @@
     .price-row-value { font-size: 0.82rem; color: var(--white); font-weight: 600; }
 
     .price-row.total .price-row-label { font-size: 0.9rem; font-weight: 700; color: var(--white); }
-    .price-row.total .price-row-value { font-size: 1.15rem; font-weight: 800; color: var(--red); }
+    .price-row.total .price-row-value { font-size: 1.15rem; font-weight: 800; color:var(--red-ink); }
 
     .pay-btn {
       width: 100%;
@@ -516,7 +516,7 @@
       width: 48px;
       height: 48px;
       border: 3px solid rgba(255,41,78,0.2);
-      border-top-color: var(--red);
+      border-top-color:var(--red-ink);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       margin: 0 auto 20px;
@@ -614,7 +614,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: var(--red);
+      background:var(--red-fill);
       color: #fff;
       font-size: 0.65rem;
       font-weight: 900;
@@ -681,7 +681,7 @@
       line-height: 1.6;
     }
 
-    .practitioner-nudge a { color: var(--red); text-decoration: none; font-weight: 600; }
+    .practitioner-nudge a { color:var(--red-ink); text-decoration: none; font-weight: 600; }
 
     @media (max-width: 900px) {
       .apply-wrapper              { display: flex; flex-direction: column; row-gap: 28px; }
@@ -704,11 +704,11 @@
 :root {
   --ap-ink:#021024; --ap-ink2:#1B2A41; --ap-body:#4A5568; --ap-muted:#6B7A90;
   --ap-faint:#98A4B5; --ap-line:#E6E8EC; --ap-line2:#EEF0F3; --ap-surface:#F7F8FA;
-  --ap-red:#FF294E; --ap-green:#16A34A;
+  --ap-red:var(--red-ink); --ap-green:#16A34A;
   --ap-ease:cubic-bezier(.2,.7,.2,1); --ap-r:16px;
   --ap-sh:0 1px 2px rgba(2,16,36,.04), 0 14px 34px -16px rgba(2,16,36,.16);
   --g-navy:#021024; --g-card:#0D1C34; --g-steel:#1B3A5C;
-  --g-wine:#9A2335; --g-deep:#C4173A; --g-red:#FF294E; --g-orange:#FF5748;
+  --g-wine:#9A2335; --g-deep:#C4173A; --g-red:var(--red-ink); --g-orange:#FF5748;
 }
 body.ap {
   background:#fff !important; color:var(--ap-ink);
@@ -784,7 +784,7 @@ body.ap .step-line.done { background:var(--ap-green) !important; }
 }
 .ap-legend .n {
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:.66rem; font-weight:700; letter-spacing:.13em; color:var(--ap-red);
+  font-size:.66rem; font-weight:700; letter-spacing:.13em; color:var(--red-ink);
 }
 .ap-legend .t { font-size:.72rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; color:var(--ap-muted); }
 
@@ -1524,7 +1524,7 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
       <div class="apply-sidebar fade-up" style="margin-bottom:0;padding-bottom:0">
         <div style="background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius-md);padding:28px 24px;margin-bottom:0">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-            <div style="font-size:0.72rem;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.1em">Programme Fees</div>
+            <div style="font-size:0.72rem;font-weight:800;color:var(--red-ink);text-transform:uppercase;letter-spacing:.1em">Programme Fees</div>
           </div>
 
           <!-- Dynamic Enrolment Pricing -->
@@ -1553,7 +1553,7 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
           </div>
 
           <div style="margin-top:16px;padding-top:14px;display:flex;align-items:center;justify-content:flex-end">
-            <a href="professionals.html#pricing" style="font-size:0.75rem;color:var(--red);font-weight:700;text-decoration:none">Full pricing   </a>
+            <a href="professionals.html#pricing" style="font-size:0.75rem;color:var(--red-ink);font-weight:700;text-decoration:none">Full pricing   </a>
           </div>
         </div>
       </div>
@@ -1684,7 +1684,7 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
           </div>
 
           <div style="margin-top:16px;display:flex;align-items:center;gap:8px">
-            <a href="professionals.html#pricing" style="font-size:0.78rem;color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap;margin-left:auto">Full pricing   </a>
+            <a href="professionals.html#pricing" style="font-size:0.78rem;color:var(--red-ink);font-weight:700;text-decoration:none;white-space:nowrap;margin-left:auto">Full pricing   </a>
           </div>
         </div>
 
@@ -1775,7 +1775,7 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
             </div>
 
             <div class="form-group">
-              <label for="apply-phone-num">Phone Number <span style="color:var(--red);font-size:0.85em">*</span></label>
+              <label for="apply-phone-num">Phone Number <span style="color:var(--red-ink);font-size:0.85em">*</span></label>
               <div style="display:flex;gap:8px">
                 <select id="apply-phone-cc" autocomplete="tel-country-code" style="padding:13px 10px;border-radius:8px;border:1.5px solid var(--border-card);background:rgba(255,255,255,0.05);color:var(--white);font-family:inherit;font-size:0.88rem;outline:none;cursor:pointer;flex-shrink:0;width:130px;box-sizing:border-box;transition:border-color .2s">
                   <option value="+234-NG" selected>🇳🇬 +234</option>
@@ -1897,14 +1897,14 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
 
             <!-- ── Coupon code ── -->
             <div id="coupon-group" style="margin-bottom:20px">
-              <div id="coupon-toggle-link" onclick="document.getElementById('coupon-input-row').style.display='block';this.style.display='none';" style="font-size:0.82rem;color:var(--red);font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;display:inline-block;margin-bottom:4px">
+              <div id="coupon-toggle-link" onclick="document.getElementById('coupon-input-row').style.display='block';this.style.display='none';" style="font-size:0.82rem;color:var(--red-ink);font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;display:inline-block;margin-bottom:4px">
                 🏷 Have a coupon code?
               </div>
               <div id="coupon-input-row" style="display:none">
                 <label for="coupon-code" style="font-size:0.8rem;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:7px">Coupon Code</label>
                 <div style="display:flex;gap:8px;align-items:stretch">
                   <input type="text" id="coupon-code" name="coupon_code" placeholder="e.g. BRIX20" autocomplete="off" style="background:rgba(255,255,255,0.05);border-radius:8px;padding:13px 16px;color:var(--white);font-family:inherit;font-size:0.92rem;outline:none;flex:1;box-sizing:border-box;transition:border-color .2s;text-transform:uppercase;letter-spacing:.05em" oninput="this.value=this.value.toUpperCase()" />
-                  <button type="button" onclick="applyCoupon()" style="padding:13px 22px;background:var(--red);border:none;border-radius:8px;color:#fff;font-size:0.85rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s;line-height:1" onmouseover="this.style.background='var(--orange)'" onmouseout="this.style.background='var(--red)'">Apply</button>
+                  <button type="button" onclick="applyCoupon()" style="padding:13px 22px;background:var(--red-fill);border:none;border-radius:8px;color:#fff;font-size:0.85rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s;line-height:1" onmouseover="this.style.background='var(--orange)'" onmouseout="this.style.background='var(--red)'">Apply</button>
                 </div>
                 </div>
 
@@ -2016,7 +2016,7 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
 
           <!-- Error banner for pay-step errors — shown on THIS panel so user always sees it -->
           <div id="review-error-banner" style="display:none;background:rgba(255,41,78,0.08);border:1.5px solid rgba(255,41,78,0.35);border-radius:12px;padding:14px 16px;margin-bottom:16px">
-            <div id="review-error-title" style="font-size:0.85rem;font-weight:800;color:var(--red);margin-bottom:4px"></div>
+            <div id="review-error-title" style="font-size:0.85rem;font-weight:800;color:var(--red-ink);margin-bottom:4px"></div>
             <div id="review-error-body" style="font-size:0.82rem;color:rgba(255,255,255,0.75);line-height:1.5"></div>
           </div>
 

@@ -16,7 +16,7 @@
   --fd-ink:#021024; --fd-card:#0D1C34; --fd-steel:#1B3A5C; --fd-wine:#9A2335;
   --fd-body:#4A5568; --fd-muted:#6B7A90; --fd-faint:#98A4B5;
   --fd-line:#E6E8EC; --fd-surface:#F6F5F5; --fd-cream:#FBF9F6;
-  --fd-red:#FF294E; --fd-deep:#C4173A; --fd-orange:#FF5748; --fd-green:#16A34A;
+  --fd-red:var(--red-ink); --fd-deep:#C4173A; --fd-orange:#FF5748; --fd-green:#16A34A;
   --fd-ease:cubic-bezier(.2,.7,.2,1); --fd-r:20px;
 }
 body.fd{ background:#fff; }
@@ -280,7 +280,7 @@ body.fd{ background:#fff; }
 }
 .fd-card-tag{
   display:block; margin-top:7px;
-  font-size:.8rem; font-weight:650; color:var(--accent, var(--fd-red));
+  font-size:.8rem; font-weight:650; color:var(--accent-ink, var(--red-ink));
   letter-spacing:-.008em;
 }
 .fd-card-when{
@@ -306,7 +306,7 @@ body.fd{ background:#fff; }
   display:inline-flex; align-items:center; gap:7px;
   font-size:.82rem; font-weight:700; color:var(--fd-ink);
 }
-.fd-card:hover .fd-card-go{ color:var(--accent, var(--fd-red)); }
+.fd-card:hover .fd-card-go{ color:var(--accent-ink, var(--red-ink)); }
 .fd-card-go svg{ transition:transform .3s var(--fd-ease); }
 .fd-card:hover .fd-card-go svg{ transform:translateX(4px); }
 
@@ -1239,7 +1239,7 @@ body.fd{ background:#fff; }
     /* a course whose page is not built yet points at the waitlist, so
        the grid can list the full set without any card 404ing */
     var href = c.ready ? c.page : '#waitlist';
-    return '<a class="fd-card' + (c.ready ? '' : ' is-soon') + '" href="' + href + '" data-slug="' + c.slug + '" style="--accent:' + c.accent + '">' +
+    return '<a class="fd-card' + (c.ready ? '' : ' is-soon') + '" href="' + href + '" data-slug="' + c.slug + '" style="--accent:' + c.accent + ';--accent-ink:' + (c.accentInk || c.accent) + '">' +
              '<div class="fd-card-art">' +
                '<img src="' + c.art + '" alt="" loading="lazy" />' +
                '<span class="fd-card-weeks" data-weeks>' + c.weeks + ' weeks</span>' +

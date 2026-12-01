@@ -23,8 +23,8 @@
       transition: all 0.2s ease;
       line-height: 1.45;
     }
-    .qf-opt:hover { border-color: var(--red); color: var(--white); transform: translateX(4px); }
-    .qf-opt.qf-selected { border-color: var(--red); background: rgba(255,41,78,0.12); color: var(--white); }
+    .qf-opt:hover { border-color:var(--red-ink); color: var(--white); transform: translateX(4px); }
+    .qf-opt.qf-selected { border-color:var(--red-ink); background: rgba(255,41,78,0.12); color: var(--white); }
     .qf-progress-bar {
       height: 4px;
       background: var(--border-card);
@@ -34,14 +34,14 @@
     }
     .qf-progress-fill {
       height: 100%;
-      background: var(--red);
+      background:var(--red-fill);
       border-radius: 4px;
       transition: width 0.35s ease;
     }
     .qf-nav { display: flex; justify-content: flex-end; margin-top: 22px; }
     .qf-next-btn {
       padding: 12px 28px;
-      background: var(--red);
+      background:var(--red-fill);
       color: #fff;
       border: none;
       border-radius: 8px;
@@ -71,9 +71,9 @@
       transition: border-color 0.2s;
       box-sizing: border-box;
     }
-    .qf-capture input:focus { border-color: var(--red); }
+    .qf-capture input:focus { border-color:var(--red-ink); }
     .qf-capture input::placeholder { color: var(--muted); opacity: 0.6; }
-    .qf-capture-error { color: var(--red); font-size: 0.78rem; margin-bottom: 10px; display: none; }
+    .qf-capture-error { color:var(--red-ink); font-size: 0.78rem; margin-bottom: 10px; display: none; }
     .result-badge {
       display: inline-block;
       padding: 5px 16px;
@@ -213,7 +213,7 @@
   --cp-line:     #E6E8EC;
   --cp-line-2:   #EEF0F3;
   --cp-surface:  #F6F5F5;
-  --cp-red:      #FF294E;
+  --cp-red:      var(--red-ink);
   --cp-red-soft: rgba(255,41,78,.08);
   --cp-green:    #16A34A;
   --cp-ease: cubic-bezier(.2,.7,.2,1);
@@ -228,7 +228,7 @@
   --g-steel:  #1B3A5C;
   --g-wine:   #9A2335;
   --g-deep:   #C4173A;
-  --g-red:    #FF294E;
+  --g-red:    var(--red-ink);
   --g-orange: #FF5748;
 }
 
@@ -874,7 +874,7 @@ html.cp-anim .cp-fade { opacity:0; }
 /* A named practitioner carries a verifiable link. */
 .cp-prac-link{
   display:inline-flex; align-items:center; gap:8px; margin-top:20px;
-  font-size:.86rem; font-weight:650; color:var(--red); text-decoration:none;
+  font-size:.86rem; font-weight:650; color:var(--red-ink); text-decoration:none;
   transition:gap .22s ease, opacity .2s;
 }
 .cp-prac-link:hover{ gap:12px; opacity:.85; }
@@ -1607,7 +1607,7 @@ body.f-market .cp-glass-3 { top:212px; right:0; left:auto; bottom:auto; width:24
 <section class="cp-sec" style="display:none">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px" class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">What You Will Master</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">What You Will Master</div>
       <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;color:var(--bg-dark)">The Three AI Skills That Define<br />an AI Native Data Practitioner</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
@@ -1846,7 +1846,7 @@ body.f-market .cp-glass-3 { top:212px; right:0; left:auto; bottom:auto; width:24
   <span id="waitlist" aria-hidden="true"></span>
   <div class="container">
     <div style="max-width:640px;margin:0 auto;text-align:center" class="fade-up">
-      <span class="eyebrow" style="color:var(--red)">Enrolment is open</span>
+      <span class="eyebrow" style="color:var(--red-ink)">Enrolment is open</span>
       <h2 style="color:var(--white);margin-bottom:16px;line-height:1.2">Ready to start?<br/>Register for the next cohort.</h2>
       <div class="divider-red" style="margin-inline:auto"></div>
       <p style="color:rgba(255,255,255,0.65);font-size:0.97rem;line-height:1.7;margin-bottom:26px">
@@ -1855,15 +1855,15 @@ body.f-market .cp-glass-3 { top:212px; right:0; left:auto; bottom:auto; width:24
       </p>
       <div style="display:flex;flex-direction:column;gap:12px;max-width:380px;margin:0 auto 30px;text-align:left">
         <div style="display:flex;align-items:flex-start;gap:12px">
-          <span style="color:var(--red);font-size:1rem;flex-shrink:0;margin-top:2px">&#10003;</span>
+          <span style="color:var(--red-ink);font-size:1rem;flex-shrink:0;margin-top:2px">&#10003;</span>
           <span style="font-size:0.87rem;color:rgba(255,255,255,0.6)">Live classes, never pre-recorded</span>
         </div>
         <div style="display:flex;align-items:flex-start;gap:12px">
-          <span style="color:var(--red);font-size:1rem;flex-shrink:0;margin-top:2px">&#10003;</span>
+          <span style="color:var(--red-ink);font-size:1rem;flex-shrink:0;margin-top:2px">&#10003;</span>
           <span style="font-size:0.87rem;color:rgba(255,255,255,0.6)">Scholarship applied automatically at checkout</span>
         </div>
         <div style="display:flex;align-items:flex-start;gap:12px">
-          <span style="color:var(--red);font-size:1rem;flex-shrink:0;margin-top:2px">&#10003;</span>
+          <span style="color:var(--red-ink);font-size:1rem;flex-shrink:0;margin-top:2px">&#10003;</span>
           <span style="font-size:0.87rem;color:rgba(255,255,255,0.6)">Pay in full, or split it into instalments</span>
         </div>
       </div>
@@ -1879,7 +1879,7 @@ body.f-market .cp-glass-3 { top:212px; right:0; left:auto; bottom:auto; width:24
       <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#fff;margin-bottom:16px">Ready to Become an AI Native<br />Data Practitioner?</h2>
       <p style="font-size:1rem;color:rgba(255,255,255,0.82);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto">Cohort 1 opens June 22, 2026. Seats are limited. Apply in under 2 minutes, no essays, no references required.</p>
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-        <a href="apply.html?level=Professional" class="btn btn-lg" style="background:#fff;color:var(--red);font-weight:900">Apply Now</a>
+        <a href="apply.html?level=Professional" class="btn btn-lg" style="background:#fff;color:var(--red-ink);font-weight:900">Apply Now</a>
         <a href="#curriculum" class="btn btn-lg" style="background:transparent;border:2px solid rgba(255,255,255,0.5);color:#fff">See the curriculum</a>
       </div>
     </div>
@@ -2133,7 +2133,7 @@ function applyHref(extra) {
   if (!PROGRAM_ID) {
     var noProg = document.getElementById('cohort-cards-container');
     if (noProg) {
-      noProg.innerHTML = '<p style="color:#7A94A8;font-size:0.9rem">No upcoming cohorts right now. <a href="#waitlist" style="color:var(--red);font-weight:700">Register your interest</a> and we\'ll tell you the moment the next cohort opens.</p>';
+      noProg.innerHTML = '<p style="color:#7A94A8;font-size:0.9rem">No upcoming cohorts right now. <a href="#waitlist" style="color:var(--red-ink);font-weight:700">Register your interest</a> and we\'ll tell you the moment the next cohort opens.</p>';
     }
     return;
   }
@@ -2146,7 +2146,7 @@ function applyHref(extra) {
       var el = document.getElementById('cohort-cards-container');
       if (!el) return;
       if (!visible.length) {
-        el.innerHTML = '<p style="color:#7A94A8;font-size:0.9rem">No upcoming cohorts right now. <a href="' + applyHref() + '" style="color:var(--red);font-weight:700">Register your interest</a> and we\'ll tell you the moment the next cohort opens.</p>';
+        el.innerHTML = '<p style="color:#7A94A8;font-size:0.9rem">No upcoming cohorts right now. <a href="' + applyHref() + '" style="color:var(--red-ink);font-weight:700">Register your interest</a> and we\'ll tell you the moment the next cohort opens.</p>';
         return;
       }
       el.innerHTML = visible.map(renderCard).join('');
@@ -2206,13 +2206,13 @@ function applyHref(extra) {
     }
     html += '<div class="card fade-up" style="padding:32px 28px">' +
       '<div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px">Corporate</div>' +
-      '<div style="font-size:1.6rem;font-weight:900;color:var(--red);margin-bottom:4px">Custom Pricing</div>' +
+      '<div style="font-size:1.6rem;font-weight:900;color:var(--red-ink);margin-bottom:4px">Custom Pricing</div>' +
       '<div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Tailored to your organisation</div>' +
       '<ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px">' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Everything in Teams tier</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Dedicated cohort manager</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Custom curriculum design</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Enterprise reporting</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Everything in Teams tier</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Dedicated cohort manager</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Custom curriculum design</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Enterprise reporting</li>' +
       '</ul>' +
       '<a href="organisations.html#contact" class="btn btn-outline" style="width:100%;justify-content:center;display:flex">Contact Us</a></div>';
 

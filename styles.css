@@ -11,6 +11,14 @@
   --bg-card:        #0D1C34;
   --border-card:    #1A3050;
   --red:            #FF294E;
+  /* --red is 3.7:1 on white and 3.7:1 under white text: it fails AA as text
+     in both directions. It stays, because on the dark navy surfaces it is
+     5.15:1 and the darker red is only 3.53:1 there — the two are not
+     interchangeable. Use --red for accents, dots, rules and anything red on
+     navy; use --red-ink for red text (it flips by context, see below) and
+     --red-fill for a red background carrying white text (it never flips). */
+  --red-ink:        #D6002C;
+  --red-fill:       #D6002C;
   --orange:         #FF5748;
   --footer-red:     #C4173A;
   --bg-light:       #F6F5F5;
@@ -36,6 +44,89 @@
   --bg-section: #F6F5F5;
   --max-width: 1200px;
 }
+/* Text sitting directly on a red fill. The band's own inline styles set
+   rgba(255,255,255,.82) and .75, which were fine at 3.88:1 and 3.39:1 against
+   nothing in particular but fail against the red. Full white is 5.39:1 on
+   #D6002C, so the alpha comes off rather than the colour changing. */
+[data-on-red] p,
+[data-on-red] a,
+[data-on-red] span,
+[data-on-red] li {
+  color: #fff !important;
+}
+
+/* ---------- Red in context ----------
+   --red-ink is the colour of red TEXT. On the light surfaces it has to be the
+   darker red (#D6002C, 5.39:1 on white; the brand #FF294E is only 3.7:1).
+   On the navy surfaces that reverses: #FF294E is 5.15:1 there and #D6002C is
+   3.53:1. So rather than hard-code a colour at ~250 call sites and get half of
+   them wrong, the dark surfaces re-declare the token for their own subtree and
+   every `color: var(--red-ink)` below them inherits the right answer.
+
+   --red-fill is the colour of a red BACKGROUND carrying white text. It never
+   flips: white needs the darker red underneath it wherever the fill sits. */
+.bg-dark,
+.card,
+.qf-opt,
+.nav-mobile,
+.region-banner,
+.footer,
+[style*="background:var(--bg-card)"],
+[style*="background:var(--bg-dark)"],
+[style*="background:#0D1C34"],
+[style*="background:#021024"],
+[style*="background:#070E18"],
+[style*="background:#0B1F3F"],
+[style*="background:#0D1826"],
+[style*="background:#0C1728"],
+[style*="background:#0A1320"],
+[style*="background:#132030"],
+[style*="background:#0D1526"],
+[style*="background:#101E2F"],
+[style*="background:#132133"],
+[style*="background:#1E2F45"],
+[style*="background: var(--bg-card)"],
+[style*="background: var(--bg-dark)"] {
+  --red-ink: var(--red);
+}
+
+/* The dark page shells. These set their surface from a body class rather than
+   an inline background, so they are listed by class instead. */
+body.ap, body.pg, body.ex, body.cp, body.ps, body.vf,
+.section-dark, .dark, .bg-navy {
+  --red-ink: var(--red);
+}
+
+/* #1A3050 is the one surface where neither red clears AA: the brand red is
+   3.59:1 on it and the dark red 2.46:1. A lighter tint of the same red is
+   5.33:1 and still reads as the brand colour. Declared after the block above
+   so it wins for that surface. */
+[style*="background:#1A3050"],
+[style*="background: #1A3050"],
+[style*="background:var(--border-card)"] {
+  --red-ink: #FF7A8F;
+}
+
+/* …and back again for a light surface nested inside a dark one, so a white
+   card inside a navy section does not inherit the bright red. */
+.bg-dark .bg-light,
+.card .bg-light,
+.bg-dark [style*="background:#fff"],
+.bg-dark [style*="background:#FFF"],
+.bg-dark [style*="background:var(--white)"],
+.card [style*="background:#fff"],
+.card [style*="background:#FFF"],
+/* the light sections inside the dark page shells above */
+.pg-cream-sec, .lp-surface, .bg-light, .cream, .section-light,
+/* The nav bar is white on every page, whatever the page shell behind it.
+   The same goes for white cards that sit on a dark page shell. */
+.nav, .nav-inner, .nav-links, .nav-mega, .nav-prog-menu,
+.expert-card, .fd-card, .lp-card, .card-light,
+[style*="background:#F6F5F5"], [style*="background:#fff"], [style*="background:#FFF"],
+[style*="background:#FAFAFA"], [style*="background:var(--bg-light)"] {
+  --red-ink: #D6002C;
+}
+
 
 /* ---------- Reset & Base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -390,7 +481,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav-links a.active {
-  color: var(--red);
+  color: var(--red-ink);
 }
 
 .nav-cta {
@@ -1449,7 +1540,7 @@ a.sector-item {
 .footer-col li a:hover { color: var(--white); }
 
 .footer-bottom {
-  background: var(--red);
+  background: var(--red-fill);
   padding: 18px 24px;
   display: flex;
   align-items: center;
@@ -1460,7 +1551,8 @@ a.sector-item {
 
 .footer-bottom p {
   font-size: 0.82rem;
-  color: rgba(255,255,255,0.85);
+  /* was rgba(255,255,255,.85) = 2.98:1 on the old red bar */
+  color: #fff;
 }
 
 .footer-bottom-links {
@@ -1470,7 +1562,8 @@ a.sector-item {
 
 .footer-bottom-links a {
   font-size: 0.82rem;
-  color: rgba(255,255,255,0.75);
+  /* was rgba(255,255,255,.75) = 2.57:1, the worst ratio on the site */
+  color: #fff;
   transition: var(--transition);
 }
 
@@ -1941,7 +2034,7 @@ body.show-cad .currency-cad { display: inline !important; }
   right: 28px;
   width: 44px;
   height: 44px;
-  background: var(--red);
+  background: var(--red-fill);
   color: var(--white);
   border-radius: 50%;
   display: flex;
@@ -2294,7 +2387,7 @@ body.show-cad .currency-cad { display: inline !important; }
   display: flex; align-items: center; gap: 8px;
   font-size: 0.89rem; font-weight: 650; color: #021024; letter-spacing: -0.01em;
 }
-.nav-mega-course:hover .nav-mega-course-t { color: #FF294E; }
+.nav-mega-course:hover .nav-mega-course-t { color: var(--red-ink); }
 .nav-mega-course-d {
   display: block; margin-top: 3px; font-size: 0.78rem; line-height: 1.45; color: #6B7A90;
 }
@@ -2365,7 +2458,7 @@ body.show-cad .currency-cad { display: inline !important; }
 }
 .nav-prog-menu a:hover {
   background: #FFF5F6;
-  color: #FF294E;
+  color: var(--red-ink);
 }
 
 /* ── Instagram Videos Section ── */
@@ -2526,7 +2619,7 @@ body.show-cad .currency-cad { display: inline !important; }
 .lp-cursor-label {
   position: absolute; left: 18px; top: 20px;
   display: inline-block; white-space: nowrap;
-  background: #FF294E;
+  background: var(--red-fill);
   color: #fff;
   font-family: var(--font-main, system-ui, sans-serif);
   font-size: .72rem; font-weight: 700; letter-spacing: -0.005em; line-height: 1;

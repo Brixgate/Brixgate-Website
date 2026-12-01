@@ -23,8 +23,8 @@
       transition: all 0.2s ease;
       line-height: 1.45;
     }
-    .qf-opt:hover { border-color: var(--red); color: var(--white); transform: translateX(4px); }
-    .qf-opt.qf-selected { border-color: var(--red); background: rgba(255,41,78,0.12); color: var(--white); }
+    .qf-opt:hover { border-color:var(--red-ink); color: var(--white); transform: translateX(4px); }
+    .qf-opt.qf-selected { border-color:var(--red-ink); background: rgba(255,41,78,0.12); color: var(--white); }
     .qf-progress-bar {
       height: 4px;
       background: var(--border-card);
@@ -34,14 +34,14 @@
     }
     .qf-progress-fill {
       height: 100%;
-      background: var(--red);
+      background:var(--red-fill);
       border-radius: 4px;
       transition: width 0.35s ease;
     }
     .qf-nav { display: flex; justify-content: flex-end; margin-top: 22px; }
     .qf-next-btn {
       padding: 12px 28px;
-      background: var(--red);
+      background:var(--red-fill);
       color: #fff;
       border: none;
       border-radius: 8px;
@@ -227,11 +227,11 @@
     <div class="field-hero-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
       <div class="fade-up">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
-          <span style="background:rgba(255,41,78,0.15);color:var(--red);font-size:0.75rem;font-weight:800;padding:4px 14px;border-radius:50px;letter-spacing:.08em;text-transform:uppercase">Expert Practitioner Programme</span>
+          <span style="background:rgba(255,41,78,0.15);color:var(--red-ink);font-size:0.75rem;font-weight:800;padding:4px 14px;border-radius:50px;letter-spacing:.08em;text-transform:uppercase">Expert Practitioner Programme</span>
           
         </div>
         <h1 style="font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:20px">
-          AI in <span style="color:var(--red)">Product Marketing</span>
+          AI in <span style="color:var(--red-ink)">Product Marketing</span>
         </h1>
         <p style="font-size:1.2rem;color:var(--muted);line-height:1.4;margin-bottom:32px;max-width:530px">The best GTM teams don't just move faster — they compound. 4 live classes to build the AI workflows, judgment, and systems that turn your function into a force multiplier.</p>
         <!-- The hero price pill is gone. It advertised a tier that no longer
@@ -245,7 +245,7 @@
         </div>
       </div>
       <div class="fade-in" style="background:var(--bg-card);border:1px solid var(--border-card);border-radius:20px;padding:36px 32px">
-        <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:16px">What AI Looks Like in Product Marketing</div>
+        <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:16px">What AI Looks Like in Product Marketing</div>
         <p style="font-size:1rem;color:var(--muted);line-height:1.7">When a PMM uses AI to synthesise competitive intelligence in minutes, generate positioning frameworks overnight, and run always-on customer insight loops — that is what AI native product marketing looks like.</p>
         <div style="margin-top:28px;padding-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center">
           <div><div style="font-size:1.6rem;font-weight:900;color:var(--white)">4</div><div style="font-size:0.72rem;color:var(--muted)">Week Sprint</div></div>
@@ -284,7 +284,7 @@
       <div class="fade-up" style="text-align:center;margin-bottom:48px;max-width:750px;margin-left:auto;margin-right:auto">
         <div class="eyebrow-tag">Validate Your Skill Level</div>
         <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;line-height:1.2;margin-bottom:16px">
-          Where Are You on the<br /><span style="color:var(--red)">AI Readiness Spectrum in Product Marketing?</span>
+          Where Are You on the<br /><span style="color:var(--red-ink)">AI Readiness Spectrum in Product Marketing?</span>
         </h2>
         <p style="font-size:1rem;color:var(--muted);max-width:520px;margin:0 auto;line-height:1.65">
           5 questions. 90 seconds. Get a clear read on your current level — and what the Expert Practitioner Programme will unlock for you.
@@ -301,7 +301,7 @@
         
           <div class="qf-question" id="qf_product_q0">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Discovery Practice</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Discovery Practice</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 1 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">How do you currently analyse user feedback and research to inform product decisions?</p>
@@ -314,7 +314,7 @@
           </div>
           <div class="qf-question" id="qf_product_q1">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">AI Feature Work</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">AI Feature Work</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 2 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">When your team is building or evaluating an AI-powered feature, what is your current role?</p>
@@ -327,7 +327,7 @@
           </div>
           <div class="qf-question" id="qf_product_q2">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Tool Fluency</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Tool Fluency</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 3 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">How do you currently use AI tools in your product management or technology workflow?</p>
@@ -340,7 +340,7 @@
           </div>
           <div class="qf-question" id="qf_product_q3">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Stakeholder Communication</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Stakeholder Communication</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 4 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">How confident are you explaining AI product decisions to non-technical stakeholders?</p>
@@ -353,7 +353,7 @@
           </div>
           <div class="qf-question" id="qf_product_q4">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-              <span style="background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Strategic Impact</span>
+              <span style="background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.05em">Strategic Impact</span>
               <span style="font-size:0.75rem;color:var(--muted)">Question 5 of 5</span>
             </div>
             <p style="font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.5;margin-bottom:16px">How would your organisation describe the impact of AI on the products you own or contribute to?</p>
@@ -376,7 +376,7 @@
             <span class="result-badge" id="qf_product_badge">—</span>
             <h3 id="qf_product_headline" style="font-size:1.5rem;font-weight:900;color:var(--white);line-height:1.3;margin-bottom:14px"></h3>
             <div class="result-score-bar">
-              <div class="result-score-fill" id="qf_product_scorefill" style="width:0%;background:var(--red)"></div>
+              <div class="result-score-fill" id="qf_product_scorefill" style="width:0%;background:var(--red-fill)"></div>
             </div>
             <p id="qf_product_body" style="font-size:0.95rem;color:var(--muted);line-height:1.65;max-width:520px;margin:0 auto 28px"></p>
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
@@ -397,73 +397,73 @@
 <section class="section-pad bg-white">
   <div class="container">
     <div style="max-width:800px;margin:0 auto" class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Programme Curriculum</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Programme Curriculum</div>
       <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:900;color:var(--bg-dark);line-height:1.25;margin-bottom:12px">The Agentic GTM Playbook</h2>
       <p style="font-size:0.92rem;color:#4A5568;line-height:1.7;margin-bottom:32px">Three sessions built on the Brixgate Capacity    Character  Cadence framework. Each session builds on the last — from AI native tools through to an executable 90-day agentic GTM operating model.</p>
 
       <!-- Week 1: Capacity -->
       <details open style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px">
         <summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024">
-          <span><span style="font-size:0.72rem;font-weight:700;color:#FF294E;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Session 1 · Capacity</span>Capacity Unlocked — AI Native Tools &amp; Workflows That Multiply Your GTM Impact</span>
+          <span><span style="font-size:0.72rem;font-weight:700;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Session 1 · Capacity</span>Capacity Unlocked — AI Native Tools &amp; Workflows That Multiply Your GTM Impact</span>
           <span style="font-size:1.1rem;color:#7A94A8">+</span>
         </summary>
         <div style="padding:0 24px 20px;background:#fff">
           <ul style="list-style:none;padding:0;margin:8px 0 12px">
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Hands-on introduction to AI copilots, agentic assistants, and workflow automation platforms reshaping GTM execution</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Signature prompt engineering patterns for competitive analysis, messaging generation, and customer insight synthesis</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Map your current GTM workflows and identify high-leverage automation opportunities using an AI readiness diagnostic</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Watch real AI native workflows in action — from brief to deliverable in minutes, not weeks</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Hands-on introduction to AI copilots, agentic assistants, and workflow automation platforms reshaping GTM execution</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Signature prompt engineering patterns for competitive analysis, messaging generation, and customer insight synthesis</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Map your current GTM workflows and identify high-leverage automation opportunities using an AI readiness diagnostic</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Watch real AI native workflows in action — from brief to deliverable in minutes, not weeks</li>
           </ul>
-          <div style="background:#F6F5F5;border-radius:8px;padding:12px 16px;font-size:0.82rem;color:#2E3A4A"><strong style="color:#FF294E">Session Output:</strong> Personal AI toolkit and 3 activated GTM workflows ready for immediate use</div>
+          <div style="background:#F6F5F5;border-radius:8px;padding:12px 16px;font-size:0.82rem;color:#2E3A4A"><strong style="color:var(--red-ink)">Session Output:</strong> Personal AI toolkit and 3 activated GTM workflows ready for immediate use</div>
         </div>
       </details>
 
       <!-- Week 2: Character -->
       <details style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px">
         <summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024">
-          <span><span style="font-size:0.72rem;font-weight:700;color:#FF294E;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Session 2 · Character</span>The Judgment Layer — Ethics, Rigour &amp; Decision-Making in AI-Powered Strategy</span>
+          <span><span style="font-size:0.72rem;font-weight:700;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Session 2 · Character</span>The Judgment Layer — Ethics, Rigour &amp; Decision-Making in AI-Powered Strategy</span>
           <span style="font-size:1.1rem;color:#7A94A8">+</span>
         </summary>
         <div style="padding:0 24px 20px;background:#fff">
           <ul style="list-style:none;padding:0;margin:8px 0 12px">
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Structured decision-making models for when to trust, override, or augment AI-generated outputs</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Bias, hallucination, data privacy, and responsible AI use in GTM contexts — with real case studies</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>How cognitive biases affect both AI outputs and human interpretation — and how to design for better judgment</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Live workshop: critique and refine AI-generated positioning, messaging, and competitive analysis</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Structured decision-making models for when to trust, override, or augment AI-generated outputs</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Bias, hallucination, data privacy, and responsible AI use in GTM contexts — with real case studies</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>How cognitive biases affect both AI outputs and human interpretation — and how to design for better judgment</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Live workshop: critique and refine AI-generated positioning, messaging, and competitive analysis</li>
           </ul>
-          <div style="background:#F6F5F5;border-radius:8px;padding:12px 16px;font-size:0.82rem;color:#2E3A4A"><strong style="color:#FF294E">Session Output:</strong> A personal Judgment Protocol — your decision framework for AI assisted GTM work</div>
+          <div style="background:#F6F5F5;border-radius:8px;padding:12px 16px;font-size:0.82rem;color:#2E3A4A"><strong style="color:var(--red-ink)">Session Output:</strong> A personal Judgment Protocol — your decision framework for AI assisted GTM work</div>
         </div>
       </details>
 
       <!-- Week 3: Cadence -->
       <details style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px">
         <summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024">
-          <span><span style="font-size:0.72rem;font-weight:700;color:#FF294E;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Session 3 · Cadence</span>Cadence at Scale — Building Your Agentic Operating System for Repeatable Growth</span>
+          <span><span style="font-size:0.72rem;font-weight:700;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Session 3 · Cadence</span>Cadence at Scale — Building Your Agentic Operating System for Repeatable Growth</span>
           <span style="font-size:1.1rem;color:#7A94A8">+</span>
         </summary>
         <div style="padding:0 24px 20px;background:#fff">
           <ul style="list-style:none;padding:0;margin:8px 0 12px">
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Design AI native operating rhythms — from weekly GTM sprints to quarterly planning cycles that compound over time</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Roles, skills, and team structures for AI-augmented GTM organisations — who does what when AI handles 60% of execution</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Build playbooks, SOPs, and governance frameworks that scale AI native GTM across functions and geographies</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Architect the technology stack for agentic transformation — integrating copilots, agents, automation, and measurement</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Design AI native operating rhythms — from weekly GTM sprints to quarterly planning cycles that compound over time</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Roles, skills, and team structures for AI-augmented GTM organisations — who does what when AI handles 60% of execution</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Build playbooks, SOPs, and governance frameworks that scale AI native GTM across functions and geographies</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Architect the technology stack for agentic transformation — integrating copilots, agents, automation, and measurement</li>
           </ul>
-          <div style="background:#F6F5F5;border-radius:8px;padding:12px 16px;font-size:0.82rem;color:#2E3A4A"><strong style="color:#FF294E">Session Output:</strong> Draft Agentic Transformation Roadmap — a 90-day plan for implementing AI native GTM in your organisation</div>
+          <div style="background:#F6F5F5;border-radius:8px;padding:12px 16px;font-size:0.82rem;color:#2E3A4A"><strong style="color:var(--red-ink)">Session Output:</strong> Draft Agentic Transformation Roadmap — a 90-day plan for implementing AI native GTM in your organisation</div>
         </div>
       </details>
 
       <!-- Week 4: Capstone -->
       <details style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px">
         <summary style="padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:800;font-size:0.95rem;color:#021024">
-          <span><span style="font-size:0.72rem;font-weight:700;color:#FF294E;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 4 · Capstone</span>Capstone &amp; Certification</span>
+          <span><span style="font-size:0.72rem;font-weight:700;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Week 4 · Capstone</span>Capstone &amp; Certification</span>
           <span style="font-size:1.1rem;color:#7A94A8">+</span>
         </summary>
         <div style="padding:0 24px 20px;background:#fff">
           <ul style="list-style:none;padding:0;margin:8px 0 12px">
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Present your complete Agentic GTM Operating Model — toolkit, judgment protocol, and 90-day transformation roadmap</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Expert practitioner review — strategic quality, applicability, and rigour assessment</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Portfolio documentation — practitioner-assessed, LinkedIn-ready, and employer-recognised</li>
-            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Brixgate Expert Practitioner Certificate — Product Marketing</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Present your complete Agentic GTM Operating Model — toolkit, judgment protocol, and 90-day transformation roadmap</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Expert practitioner review — strategic quality, applicability, and rigour assessment</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Portfolio documentation — practitioner-assessed, LinkedIn-ready, and employer-recognised</li>
+            <li style="font-size:0.88rem;color:#4A5568;padding:8px 0;border-bottom:1px solid #F0EDE9;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Brixgate Expert Practitioner Certificate — Product Marketing</li>
           </ul>
         </div>
       </details>
@@ -475,7 +475,7 @@
 <section class="section-pad bg-white">
   <div class="container">
     <div class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Tools &amp; Platforms</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Tools &amp; Platforms</div>
       <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark);margin-bottom:8px">13+ AI Tools Used in This Sprint</h2>
       <p style="font-size:0.88rem;color:#4A5568;margin-bottom:28px">You will work hands-on with the AI copilots, agentic assistants, and workflow automation platforms reshaping Product Marketing execution. Real stacks, not toy environments.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px"><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">ChatGPT</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Claude</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Microsoft Copilot</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Perplexity AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Notion AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">HubSpot AI</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Salesforce Einstein</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Clearbit</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Copy.ai</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Jasper</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Dovetail</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Otter.ai</div><div style="padding:10px 16px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:8px;font-size:0.82rem;font-weight:700;color:#2E3A4A;white-space:nowrap">Make / Zapier AI</div></div>
@@ -487,7 +487,7 @@
 <section class="section-pad bg-white">
   <div class="container">
     <div class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Programme Cohorts</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Programme Cohorts</div>
       <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark);margin-bottom:8px">Open Cohorts</h2>
       <p style="font-size:0.88rem;color:#4A5568;margin-bottom:28px">Cohort-based delivery means you learn alongside peers in your field and leave with a network, not just a certificate.</p>
       <div id="cohort-cards-container" style="display:flex;flex-wrap:wrap;gap:20px">
@@ -503,14 +503,14 @@
   <div class="container">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start" class="fade-up">
       <div>
-        <div class="eyebrow-tag" style="color:var(--red)">Who Is This For</div>
+        <div class="eyebrow-tag" style="color:var(--red-ink)">Who Is This For</div>
         <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark);margin-bottom:8px">Built for Product Marketing Professionals</h2>
         <p style="font-size:0.88rem;color:#4A5568;line-height:1.7;margin-bottom:28px">This programme is designed for cross-functional GTM leaders ready to build AI native capability. If you own positioning, messaging, pipeline, or revenue growth — this sprint is for you.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="padding:14px 20px;background:#EFF6FF;border-radius:10px;font-size:0.88rem;font-weight:700;color:#1D4ED8">Product Marketing Manager</div><div style="padding:14px 20px;background:#FFF7ED;border-radius:10px;font-size:0.88rem;font-weight:700;color:#C2410C">GTM &amp; Revenue Operations</div><div style="padding:14px 20px;background:#F0FFF4;border-radius:10px;font-size:0.88rem;font-weight:700;color:#15803D">Strategy &amp; Transformation Lead</div><div style="padding:14px 20px;background:#FDF4FF;border-radius:10px;font-size:0.88rem;font-weight:700;color:#7E22CE">Head of Marketing / CMO</div><div style="padding:14px 20px;background:#FFF1F2;border-radius:10px;font-size:0.88rem;font-weight:700;color:#BE123C">Founder / Business Operator</div><div style="padding:14px 20px;background:#FFFBEB;border-radius:10px;font-size:0.88rem;font-weight:700;color:#B45309">Growth &amp; Demand Gen Leader</div></div>
       </div>
       <div>
         <div style="font-size:0.75rem;font-weight:800;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px">Eligibility Criteria</div>
-        <ul style="list-style:none;padding:0;margin:0 0 28px"><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Product marketing, GTM, or growth professional with 2+ years of commercial or go-to-market experience</li><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Responsible for at least one GTM function — positioning, messaging, pipeline, enablement, or customer insight</li><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:#FF294E;flex-shrink:0">&#10003;</span>Readiness to integrate AI into live GTM workflows and your team's operating model</li></ul>
+        <ul style="list-style:none;padding:0;margin:0 0 28px"><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Product marketing, GTM, or growth professional with 2+ years of commercial or go-to-market experience</li><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Responsible for at least one GTM function — positioning, messaging, pipeline, enablement, or customer insight</li><li style="font-size:0.88rem;color:#4A5568;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E8E3DE"><span style="color:var(--red-ink);flex-shrink:0">&#10003;</span>Readiness to integrate AI into live GTM workflows and your team's operating model</li></ul>
         <a href="apply.html?level=Professional" class="btn btn-primary btn-lg" style="display:inline-flex">Apply for This Programme</a>
       </div>
     </div>
@@ -521,7 +521,7 @@
 <section class="section-pad bg-white" style="display:none">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px" class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">What You Will Master</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">What You Will Master</div>
       <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;color:var(--bg-dark)">The Three AI Skills That Will Define<br />Your Edge in Product Marketing</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
@@ -555,25 +555,25 @@
     <div class="sprint-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
       <div class="card fade-up" style="padding:28px 24px">
         <div style="font-size:1.8rem;margin-bottom:12px">🎯</div>
-        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px">Week 0</div>
+        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:8px">Week 0</div>
         <h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Field Assessment</h3>
         <p style="font-size:0.82rem;color:var(--muted);line-height:1.55">Map your current AI maturity and identify the highest-leverage skills for your specific role in Product Marketing.</p>
       </div>
       <div class="card fade-up" style="padding:28px 24px">
         <div style="font-size:1.8rem;margin-bottom:12px">👥</div>
-        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px">Week 1</div>
+        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:8px">Week 1</div>
         <h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Placed in Your Cohort</h3>
         <p style="font-size:0.82rem;color:var(--muted);line-height:1.55">You join a small, curated cohort of Product Marketing professionals — led by a verified Expert Practitioner who has deployed AI in your exact domain.</p>
       </div>
       <div class="card fade-up" style="padding:28px 24px">
         <div style="font-size:1.8rem;margin-bottom:12px">🚀</div>
-        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px">Weeks 2–4</div>
+        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:8px">Weeks 2–4</div>
         <h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Structured Sprint</h3>
         <p style="font-size:0.82rem;color:var(--muted);line-height:1.55">Live sessions, applied projects, and peer accountability. Every session builds directly on your Product Marketing context — not generic AI theory.</p>
       </div>
       <div class="card fade-up" style="padding:28px 24px">
         <div style="font-size:1.8rem;margin-bottom:12px">🏆</div>
-        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:8px">End of Sprint</div>
+        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--red-ink);margin-bottom:8px">End of Sprint</div>
         <h3 style="font-size:0.95rem;font-weight:800;color:var(--white);margin-bottom:8px">Certification</h3>
         <p style="font-size:0.82rem;color:var(--muted);line-height:1.55">Receive your Brixgate Expert Practitioner Certificate — field-verified, practitioner-assessed, and employer-ready in Product Marketing.</p>
       </div>
@@ -586,34 +586,34 @@
   <div class="container">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center" class="fade-up">
       <div>
-        <div class="eyebrow-tag" style="color:var(--red)">Real Deliverables</div>
+        <div class="eyebrow-tag" style="color:var(--red-ink)">Real Deliverables</div>
         <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:900;color:var(--bg-dark);line-height:1.25;margin-bottom:20px">Six Tangible Deliverables You Walk Away With.</h2>
         <p style="font-size:0.95rem;color:#4A5568;line-height:1.7;margin-bottom:28px">Not slide decks. Not theory. Activated tools, decision frameworks, and an executable roadmap that immediately changes how your GTM operates.</p>
         <a href="apply.html?level=Professional" class="btn btn-primary btn-lg">Apply for This Programme</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:20px">
             <div style="display:flex;align-items:flex-start;gap:14px">
-              <span style="color:var(--red);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
+              <span style="color:var(--red-ink);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
               <span style="font-size:0.92rem;color:var(--muted);line-height:1.5"><strong style="color:#2E3A4A">Personal AI Toolkit</strong> — curated tools, prompts, and workflow templates activated during Session 1</span>
             </div>
             <div style="display:flex;align-items:flex-start;gap:14px">
-              <span style="color:var(--red);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
+              <span style="color:var(--red-ink);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
               <span style="font-size:0.92rem;color:var(--muted);line-height:1.5"><strong style="color:#2E3A4A">3 Activated GTM Workflows</strong> — ready to deploy in your role the week you finish</span>
             </div>
             <div style="display:flex;align-items:flex-start;gap:14px">
-              <span style="color:var(--red);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
+              <span style="color:var(--red-ink);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
               <span style="font-size:0.92rem;color:var(--muted);line-height:1.5"><strong style="color:#2E3A4A">Judgment Protocol</strong> — your personal decision framework for responsible, rigorous AI use in GTM</span>
             </div>
             <div style="display:flex;align-items:flex-start;gap:14px">
-              <span style="color:var(--red);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
+              <span style="color:var(--red-ink);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
               <span style="font-size:0.92rem;color:var(--muted);line-height:1.5"><strong style="color:#2E3A4A">90-Day Transformation Roadmap</strong> — an executable plan for implementing agentic GTM across people, process, and platform</span>
             </div>
             <div style="display:flex;align-items:flex-start;gap:14px">
-              <span style="color:var(--red);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
+              <span style="color:var(--red-ink);font-size:1.1rem;line-height:1.4;flex-shrink:0">✓</span>
               <span style="font-size:0.92rem;color:var(--muted);line-height:1.5"><strong style="color:#2E3A4A">Practitioner Network</strong> — a cohort of peers navigating the same AI native GTM transformation</span>
             </div>
         <div style="margin-top:8px;padding:20px;background:rgba(255,41,78,0.06);border:1.5px solid rgba(255,41,78,0.2);border-radius:12px">
-          <div style="font-size:0.78rem;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Plus</div>
+          <div style="font-size:0.78rem;font-weight:800;color:var(--red-ink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Plus</div>
           <p style="font-size:0.88rem;color:#2E3A4A;line-height:1.5;margin:0">Brixgate Expert Practitioner Certificate — field-verified in Product Marketing, practitioner-assessed, and recognised by employers across Africa and internationally.</p>
         </div>
       </div>
@@ -625,7 +625,7 @@
 <section class="section-pad bg-dark">
   <div class="container">
     <div class="fade-up" style="margin-bottom:36px">
-      <div class="eyebrow-tag" style="color:var(--red)">Your Practitioner</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Your Practitioner</div>
       <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900">Taught by Someone Who Has Done It</h2>
       <p style="font-size:0.88rem;color:var(--muted);margin-top:8px">Not a generalist trainer. A practitioner who has deployed AI in this exact field and will show you exactly how.</p>
     </div>
@@ -635,7 +635,7 @@
           <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#FF294E,#FF5748);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:14px">I</div>
           <div style="font-size:0.92rem;font-weight:800;color:#fff;margin-bottom:4px">Ikenna Okeke</div>
           <div style="font-size:0.72rem;color:#7A94A8;line-height:1.5;margin-bottom:12px">Global Product Marketing Lead, Microsoft</div>
-          <div style="font-size:0.72rem;font-weight:700;color:#FF294E">Agentic AI Portfolio</div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--red-ink)">Agentic AI Portfolio</div>
         </div>
         <div style="padding:36px 40px">
           <p style="font-size:0.9rem;color:var(--muted);line-height:1.75;margin-bottom:24px">Ikenna Okeke is a Product Marketing Lead at Microsoft, where he architects GTM systems, operational frameworks, and enterprise adoption strategies for Microsoft's Agentic AI portfolio. A cross-industry B2B/B2C strategist and speaker at PMM Summit Seattle, he brings deep expertise in competitive intelligence, narrative design, behavioral psychology, and portfolio marketing — uniquely positioned to teach the next generation of AI native GTM leaders.</p>
@@ -651,7 +651,7 @@
 <section class="section-pad bg-white">
   <div class="container">
     <div style="text-align:center;margin-bottom:36px" class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Alumni Reviews</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Alumni Reviews</div>
       <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark)">What Practitioners Say</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px"><div style="background:#F9F8F7;border:1px solid #E8E3DE;border-radius:14px;padding:28px 24px" class="fade-up"><div style="color:#F59E0B;font-size:0.95rem;margin-bottom:16px">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="font-size:0.88rem;color:#2E3A4A;line-height:1.75;margin-bottom:20px">"My competitive intelligence workflow used to take half a day. After Session 1, I had an AI native process that runs in 20 minutes. The positioning briefs I now produce are sharper and more differentiated."</p><div style="font-size:0.75rem;font-weight:700;color:#7A94A8">Senior PMM · Brixgate Alumni</div></div><div style="background:#F9F8F7;border:1px solid #E8E3DE;border-radius:14px;padding:28px 24px" class="fade-up"><div style="color:#F59E0B;font-size:0.95rem;margin-bottom:16px">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="font-size:0.88rem;color:#2E3A4A;line-height:1.75;margin-bottom:20px">"The Judgment Protocol from Session 2 changed how my team reviews AI-generated messaging. We now have a clear framework for when to trust, refine, or override — and output quality has measurably improved."</p><div style="font-size:0.75rem;font-weight:700;color:#7A94A8">Head of Marketing · Brixgate Alumni</div></div><div style="background:#F9F8F7;border:1px solid #E8E3DE;border-radius:14px;padding:28px 24px" class="fade-up"><div style="color:#F59E0B;font-size:0.95rem;margin-bottom:16px">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="font-size:0.88rem;color:#2E3A4A;line-height:1.75;margin-bottom:20px">"I walked out with a 90-day roadmap I could actually hand to my VP. Not a theory exercise — a real operating plan for how our GTM team uses AI at scale."</p><div style="font-size:0.75rem;font-weight:700;color:#7A94A8">GTM Operations Lead · Brixgate Alumni</div></div></div>
@@ -663,7 +663,7 @@
   <div class="container">
     <div style="max-width:760px;margin:0 auto" class="fade-up">
       <div style="text-align:center;margin-bottom:32px">
-        <div class="eyebrow-tag" style="color:var(--red)">FAQ</div>
+        <div class="eyebrow-tag" style="color:var(--red-ink)">FAQ</div>
         <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--bg-dark)">Common Questions</h2>
       </div>
       <details style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:18px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:700;font-size:0.92rem;color:#021024">Who is this programme designed for?<span style="font-size:1.1rem;color:#7A94A8;flex-shrink:0;margin-left:12px">+</span></summary><div style="padding:16px 24px 20px;background:#F9F8F7"><p style="font-size:0.88rem;color:#4A5568;line-height:1.75;margin:0">This programme is for Product Marketing Managers, GTM leaders, revenue operations professionals, founders, and anyone responsible for positioning, messaging, pipeline, or commercial strategy. No technical or coding background required.</p></div></details><details style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:18px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:700;font-size:0.92rem;color:#021024">We already use AI tools. Will this still add value?<span style="font-size:1.1rem;color:#7A94A8;flex-shrink:0;margin-left:12px">+</span></summary><div style="padding:16px 24px 20px;background:#F9F8F7"><p style="font-size:0.88rem;color:#4A5568;line-height:1.75;margin:0">Yes. The gap is rarely tool access — it is systematic integration. This programme takes GTM teams from ad-hoc AI use to consistent, measurable capability embedded in how you actually go to market.</p></div></details><details style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:18px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:700;font-size:0.92rem;color:#021024">Do I need a technical background?<span style="font-size:1.1rem;color:#7A94A8;flex-shrink:0;margin-left:12px">+</span></summary><div style="padding:16px 24px 20px;background:#F9F8F7"><p style="font-size:0.88rem;color:#4A5568;line-height:1.75;margin:0">No. This programme is built for commercial and strategic leaders, not engineers. The focus is on judgment, systems thinking, and applied AI — not code. If you can craft a brief or run a campaign, you are ready for this.</p></div></details><details style="border:1px solid #E8E3DE;border-radius:12px;overflow:hidden;margin-bottom:12px"><summary style="padding:18px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;background:#fff;font-weight:700;font-size:0.92rem;color:#021024">Can we run this as a team?<span style="font-size:1.1rem;color:#7A94A8;flex-shrink:0;margin-left:12px">+</span></summary><div style="padding:16px 24px 20px;background:#F9F8F7"><p style="font-size:0.88rem;color:#4A5568;line-height:1.75;margin:0">Yes — and we recommend it. GTM teams that go through the sprint together build shared workflows, shared vocabulary, and a common operating model. Corporate seat pricing is available for 2+ participants.</p></div></details>
@@ -675,7 +675,7 @@
 <section class="section-pad" style="background:#F6F4F2">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px" class="fade-up">
-      <div class="eyebrow-tag" style="color:var(--red)">Why This Investment Pays Off</div>
+      <div class="eyebrow-tag" style="color:var(--red-ink)">Why This Investment Pays Off</div>
       <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;color:#021024;line-height:1.25">What This Sprint Actually Buys You</h2>
       <p style="font-size:0.95rem;color:#4A5568;max-width:600px;margin:16px auto 0;line-height:1.7">Product managers who drive AI adoption in their teams consistently advance faster — and organisations are paying a clear premium to hire them.</p>
     </div>
@@ -708,31 +708,31 @@
         <h3 style="font-size:1.2rem;font-weight:900;color:#021024;margin-bottom:28px">Everything Included. No Extras.</h3>
         <div style="display:flex;flex-direction:column;gap:16px">
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">8 Live Practitioner Sessions</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">2 sessions per week across 4 weeks — interactive, applied, no pre-recorded lectures.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Field Assessment Before You Start</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Know exactly where you are and what matters most for your specific Product Marketing role.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">All AI Tools &amp; Platform Access</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Every tool used in the sprint is provided. No additional subscriptions required.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Peer Cohort of Product Marketing Professionals</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Learn alongside practitioners solving the same problems you face — a network, not just a cohort.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Capstone Project &amp; Portfolio Artefact</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">A real AI-Augmented Product System — built during the sprint, reviewed by your practitioner, and yours to deploy.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Brixgate Expert Practitioner Certificate</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Verifiable digital credential, LinkedIn badge, and field-verified assessment — employer-ready in Product Marketing.</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:flex-start">
-            <div style="min-width:28px;height:28px;background:#FF294E;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
+            <div style="min-width:28px;height:28px;background:var(--red-fill);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:0.75rem;font-weight:900">✓</span></div>
             <div><div style="font-size:0.9rem;font-weight:700;color:#021024;margin-bottom:2px">Lifetime Alumni Network Access</div><div style="font-size:0.82rem;color:#4A5568;line-height:1.5">Post-sprint access to the Brixgate Alumni community across all fields and cohorts.</div></div>
           </div>
         </div>
@@ -743,9 +743,9 @@
         <div style="background:#021024;border-radius:16px;padding:36px">
           <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#7A94A8;margin-bottom:16px">By the End of Week 4, You Will Have</div>
           <div style="display:flex;flex-direction:column;gap:14px">
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:#FF294E;font-size:1.1rem;line-height:1.3;flex-shrink:0"></span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Ship product specs from brief to review-ready in hours, not days</span></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:#FF294E;font-size:1.1rem;line-height:1.3;flex-shrink:0"> </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Build AI assisted user research that surfaces insights competitors miss</span></div>
-            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:#FF294E;font-size:1.1rem;line-height:1.3;flex-shrink:0"> </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Create a living product roadmap that updates based on live data signals</span></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--red-ink);font-size:1.1rem;line-height:1.3;flex-shrink:0"></span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Ship product specs from brief to review-ready in hours, not days</span></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--red-ink);font-size:1.1rem;line-height:1.3;flex-shrink:0"> </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Build AI assisted user research that surfaces insights competitors miss</span></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--red-ink);font-size:1.1rem;line-height:1.3;flex-shrink:0"> </span><span style="font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.6">Create a living product roadmap that updates based on live data signals</span></div>
           </div>
         </div>
 
@@ -765,7 +765,7 @@
               <div style="font-size:0.78rem;font-weight:800;color:#7A94A8;white-space:nowrap;margin-left:16px">₦500K–₦2M · No outcomes</div>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0">
-              <div><div style="font-size:0.82rem;font-weight:800;color:#FF294E">Brixgate Expert Practitioner Sprint</div><div style="font-size:0.75rem;color:#4A5568;margin-top:2px">Live. Built for your field. Led by practitioners. Real deliverable. Certified.</div></div>
+              <div><div style="font-size:0.82rem;font-weight:800;color:var(--red-ink)">Brixgate Expert Practitioner Sprint</div><div style="font-size:0.75rem;color:#4A5568;margin-top:2px">Live. Built for your field. Led by practitioners. Real deliverable. Certified.</div></div>
               <div style="font-size:0.78rem;font-weight:800;color:#021024;white-space:nowrap;margin-left:16px">Everything included</div>
             </div>
           </div>
@@ -796,7 +796,7 @@
         This field is not open yet. When it is scheduled, the fee is shown on the
         application form before you pay anything, and it comes from the same place
         the invoice does. Corporate and team programmes are quoted per proposal —
-        <a href="organisations.html" style="color:var(--red);font-weight:650">talk to us about an organisation</a>.
+        <a href="organisations.html" style="color:var(--red-ink);font-weight:650">talk to us about an organisation</a>.
       </p>
     </div>
     <div id="pricing-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:860px;margin:0 auto" class="stagger">
@@ -806,13 +806,13 @@
 </section>
 
 <!-- ====== CTA ====== -->
-<section class="section-pad" style="background:var(--red);text-align:center">
+<section class="section-pad" style="background:var(--red-fill);text-align:center" data-on-red>
   <div class="container">
     <div class="fade-up">
       <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#fff;margin-bottom:16px">Ready to Become an AI Native<br />Product Marketing Professional?</h2>
       <p style="font-size:1rem;color:rgba(255,255,255,0.82);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto">Seats are limited per cohort. Apply in under 2 minutes — no essays, no references required.</p>
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-        <a href="apply.html?level=Professional" class="btn btn-lg" style="background:#fff;color:var(--red);font-weight:900">Apply to Become a Brixer</a>
+        <a href="apply.html?level=Professional" class="btn btn-lg" style="background:#fff;color:var(--red-ink);font-weight:900">Apply to Become a Brixer</a>
         <a href="#quiz-field" class="btn btn-lg" style="background:transparent;border:2px solid rgba(255,255,255,0.5);color:#fff">Validate Your Level First</a>
       </div>
     </div>
@@ -959,7 +959,7 @@ function applyHref(extra) {
       if (!el) return;
       if (!visible.length) {
         var applyLink = applyHref();
-        el.innerHTML = '<p style="color:#7A94A8;font-size:0.9rem">No upcoming cohorts right now. <a href="' + applyLink + '" style="color:var(--red);font-weight:700">Register your interest</a> and we\'ll tell you the moment the next cohort opens.</p>';
+        el.innerHTML = '<p style="color:#7A94A8;font-size:0.9rem">No upcoming cohorts right now. <a href="' + applyLink + '" style="color:var(--red-ink);font-weight:700">Register your interest</a> and we\'ll tell you the moment the next cohort opens.</p>';
         return;
       }
       el.innerHTML = visible.map(renderCard).join('');
@@ -994,33 +994,33 @@ function applyHref(extra) {
       '<div style="font-size:2.2rem;font-weight:900;color:var(--white);margin-bottom:4px">' + priceSpans(ind.breakdowns) + '</div>' +
       '<div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Per person / programme</div>' +
       '<ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px">' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Full 4-week sprint</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Field assessment</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Expert-led cohort sessions</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Expert Practitioner Certificate</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Full 4-week sprint</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Field assessment</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Expert-led cohort sessions</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Expert Practitioner Certificate</li>' +
       '</ul>' +
       '<a href="' + applyBase + '" class="btn btn-outline" style="width:100%;justify-content:center;display:flex">Apply Now</a></div>';
-    if (team) html += '<div class="card fade-up" style="padding:32px 28px;border-color:var(--red);position:relative">' +
-      '<div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:0.7rem;font-weight:800;padding:4px 14px;border-radius:50px;white-space:nowrap">Most Popular</div>' +
+    if (team) html += '<div class="card fade-up" style="padding:32px 28px;border-color:var(--red-ink);position:relative">' +
+      '<div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red-fill);color:#fff;font-size:0.7rem;font-weight:800;padding:4px 14px;border-radius:50px;white-space:nowrap">Most Popular</div>' +
       '<div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px">Team</div>' +
       '<div style="font-size:2.2rem;font-weight:900;color:var(--white);margin-bottom:4px">' + priceSpans(team.breakdowns) + '</div>' +
       '<div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Per seat / programme</div>' +
       '<ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px">' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Everything in Individual</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Organisation-aligned cohort</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Manager progress reporting</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Invoice billing available</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Everything in Individual</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Organisation-aligned cohort</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Manager progress reporting</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Invoice billing available</li>' +
       '</ul>' +
       '<a href="' + applyBase + '&type=team" class="btn btn-primary" style="width:100%;justify-content:center;display:flex">Apply Now</a></div>';
     html += '<div class="card fade-up" style="padding:32px 28px">' +
       '<div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px">Corporate</div>' +
-      '<div style="font-size:1.6rem;font-weight:900;color:var(--red);margin-bottom:4px">Custom Pricing</div>' +
+      '<div style="font-size:1.6rem;font-weight:900;color:var(--red-ink);margin-bottom:4px">Custom Pricing</div>' +
       '<div style="font-size:0.8rem;color:var(--muted);margin-bottom:24px">Tailored to your organisation</div>' +
       '<ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px">' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Everything in Teams tier</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Dedicated cohort manager</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Custom curriculum design</li>' +
-      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red)">✓</span>Enterprise reporting</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Everything in Teams tier</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Dedicated cohort manager</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Custom curriculum design</li>' +
+      '<li style="font-size:0.85rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span style="color:var(--red-ink)">✓</span>Enterprise reporting</li>' +
       '</ul>' +
       '<a href="organisations.html#contact" class="btn btn-outline" style="width:100%;justify-content:center;display:flex">Contact Us</a></div>';
     el.innerHTML = html;
