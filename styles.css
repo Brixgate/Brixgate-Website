@@ -55,6 +55,34 @@
   color: #fff !important;
 }
 
+/* ---------- Skip link ----------
+   First focusable element on every page. Hidden until it takes focus, then it
+   pins itself to the top-left so a keyboard user can see where they are. The
+   nav, its dropdown and the More menu are ~20 tab stops before the content
+   begins; without this every visit pays that toll. */
+.skip-link {
+  /* fixed, not absolute: absolute positions against the document, so a user
+     who has scrolled and then tabs back would reveal it above the viewport. */
+  position: fixed;
+  left: 8px;
+  top: -64px;
+  z-index: 10000;
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 0 0 10px 10px;
+  background: var(--red-fill);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top .18s ease;
+}
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
 /* ---------- Red in context ----------
    --red-ink is the colour of red TEXT. On the light surfaces it has to be the
    darker red (#D6002C, 5.39:1 on white; the brand #FF294E is only 3.7:1).
