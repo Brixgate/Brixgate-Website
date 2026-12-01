@@ -1086,6 +1086,69 @@
     .lp .lp-pkgs-label { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); padding: 16px 0 6px; }
 
     /* ============================================================
+       ACCREDITATION
+       ============================================================ */
+    .lp .lp-accred {
+      position: relative; overflow: hidden;
+      background: var(--lp-ink); color: #fff;
+      border-radius: 32px;
+      padding: 72px;
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px; align-items: center;
+    }
+    .lp .lp-accred::before { content: ''; position: absolute; left: -140px; bottom: -180px; width: 540px; height: 540px; background: radial-gradient(closest-side, rgba(255,41,78,.32), rgba(255,41,78,0)); filter: blur(10px); pointer-events: none; }
+    .lp .lp-accred::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(240deg, transparent 40%, #000); mask-image: linear-gradient(240deg, transparent 40%, #000); pointer-events: none; }
+    .lp .lp-accred > * { position: relative; z-index: 1; }
+    .lp .lp-accred .lp-h2 { color: #fff; margin-bottom: 18px; }
+    .lp .lp-accred .lp-h2 .red { color: var(--lp-red); }
+    .lp .lp-accred .lp-lead { color: rgba(255,255,255,.74); margin: 0 0 30px; max-width: 48ch; }
+    .lp .lp-accred .lp-eyebrow { color: rgba(255,255,255,.6); }
+
+    .lp .lp-accred-points { display: grid; gap: 14px; margin: 0 0 34px; padding: 0; list-style: none; }
+    .lp .lp-accred-points li { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; line-height: 1.55; color: rgba(255,255,255,.82); }
+    .lp .lp-accred-points svg { flex: none; margin-top: 3px; color: var(--lp-red); }
+
+    /* The seal is warm and light, so it sits on a white plaque rather than
+       floating on the navy, where its white feathering would dissolve. */
+    .lp .lp-accred-plaque {
+      background: #fff; border-radius: var(--lp-r-md, 20px);
+      padding: 40px 32px 28px; text-align: center;
+      box-shadow: 0 30px 70px -28px rgba(0,0,0,.65);
+    }
+    .lp .lp-accred-plaque img { display: block; margin: 0 auto; width: 168px; height: 168px; object-fit: contain; }
+    .lp .lp-accred-org {
+      margin: 18px 0 0; font-size: .95rem; font-weight: 800; line-height: 1.4;
+      letter-spacing: -0.01em; color: var(--lp-ink);
+    }
+    .lp .lp-accred-rule { height: 1px; background: rgba(2,16,36,.12); margin: 20px 0 16px; }
+    /* Not var(--lp-red): #FF294E on white is 3.7:1, under the 4.5 floor for
+       text this size. #D6002C is the same red a shade down and clears it at
+       5.4:1. Sized up from .68rem for the same reason. */
+    .lp .lp-accred-role {
+      font-size: .74rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+      color: #D6002C;
+    }
+    .lp .lp-accred-verify {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 14px;
+      font-size: .78rem; font-weight: 700; color: #4A5868; text-decoration: none;
+      /* padding, not just line-height: the link measured 22px tall, under the
+         24px minimum target size in SC 2.5.8. */
+      padding: 4px 2px 5px; border-bottom: 1px solid rgba(2,16,36,.18);
+    }
+    .lp .lp-accred-verify:hover { color: var(--lp-ink); border-bottom-color: var(--lp-ink); }
+    .lp .lp-accred-verify svg { flex: none; color: #6B7A90; }
+
+    @media (max-width: 980px) {
+      .lp .lp-accred { grid-template-columns: 1fr; gap: 44px; padding: 56px 36px; }
+      .lp .lp-accred-plaque { max-width: 360px; margin: 0 auto; }
+    }
+    @media (max-width: 560px) {
+      .lp .lp-accred { padding: 44px 24px; border-radius: 24px; }
+      .lp .lp-accred-plaque { padding: 32px 22px 24px; }
+      .lp .lp-accred-plaque img { width: 132px; height: 132px; }
+      .lp .lp-accred .lp-btn { width: 100%; justify-content: center; }
+    }
+
+    /* ============================================================
        GLOBAL
        ============================================================ */
     .lp .lp-countries { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
@@ -2672,6 +2735,54 @@
 <!-- ============================================================
      VIDEOS
      ============================================================ -->
+<!-- ============================================================
+     ACCREDITATION
+     Placed in the credibility run (experts, testimonials) because this is
+     where someone is deciding whether the certificate is worth anything.
+     Claims here are deliberately narrow: that we are listed, and that the
+     listing can be checked. Nothing about reach or recognition that the
+     register itself does not say.
+     ============================================================ -->
+<section class="lp-section tight" id="accreditation">
+  <div class="lp-container">
+    <div class="lp-accred fade-up">
+
+      <div>
+        <span class="lp-eyebrow">Global accreditation</span>
+        <h2 class="lp-h2">Accredited by the <span class="red">ACTD</span>.</h2>
+        <p class="lp-lead">Brixgate is an accredited training provider of the American Council of Training and Development, an international accreditation body based in the United States.</p>
+
+        <ul class="lp-accred-points">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Our accreditation is listed publicly on the ACTD register, under our own name.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Certificates issued on completion carry that accreditation.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Anyone can check it &mdash; an employer, a client, or a school &mdash; without going through us.</span></li>
+        </ul>
+
+        <a href="https://www.actd.us/brixgate/" target="_blank" rel="noopener" class="lp-btn lp-btn-white">View our ACTD listing
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="lp-accred-plaque">
+        <picture>
+          <source srcset="/assets/badges/actd-full.webp" type="image/webp">
+          <img src="/assets/badges/actd-full.png" width="168" height="168"
+               alt="Seal of the American Council of Training and Development"
+               loading="lazy" decoding="async">
+        </picture>
+        <p class="lp-accred-org">American Council of<br/>Training and Development</p>
+        <div class="lp-accred-rule"></div>
+        <div class="lp-accred-role">Accredited Training Provider</div>
+        <a class="lp-accred-verify" href="https://www.actd.us/brixgate/" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          actd.us/brixgate
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <section class="lp-section">
   <div class="lp-container">
     <div class="lp-head center fade-up">
