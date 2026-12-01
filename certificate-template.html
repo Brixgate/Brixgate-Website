@@ -334,10 +334,10 @@
   <meta property="og:site_name" content="Brixgate" />
   <meta property="og:url" content="https://brixgate.com/certificate-template.html" />
   <meta property="og:title" content="Brixgate Certificate Template" />
-  <meta property="og:image" content="https://brixgate.com/assets/og-brixgate.jpg" />
+  <meta property="og:image" content="https://brixgate.com/assets/og-brixgate.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Brixgate Certificate Template" />
-  <meta name="twitter:image" content="https://brixgate.com/assets/og-brixgate.jpg" />
+  <meta name="twitter:image" content="https://brixgate.com/assets/og-brixgate.webp" />
   <meta name="robots" content="noindex, follow" />
 <script src="tracking.js"></script>
 </head>
@@ -391,7 +391,7 @@
             Replace {{CERT_URL_ENCODED}} with encodeURIComponent({{CERT_URL}})
             e.g. https://api.qrserver.com/v1/create-qr-code/?size=140x140&data={{CERT_URL_ENCODED}}&margin=2
           -->
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data={{CERT_URL_ENCODED}}&margin=2" alt="Verification QR" />
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data={{CERT_URL_ENCODED}}&margin=2" alt="Verification QR" loading="lazy" decoding="async">
         </div>
         <div class="cert-id-mono">{{CERT_ID}}</div>
       </div>

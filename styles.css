@@ -975,7 +975,7 @@ section { width: 100%; }
 .hero-map-overlay {
   position: absolute;
   inset: 0;
-  background-image: url('assets/Maps.png');
+  background-image: url('assets/Maps.webp');
   background-size: 72% auto;
   background-position: right 4% center;
   background-repeat: no-repeat;

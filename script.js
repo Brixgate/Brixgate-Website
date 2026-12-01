@@ -512,7 +512,7 @@ window.tierLabelToRatingLevel = function(label) {
     return '<span class="bx-actd-mark">' +
              '<picture>' +
                '<source srcset="/assets/badges/actd.webp" type="image/webp">' +
-               '<img src="/assets/badges/actd.png" width="' + px + '" height="' + px + '" ' +
+               '<img src="/assets/badges/actd.webp" width="' + px + '" height="' + px + '" ' +
                     'alt="' + NAME + '" loading="lazy" decoding="async">' +
              '</picture>' +
            '</span>';
