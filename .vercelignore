@@ -1,0 +1,10 @@
+# Internal specs and notes. These are engineering documents that name
+# unresolved pricing problems and policy gaps; they should not be readable
+# at dev.brixgate.com/docs/. The production deploy excludes them too, in
+# .github/workflows/deploy.yml.
+docs/
+*.md
+tools/
+build.sh
+*.zip
+*.pem

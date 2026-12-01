@@ -95,6 +95,8 @@ jobs:
             --exclude='*.zip' \
             --exclude='*.pem' \
             --exclude='README*' \
+            --exclude='docs/' \
+            --exclude='*.md' \
             -e "ssh -p ${{ env.SSH_PORT }}" \
             ./ ${{ env.SSH_USER }}@${{ env.SSH_HOST }}:/var/www/html/
           code=$?
