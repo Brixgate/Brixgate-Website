@@ -6,6 +6,37 @@
 
 ---
 
+## Status — 1 December 2026
+
+Three of the findings below are **fixed and verified on dev**. The rest stand.
+
+| Finding | State |
+|---|---|
+| Brand red fails AA as text, both directions | **fixed** — `--red-ink` / `--red-fill`, zero red failures across 20 pages |
+| No `<main>` on 54 of 62 pages; no skip link anywhere | **fixed** — 51 of 55 pages; the 4 left out are redirect stubs |
+| Media shipped unprocessed; 184/570 images lazy | **fixed** — served assets ~83 MB → 19.6 MB; 451/588 lazy |
+| Homepage scrolls 24 px horizontally at 375 px | open |
+| Mobile nav has no `aria-expanded` / `aria-controls` | open |
+| `outline:none` in 22 files, including `apply.html` | open |
+| No `aria-live` region | open |
+| `ai-readiness.html` has no viewport meta | open (it is a redirect stub, so low impact) |
+| Heading hierarchy skips | open |
+| Footer links under the 24 px touch minimum | open |
+| 137 instances of functional text under 11 px | open |
+| Secondary text `#6b7a90` at 4.36:1 | open |
+| 13 pages with no meta description | open |
+
+Two things found while fixing the above, not in the original audit:
+
+- `assets/` holds **89.9 MB that nothing references** — superseded originals
+  plus older strays. Costs deploy size, not load time.
+- The heaviest single resource on the homepage is now **`three.min.js` at
+  589 KB**, which is larger than every image on the page combined.
+
+The score below is as measured on 12 Nov and has not been recomputed.
+
+---
+
 ## Health score
 
 | # | Dimension | Score | Key finding |
