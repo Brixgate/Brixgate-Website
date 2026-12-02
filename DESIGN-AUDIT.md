@@ -292,9 +292,8 @@ Verified after the move: 44 pages, 815 images, **0 broken references**.
 
 ### Surfaced by the move, still open
 
-- **`og:image` and `twitter:image` point at a WebP** on all 46 pages
-  (`assets/og-brixgate.webp`). WhatsApp does not render WebP link previews, and
-  LinkedIn is unreliable with it — so sharing a Brixgate link in those places
-  likely shows no image. `assets/og-brixgate.jpg` is the same 1200x630 artwork
-  in the format every scraper reads; it is kept in `assets/` for this reason.
-  Fix is a one-line swap of the extension in the two meta tags across 46 files.
+- ~~**`og:image` and `twitter:image` point at a WebP**~~ — **fixed 2 December
+  2026.** All 89 occurrences across 46 pages now point at
+  `assets/og-brixgate.jpg` (same 1200x630 artwork, the format every scraper
+  reads). WhatsApp does not render WebP link previews and LinkedIn is
+  unreliable with it, so link previews were likely blank before this.
