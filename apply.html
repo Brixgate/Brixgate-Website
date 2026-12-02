@@ -1432,8 +1432,8 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
       <a class="nav-wide-only" href="organisations.html">For Organisations</a>
       <a href="https://wa.me/2348079160291?text=Hi%20Brixgate%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20in%20my%20Field%20programme." target="_blank" rel="noopener">Chat with us</a>
       <div class="nav-more" style="display:none">
-        <button type="button" class="nav-more-btn" aria-haspopup="true">More <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div class="nav-more-menu">
+        <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="nav-more-menu" id="nav-more-menu">
           <a href="experts.html">Experts</a>
           <a href="organisations.html">For Organisations</a>
         </div>
@@ -1443,11 +1443,11 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
       <a href="https://portal.brixgate.com/login" class="btn btn-outline-dark btn-sm" target="_blank" rel="noopener">Login</a>
       <a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a>
     </div>
-    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<div class="nav-mobile">
+<div class="nav-mobile" id="nav-mobile">
   <a href="index.html">Home</a>
   <a href="programme.html">Programmes</a>
   <a href="foundations.html" class="nav-mobile-sub">AI Foundations</a>
@@ -1493,7 +1493,9 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
           <h1 class="ap-side-h" id="ap-side-prog">AI in my Field</h1>
           <p class="ap-side-sub">Live, with a practitioner who has already done it in your field.</p>
 
-          <div class="ap-price-box">
+          <!-- aria-atomic: the fee is meaningless read alone, so the
+               label and the amount are announced together. -->
+          <div class="ap-price-box" role="status" aria-live="polite" aria-atomic="true">
             <div class="ap-price-k">Programme fee</div>
             <div class="ap-price-v" id="ap-side-price">—</div>
             <div class="ap-price-meta">
@@ -2012,14 +2014,14 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
                 <div style="font-size:0.72rem;color:var(--muted);margin-top:3px" id="review-cohort-start-line"></div>
               </div>
             </div>
-            <div class="price-row total">
+            <div class="price-row total" role="status" aria-live="polite" aria-atomic="true">
               <span class="price-row-label" id="review-total-label">Total Due Today</span>
               <span class="price-row-value" id="review-total">—</span>
             </div>
           </div>
 
           <!-- Error banner for pay-step errors — shown on THIS panel so user always sees it -->
-          <div id="review-error-banner" style="display:none;background:rgba(255,41,78,0.08);border:1.5px solid rgba(255,41,78,0.35);border-radius:12px;padding:14px 16px;margin-bottom:16px">
+          <div id="review-error-banner" role="alert" style="display:none;background:rgba(255,41,78,0.08);border:1.5px solid rgba(255,41,78,0.35);border-radius:12px;padding:14px 16px;margin-bottom:16px">
             <div id="review-error-title" style="font-size:0.85rem;font-weight:800;color:var(--red-ink);margin-bottom:4px"></div>
             <div id="review-error-body" style="font-size:0.82rem;color:rgba(255,255,255,0.75);line-height:1.5"></div>
           </div>

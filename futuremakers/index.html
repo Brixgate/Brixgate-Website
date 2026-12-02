@@ -312,8 +312,8 @@ body.fm { --fm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--fm-nav-
       <a class="nav-wide-only" href="/experts.html">Experts</a>
       <a class="nav-wide-only" href="/organisations.html">For Organisations</a>
       <div class="nav-more" style="display:none">
-        <button type="button" class="nav-more-btn" aria-haspopup="true">More <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div class="nav-more-menu">
+        <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="nav-more-menu" id="nav-more-menu">
           <a href="/experts.html">Experts</a>
           <a href="/organisations.html">For Organisations</a>
         </div>
@@ -324,7 +324,7 @@ body.fm { --fm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--fm-nav-
       <a href="/apply.html" class="btn btn-primary btn-sm">Apply Now</a>
     </div>
 
-    <button class="nav-hamburger" aria-label="Menu">
+    <button class="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile">
       <span></span><span></span><span></span>
     </button>
   </div>

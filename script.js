@@ -114,6 +114,10 @@
     hamburger.addEventListener('click', () => {
       open = !open;
       mobileNav.classList.toggle('open', open);
+      /* The button, not the panel, carries the state: a screen reader
+         announces it when the button is focused, which is where the
+         user already is when they press it. */
+      hamburger.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
 
       // Animate hamburger lines
@@ -135,6 +139,7 @@
       a.addEventListener('click', () => {
         open = false;
         mobileNav.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
         const lines = hamburger.querySelectorAll('span');
         lines.forEach(l => { l.style.transform = ''; l.style.opacity = ''; });
@@ -428,6 +433,47 @@ window.tierLabelToRatingLevel = function(label) {
 (function() {
   var el = document.getElementById('footer-year');
   if (el) el.textContent = new Date().getFullYear();
+}());
+
+/* ── "More" nav menu: keep aria-expanded truthful ──
+   The menu is opened by CSS (:hover and :focus-within), so there is no JS
+   state to read. Rather than duplicate that logic and risk the two
+   disagreeing, ask the element what the CSS currently decided and mirror
+   it onto the button, so every route in — pointer or keyboard — reports
+   correctly.
+
+   The listeners are on document and window, not on the wrapper. A wrapper
+   focusout does not fire when the whole window loses focus, which left the
+   button claiming the menu was open after the user had tabbed away; the
+   document-level pair plus window blur closes that gap. */
+(function () {
+  var wraps = document.querySelectorAll('.nav-more');
+  if (!wraps.length) return;
+
+  function syncAll() {
+    Array.prototype.forEach.call(wraps, function (wrap) {
+      var btn = wrap.querySelector('.nav-more-btn');
+      if (!btn) return;
+      var open = false;
+      try { open = wrap.matches(':hover') || wrap.matches(':focus-within'); }
+      catch (e) { open = wrap.contains(document.activeElement); }
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  }
+  /* focusout fires before focus lands on the next element, so read the
+     state on the next tick or the menu looks shut while the user is
+     still tabbing through it. */
+  function soon() { setTimeout(syncAll, 0); }
+
+  document.addEventListener('focusin', soon);
+  document.addEventListener('focusout', soon);
+  window.addEventListener('blur', soon);
+  window.addEventListener('focus', soon);
+  Array.prototype.forEach.call(wraps, function (wrap) {
+    wrap.addEventListener('mouseenter', soon);
+    wrap.addEventListener('mouseleave', soon);
+  });
+  syncAll();
 }());
 
 /* ── Nav programmes dropdown (chevron toggle) ── */

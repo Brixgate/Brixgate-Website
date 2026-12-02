@@ -15,16 +15,16 @@ Three of the findings below are **fixed and verified on dev**. The rest stand.
 | Brand red fails AA as text, both directions | **fixed** — `--red-ink` / `--red-fill`, zero red failures across 20 pages |
 | No `<main>` on 54 of 62 pages; no skip link anywhere | **fixed** — 51 of 55 pages; the 4 left out are redirect stubs |
 | Media shipped unprocessed; 184/570 images lazy | **fixed** — served assets ~83 MB → 19.6 MB; 451/588 lazy |
-| Homepage scrolls 24 px horizontally at 375 px | open |
-| Mobile nav has no `aria-expanded` / `aria-controls` | open |
-| `outline:none` in 22 files, including `apply.html` | open |
-| No `aria-live` region | open |
+| Homepage scrolls 24 px horizontally at 375 px | **not a bug** — see below |
+| Mobile nav has no `aria-expanded` / `aria-controls` | **fixed** — hamburger and More, 46 pages |
+| `outline:none` in **17** files, including `apply.html` | **fixed** — one `:focus-visible` rule, 0 contrast failures across 55 pages |
+| No `aria-live` region | **fixed** — fee, total and payment errors on `apply.html` |
 | `ai-readiness.html` has no viewport meta | open (it is a redirect stub, so low impact) |
-| Heading hierarchy skips | open |
+| Heading hierarchy skips; **8** pages have more than one `<h1>`, not just `apply.html` | open |
 | Footer links under the 24 px touch minimum | open |
 | 137 instances of functional text under 11 px | open |
 | Secondary text `#6b7a90` at 4.36:1 | open |
-| 13 pages with no meta description | open |
+| **14** pages with no meta description, 11 of them callback/payment stubs | open |
 
 Two things found while fixing the above, not in the original audit:
 
@@ -297,3 +297,33 @@ Verified after the move: 44 pages, 815 images, **0 broken references**.
   `assets/og-brixgate.jpg` (same 1200x630 artwork, the format every scraper
   reads). WhatsApp does not render WebP link previews and LinkedIn is
   unreliable with it, so link previews were likely blank before this.
+
+## Corrections to this document — 2 December 2026
+
+Re-measured against the codebase; three of the counts above were wrong in
+both directions, and one finding does not reproduce.
+
+| Claim | Measured |
+|---|---|
+| `outline:none` in 22 files | **17** (the 22 counted `dist/` and worktree copies) |
+| 13 pages with no meta description | **14** |
+| Multiple `<h1>` on `apply.html` | **8 pages**, not one |
+
+### The 24 px horizontal scroll does not reproduce
+
+At 375 px the homepage reports `scrollWidth` 398 against `clientWidth` 375,
+which is where the 24 px came from. But the page cannot actually be scrolled
+horizontally: `scrollLeft` stays 0 on `documentElement`, on `body` and via
+`window.scrollTo`, because `body` already sets `overflow-x: hidden`.
+
+The 23 px gap is the classic scrollbar. `window.innerWidth` is 398 while
+`clientWidth` and `100vw` are both 375, and `.nav` and `.region-banner` are
+`position: fixed` with `left:0; right:0`, so they size to the containing
+block including the scrollbar gutter. Only their *background* extends under
+it; the hamburger sits at 320–364, fully visible, and nothing is clipped.
+
+On a phone, where scrollbars are overlaid rather than reserved, the gap does
+not exist at all. The finding was derived from `scrollWidth - clientWidth`
+without checking whether scrolling was possible. No change was made: the
+candidate fix is `overflow-x: hidden` on `html`, which risks breaking
+`position: sticky` in the 12 files that use it, to no benefit.

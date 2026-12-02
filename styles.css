@@ -83,6 +83,48 @@
   outline-offset: -6px;
 }
 
+/* ---------- Keyboard focus ----------
+   Around 30 declarations across the site set outline:none on inputs and
+   buttons, and several of them are inline style attributes, which no
+   stylesheet selector can override without !important. Rather than chase
+   each one — and have the next hand-written form reintroduce it — this
+   single rule puts the ring back for keyboard users everywhere.
+
+   It is :focus-visible, not :focus, so a mouse click still shows nothing.
+   That is what those outline:none declarations were actually trying to
+   achieve, so this keeps their intent and returns only the part that was
+   never theirs to remove.
+
+   --red-ink is the context-aware token: it resolves to #D6002C on light
+   surfaces (5.39:1) and #FF294E on dark ones (5.15:1), so the ring clears
+   3:1 against its background on both halves of the site. */
+:focus-visible {
+  outline: 3px solid var(--red-ink) !important;
+  outline-offset: 2px !important;
+}
+
+/* The ring is drawn 2px OUTSIDE the element, so what it has to contrast
+   against is the surface the element sits on — not the element's own fill.
+   A red button on a white page therefore keeps the red ring (5.39:1 on
+   white); it is only inside a red section that the ring needs to be white.
+   Getting this backwards puts a white ring on the white nav bar. */
+[data-on-red] a:focus-visible,
+[data-on-red] button:focus-visible,
+a[data-on-red]:focus-visible,
+button[data-on-red]:focus-visible,
+.footer-bottom a:focus-visible,
+.footer-bottom button:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 2px !important;
+}
+
+/* The skip link is on a red fill, and its ring sits inside the pill. */
+.skip-link:focus,
+.skip-link:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: -6px !important;
+}
+
 /* ---------- Red in context ----------
    --red-ink is the colour of red TEXT. On the light surfaces it has to be the
    darker red (#D6002C, 5.39:1 on white; the brand #FF294E is only 3.7:1).
