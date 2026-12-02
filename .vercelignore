@@ -8,3 +8,4 @@ tools/
 build.sh
 *.zip
 *.pem
+assets/_originals/

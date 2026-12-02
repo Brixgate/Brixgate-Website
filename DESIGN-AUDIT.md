@@ -279,3 +279,22 @@ The chip is the page's one urgency signal and it's the weakest text on it. Darke
 - WhatsApp links carry `target="_blank" rel="noopener"`
 - Heading order clean; the single `h2→h5` skip comes from the shared footer
 - The **More** dropdown renders correctly at 1024 px and is absent at 1440 px
+
+## Unreferenced assets — archived, not deleted (2 December 2026)
+
+The 80 MB that nothing references now lives in `assets/_originals/`, excluded
+from both deploys. These are the full-resolution sources the optimised `.webp`
+files were generated from, so they are kept: a future page may need to re-crop
+or re-export one, and a 600px WebP cannot be turned back into a 2161x2700
+original.
+
+Verified after the move: 44 pages, 815 images, **0 broken references**.
+
+### Surfaced by the move, still open
+
+- **`og:image` and `twitter:image` point at a WebP** on all 46 pages
+  (`assets/og-brixgate.webp`). WhatsApp does not render WebP link previews, and
+  LinkedIn is unreliable with it — so sharing a Brixgate link in those places
+  likely shows no image. `assets/og-brixgate.jpg` is the same 1200x630 artwork
+  in the format every scraper reads; it is kept in `assets/` for this reason.
+  Fix is a one-line swap of the extension in the two meta tags across 46 files.

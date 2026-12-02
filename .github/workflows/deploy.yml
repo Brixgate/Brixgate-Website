@@ -96,6 +96,7 @@ jobs:
             --exclude='*.pem' \
             --exclude='README*' \
             --exclude='docs/' \
+            --exclude='assets/_originals/' \
             --exclude='*.md' \
             -e "ssh -p ${{ env.SSH_PORT }}" \
             ./ ${{ env.SSH_USER }}@${{ env.SSH_HOST }}:/var/www/html/
