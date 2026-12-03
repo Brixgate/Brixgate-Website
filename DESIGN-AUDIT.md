@@ -20,10 +20,10 @@ Three of the findings below are **fixed and verified on dev**. The rest stand.
 | `outline:none` in **17** files, including `apply.html` | **fixed** — one `:focus-visible` rule, 0 contrast failures across 55 pages |
 | No `aria-live` region | **fixed** — fee, total and payment errors on `apply.html` |
 | `ai-readiness.html` has no viewport meta | open (it is a redirect stub, so low impact) |
-| Heading hierarchy skips; **8** pages have more than one `<h1>`, not just `apply.html` | open |
-| Footer links under the 24 px touch minimum | open |
-| 137 instances of functional text under 11 px | open |
-| Secondary text `#6b7a90` at 4.36:1 | open |
+| Heading hierarchy skips | **fixed** — 0 skips across 22 pages |
+| Footer links under the 24 px touch minimum | **fixed** — every footer link ≥ 24 px |
+| 137 instances of functional text under 11 px | **fixed** — 11 px floor; 0 remaining |
+| Secondary text `#6b7a90` at 4.36:1 | **fixed** — and four more colours it was hiding |
 | **14** pages with no meta description, 11 of them callback/payment stubs | open |
 
 Two things found while fixing the above, not in the original audit:
@@ -327,3 +327,36 @@ not exist at all. The finding was derived from `scrollWidth - clientWidth`
 without checking whether scrolling was possible. No change was made: the
 candidate fix is `overflow-x: hidden` on `html`, which risks breaking
 `position: sticky` in the 12 files that use it, to no benefit.
+
+## Second pass — 3 December 2026
+
+Measured across 22 pages and 1,210 rendered text nodes:
+
+| | Before | After |
+|---|---|---|
+| Contrast failures | 115 | **0** |
+| Text under 11 px | 267 declarations | **0** |
+| Footer links under 24 px | all of them | **0** |
+| Heading-level skips | 10 pages | **0** |
+| Horizontal overflow | 0 | **0** |
+
+### What the one flagged colour was hiding
+
+The audit named `#6b7a90` at 4.36:1. Fixing it exposed four more, none of
+which were listed: `#98A4B5` at 2.12:1, `#7B8A9E` at 3.23:1, `#8A96A3` at
+3.01:1, and the status green `#16A34A` at 3.30:1 under white text. The
+original figure was also measured against white — on the site's cream
+surfaces the same colour is 3.98:1, and on one chip 3.66:1.
+
+### Three colours are complementary pairs, not wrong values
+
+`#7A94A8` is 6.01:1 on the navy shell and 2.91:1 on cream. `#5D6A7D` is the
+exact reverse. The same holds for the two greens. Neither value is wrong;
+each is wrong *somewhere*, so they follow the surface through `--muted-ink`
+and `--green-ink`, the way the two reds already do through `--red-ink`.
+Several hundred are written inline as `style="color:#7A94A8"`, which no
+selector can override, so an attribute match routes the literal through the
+token.
+
+A blanket swap of that one literal would have broken 305 places on the dark
+shell. It was caught by measuring both surfaces before committing, not after.

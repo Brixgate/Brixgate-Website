@@ -21,6 +21,9 @@ body.ps {
   /* Mapped onto the site's tokens rather than redeclared, so the
      store follows the brand if the brand ever moves. */
   --ps-n:    var(--bg-dark);
+  /* NOT aliased to --red-ink: a custom property is substituted where it is
+     declared, so an alias here would freeze to this page's value and ignore
+     the dark sections. Rules below use var(--red-ink) directly. */
   --ps-r:    var(--red);
   --ps-o:    var(--orange);
   --ps-bg:   var(--bg-light);
@@ -39,7 +42,7 @@ body.ps {
 /* ---------- shared type ---------- */
 .ps .ps-blk { padding: 52px 0; }
 .ps .ps-eyebrow {
-  color: var(--ps-r); font-weight: 800; text-transform: uppercase;
+  color: var(--red-ink); font-weight: 800; text-transform: uppercase;
   letter-spacing: .1em; font-size: .76rem; margin-bottom: 8px;
 }
 .ps h2.ps-t {
@@ -56,7 +59,7 @@ body.ps {
   transition: var(--transition); border: 0; cursor: pointer; font: inherit;
   font-weight: 700;
 }
-.ps .ps-btn-red { background: var(--ps-r); color: #fff; box-shadow: 0 8px 22px #ff294e44; }
+.ps .ps-btn-red { background: var(--red-fill); color: #fff; box-shadow: 0 8px 22px #ff294e44; }
 .ps .ps-btn-red:hover { background: #E01F42; transform: translateY(-1px); }
 .ps .ps-btn-dark { background: var(--ps-n); color: #fff; }
 .ps .ps-btn-ghost { border: 1.5px solid #ffffff55; color: #fff; background: none; }
@@ -106,7 +109,7 @@ body.ps {
 }
 .ps .ps-reel .ps-cap small {
   display: block; color: #FFB3C0; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .08em; font-size: .68rem;
+  letter-spacing: .08em; font-size: 0.6875rem;
 }
 .ps .ps-reel .ps-cap b { font-size: 1.08rem; }
 .ps .ps-dots { position: absolute; right: 14px; top: 14px; display: flex; gap: 5px; z-index: 2; }
@@ -196,7 +199,7 @@ body.ps {
 .ps .ps-card .ps-bd { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .ps .ps-card h3 { font-size: 1.12rem; line-height: 1.25; letter-spacing: -.01em; color: var(--ps-n); }
 .ps .ps-hooks { list-style: none; color: var(--ps-mut); font-size: .88rem; display: grid; gap: 3px; padding: 0; margin: 0; }
-.ps .ps-hooks li:before { content: '→ '; color: var(--ps-r); font-weight: 800; }
+.ps .ps-hooks li:before { content: '→ '; color: var(--red-ink); font-weight: 800; }
 .ps .ps-card .ps-ft {
   margin-top: auto; padding-top: 12px; display: flex; align-items: center;
   justify-content: space-between; border-top: 1px dashed var(--ps-line);
@@ -204,7 +207,7 @@ body.ps {
 .ps .ps-price { font-weight: 800; font-size: 1.3rem; color: var(--ps-n); letter-spacing: -.02em; }
 .ps .ps-price s { color: #97A1B1; font-size: .88rem; font-weight: 500; margin-left: 6px; }
 .ps .ps-usd { display: block; font-size: .74rem; font-weight: 600; color: var(--ps-mut); letter-spacing: 0; }
-.ps .ps-go { color: var(--ps-r); font-weight: 800; font-size: .9rem; }
+.ps .ps-go { color: var(--red-ink); font-weight: 800; font-size: .9rem; }
 
 /* Two different nothings: no packs at all, and nothing matching a
    search. They read differently, so they are separate elements. */
@@ -233,7 +236,7 @@ body.ps {
 
 /* ---------- pack page ---------- */
 .ps .ps-crumb { padding: 20px 0 0; color: var(--ps-mut); font-size: .88rem; }
-.ps .ps-crumb a { color: var(--ps-r); font-weight: 700; }
+.ps .ps-crumb a { color: var(--red-ink); font-weight: 700; }
 .ps .ps-pv { display: grid; grid-template-columns: 1.3fr 1fr; gap: 34px; padding: 22px 0 50px; align-items: start; }
 .ps .ps-pv .ps-scene { border-radius: 20px; box-shadow: 0 20px 50px #02102433; }
 .ps .ps-pv h1 {
@@ -259,7 +262,7 @@ body.ps {
 }
 .ps .ps-box .ps-price { font-size: 2rem; }
 .ps .ps-box .ps-flag {
-  display: inline-block; background: #FFF0F2; color: var(--ps-r); font-size: .72rem;
+  display: inline-block; background: #FFF0F2; color: var(--red-ink); font-size: .72rem;
   font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
 }
 .ps .ps-box label { display: block; font-size: .8rem; font-weight: 700; margin: 12px 0 5px; color: #33415A; }

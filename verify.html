@@ -22,7 +22,7 @@
 body.vf{
   --vf-bg:#040B16; --vf-card:#0C1728;
   --vf-line:rgba(255,255,255,.10); --vf-line-2:rgba(255,255,255,.18);
-  --vf-body:rgba(255,255,255,.66); --vf-muted:rgba(255,255,255,.44);
+  --vf-body:rgba(255,255,255,.66); --vf-muted:rgba(255,255,255,0.5);
   --vf-ok:#4ADE80; --vf-ok-deep:#15803D;
   --vf-r:14px; --vf-r-lg:22px;
   --vf-ease:cubic-bezier(.22,1,.36,1);
@@ -79,7 +79,7 @@ body.vf ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   letter-spacing:.06em; text-transform:uppercase; outline:none;
   transition:border-color .22s, background .22s, box-shadow .22s;
 }
-.vf-field input::placeholder{ color:rgba(255,255,255,.32); letter-spacing:.04em; }
+.vf-field input::placeholder{ color:rgba(255,255,255,0.5); letter-spacing:.04em; }
 .vf-field input:focus{
   border-color:rgba(255,138,107,.85); background:rgba(255,255,255,.13);
   box-shadow:0 0 0 3px rgba(255,87,72,.18);
@@ -144,7 +144,7 @@ body.vf ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.12);
   display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
 }
-.vf-cid span{ font-size:.68rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:rgba(255,255,255,.5); }
+.vf-cid span{ font-size: 0.6875rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:rgba(255,255,255,.5); }
 .vf-cid b{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.95rem; color:#fff; letter-spacing:.05em; }
 
 /* the credential summary */
@@ -153,7 +153,7 @@ body.vf ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:var(--vf-card); border:1px solid var(--vf-line);
 }
 .vf-cred-h{ padding:26px 28px 22px; border-bottom:1px solid var(--vf-line); }
-.vf-cred-k{ font-size:.67rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--vf-muted); }
+.vf-cred-k{ font-size: 0.6875rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--vf-muted); }
 .vf-cred-name{ font-size:1.7rem; font-weight:800; letter-spacing:-.035em; color:#fff; margin-top:8px; line-height:1.15; }
 .vf-cred-prog{ font-size:.98rem; color:#FF8A6B; font-weight:650; margin-top:7px; }
 .vf-rows{ padding:8px 28px 22px; }
@@ -164,7 +164,7 @@ body.vf ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 
 /* what the check actually confirmed — facts drawn from the response */
 .vf-checks{ margin-top:18px; border-radius:var(--vf-r-lg); background:var(--vf-card); border:1px solid var(--vf-line); padding:24px 28px 22px; }
-.vf-checks h4{ font-size:.67rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--vf-muted); margin:0 0 14px; }
+.vf-checks h4{ font-size: 0.6875rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--vf-muted); margin:0 0 14px; }
 .vf-check{ display:flex; gap:12px; align-items:flex-start; padding:10px 0; font-size:.9rem; line-height:1.6; color:var(--vf-body); }
 .vf-check svg{ flex-shrink:0; margin-top:3px; color:var(--vf-ok); }
 .vf-check b{ color:#fff; font-weight:650; }

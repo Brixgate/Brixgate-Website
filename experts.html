@@ -19,7 +19,7 @@
 body.ex{
   --ex-bg:#040B16; --ex-surface:#08111F; --ex-card:#0C1728;
   --ex-line:rgba(255,255,255,.10); --ex-line-2:rgba(255,255,255,.17);
-  --ex-body:rgba(255,255,255,.66); --ex-muted:rgba(255,255,255,.44);
+  --ex-body:rgba(255,255,255,.66); --ex-muted:rgba(255,255,255,0.5);
   --ex-cream:#F6F5F5; --ex-ink:#0A1424; --ex-ink-body:#43536A; --ex-ink-line:#E4DFD9;
   --ex-r:15px; --ex-r-lg:22px;
   --ex-ease:cubic-bezier(.22,1,.36,1);
@@ -33,7 +33,7 @@ body.ex ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .ex-cream-sec{ background:var(--ex-cream); color:var(--ex-ink); }
 .ex-cream-sec .ex-h2{ color:var(--ex-ink); }
 .ex-cream-sec .ex-lead{ color:var(--ex-ink-body); }
-.ex-cream-sec .ex-label .t{ color:#7B8A9E; }
+.ex-cream-sec .ex-label .t{ color:#5F6E84; }
 .ex-surface-sec{ background:var(--ex-surface); }
 .ex-tint{
   background:
@@ -43,7 +43,7 @@ body.ex ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 }
 .ex-label{ display:inline-flex; align-items:center; gap:11px; margin-bottom:20px; }
 .ex-label .n{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.68rem; font-weight:700;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 0.6875rem; font-weight:700;
   letter-spacing:.1em; color:#fff; background:linear-gradient(135deg,var(--g-deep),var(--g-red));
   padding:4px 9px; border-radius:6px;
 }
@@ -134,6 +134,7 @@ body.ex ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:linear-gradient(140deg, rgba(255,41,78,.2), rgba(27,58,92,.36));
   border:1px solid rgba(255,255,255,.12); color:#FF8A6B;
 }
+.ex-val h3,
 .ex-val h4{ font-size:1.04rem; font-weight:750; letter-spacing:-.02em; color:#fff; margin:0 0 9px; }
 .ex-val p{ font-size:.88rem; line-height:1.65; color:var(--ex-body); margin:0; }
 
@@ -157,7 +158,7 @@ body.ex ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .expert-role{ font-size:.82rem; color:var(--ex-ink-body); margin-top:4px; line-height:1.45; }
 .expert-bio{ font-size:.88rem; line-height:1.66; color:var(--ex-ink-body); margin:0 0 16px; flex:1; }
 .expert-field-tag{
-  align-self:flex-start; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  align-self:flex-start; font-size: 0.6875rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
   color:var(--g-deep); background:rgba(255,41,78,.08); border:1px solid rgba(255,41,78,.2);
   padding:5px 10px; border-radius:7px; margin-bottom:16px;
 }
@@ -170,7 +171,7 @@ body.ex ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .credential-badge svg{ color:#15803D; flex-shrink:0; }
 /* loading + empty states */
 #experts-loading, #experts-error{ text-align:center; padding:52px 24px; }
-#experts-loading{ color:#7B8A9E; font-size:.92rem; }
+#experts-loading{ color:#5F6E84; font-size:.92rem; }
 #experts-error{
   max-width:620px; margin-inline:auto; border-radius:var(--ex-r);
   background:#fff; border:1px dashed #D8D3CC; color:var(--ex-ink-body);
@@ -192,6 +193,7 @@ body.ex ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:linear-gradient(140deg,rgba(255,255,255,.42),rgba(255,255,255,.08));
   -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:14px;
 }
+.ex-step h3,
 .ex-step h4{ font-size:1.14rem; font-weight:750; letter-spacing:-.025em; color:#fff; margin:0 0 10px; }
 .ex-step p{ font-size:.89rem; line-height:1.68; color:rgba(255,255,255,.7); margin:0; }
 
@@ -367,17 +369,17 @@ html.ex-anim .ex-rise{ opacity:0; }
     <div class="ex-vals" data-stagger>
       <div class="ex-val ex-rise">
         <div class="ex-val-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-        <h4>They have shipped it, not just read it</h4>
+        <h3>They have shipped it, not just read it</h3>
         <p>Every expert has deployed AI inside the profession they teach, and can show what it changed. Teaching comes second to having done the work.</p>
       </div>
       <div class="ex-val ex-rise">
         <div class="ex-val-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div>
-        <h4>They will tell you what not to automate</h4>
+        <h3>They will tell you what not to automate</h3>
         <p>The most valuable sessions are the ones where an expert says a workflow should stay human. You cannot get that from a course that is selling AI.</p>
       </div>
       <div class="ex-val ex-rise">
         <div class="ex-val-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <h4>Their name is on your certificate</h4>
+        <h3>Their name is on your certificate</h3>
         <p>The credential carries the assessment of the practitioner who reviewed your capstone. That is a person putting their reputation behind your work.</p>
       </div>
     </div>
@@ -417,17 +419,17 @@ html.ex-anim .ex-rise{ opacity:0; }
     <div class="ex-steps" data-stagger>
       <div class="ex-step ex-rise">
         <div class="ex-step-n">01</div>
-        <h4>You complete a field assessment</h4>
+        <h3>You complete a field assessment</h3>
         <p>A short diagnostic on where you actually sit: your role, your tools, and the workflows you want to change. It takes minutes, not hours.</p>
       </div>
       <div class="ex-step ex-rise">
         <div class="ex-step-n">02</div>
-        <h4>We match on field, not availability</h4>
+        <h3>We match on field, not availability</h3>
         <p>You are paired with a practitioner from your profession whose applied experience lines up with the problems you brought.</p>
       </div>
       <div class="ex-step ex-rise">
         <div class="ex-step-n">03</div>
-        <h4>They review and sign your capstone</h4>
+        <h3>They review and sign your capstone</h3>
         <p>The same expert who taught you assesses what you built and writes the assessment that appears on your verifiable certificate.</p>
       </div>
     </div>
@@ -516,9 +518,9 @@ html.ex-anim .ex-rise{ opacity:0; }
           <a href="mailto:we@brixgate.com" class="social-icon" aria-label="Email" title="Email us"><img src="assets/gmail.png" alt="Email" width="22" height="22" style="display:block" loading="lazy" decoding="async"></a>
         </div>
       </div>
-      <div class="footer-col"><h5>Programmes</h5><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
-      <div class="footer-col"><h5>Experts</h5><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="experts.html#qualify">Become an Expert</a></li></ul></div>
-      <div class="footer-col"><h5>Organisation</h5><ul><li><a href="about.html">About Brixgate</a></li><li><a href="organisations.html">For Organisations</a></li><li><a href="organisations.html#transform">Brixgate Transform</a></li><li><a href="organisations.html#contact">Get a Quote</a></li><li><a href="mailto:we@brixgate.com">we@brixgate.com</a></li></ul></div>
+      <div class="footer-col"><h2>Programmes</h2><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
+      <div class="footer-col"><h2>Experts</h2><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="experts.html#qualify">Become an Expert</a></li></ul></div>
+      <div class="footer-col"><h2>Organisation</h2><ul><li><a href="about.html">About Brixgate</a></li><li><a href="organisations.html">For Organisations</a></li><li><a href="organisations.html#transform">Brixgate Transform</a></li><li><a href="organisations.html#contact">Get a Quote</a></li><li><a href="mailto:we@brixgate.com">we@brixgate.com</a></li></ul></div>
     </div>
   </div>
   <div class="footer-bottom">

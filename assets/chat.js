@@ -89,7 +89,7 @@
 .bxc-typing i:nth-child(2){animation-delay:.18s}
 .bxc-typing i:nth-child(3){animation-delay:.36s}
 @keyframes bxcBlink{0%,60%,100%{opacity:.28;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.bxc-slow{align-self:flex-start;font-size:.74rem;color:#6B7A90;padding:0 4px}
+.bxc-slow{align-self:flex-start;font-size:.74rem;color:#5D6A7D;padding:0 4px}
 
 .bxc-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 18px 14px;background:#FAFBFC}
 .bxc-chip{font-family:inherit;font-size:.78rem;font-weight:600;color:#1B2A41;cursor:pointer;
@@ -112,8 +112,8 @@
 .bxc-retry{align-self:flex-start;margin-top:-4px;font-family:inherit;font-size:.78rem;font-weight:650;
  color:#FF294E;background:none;border:0;cursor:pointer;padding:2px 4px;text-decoration:underline}
 .bxc-retry:hover{color:#C4173A}
-.bxc-note{font-size:.68rem;color:#98A4B5;text-align:center;margin-top:9px}
-.bxc-note a{color:#6B7A90;text-decoration:underline}
+.bxc-note{font-size:0.6875rem;color:#5F6E84;text-align:center;margin-top:9px}
+.bxc-note a{color:#5D6A7D;text-decoration:underline}
 
 /* The floats stack bottom-up: WhatsApp (28-72), back-to-top (80-124,
    only once scrolled), chat above both. We move ours rather than

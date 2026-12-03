@@ -191,15 +191,15 @@
   <div class="container">
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0">
       <div style="padding:20px 24px;border-right:1px solid #1A3050">
-        <div style="font-size:0.68rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Application Closes</div>
+        <div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Application Closes</div>
         <div style="font-size:1rem;font-weight:800;color:#fff">June 5, 2026</div>
       </div>
       <div style="padding:20px 24px;border-right:1px solid #1A3050">
-        <div style="font-size:0.68rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Programme Duration</div>
+        <div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Programme Duration</div>
         <div style="font-size:1rem;font-weight:800;color:#fff">4 Weeks</div>
       </div>
       <div style="padding:20px 24px">
-        <div style="font-size:0.68rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Learning Format</div>
+        <div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Learning Format</div>
         <div style="font-size:1rem;font-weight:800;color:#fff">Live, Online</div>
       </div>
     </div>
@@ -495,7 +495,7 @@
         </div>
         <div style="padding:36px 40px">
           <p style="font-size:0.9rem;color:var(--muted);line-height:1.75;margin-bottom:24px">Ngozi is a senior HR practitioner with 11 years across financial services, FMCG, and tech companies in Africa. She has led full-cycle talent transformations and now helps HR leaders build AI-augmented people functions that improve decision quality, reduce bias, and free up bandwidth for genuine strategic work. Over 690 live sessions delivered.</p>
-          <div style="font-size:0.68rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">Core Expertise</div>
+          <div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">Core Expertise</div>
           <div><span style="display:inline-block;padding:5px 14px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:50px;font-size:0.78rem;font-weight:700;color:#2E3A4A;margin:4px 4px 4px 0">Talent Acquisition & Assessment</span><span style="display:inline-block;padding:5px 14px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:50px;font-size:0.78rem;font-weight:700;color:#2E3A4A;margin:4px 4px 4px 0">AI Ethics in HR</span><span style="display:inline-block;padding:5px 14px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:50px;font-size:0.78rem;font-weight:700;color:#2E3A4A;margin:4px 4px 4px 0">Performance Management</span><span style="display:inline-block;padding:5px 14px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:50px;font-size:0.78rem;font-weight:700;color:#2E3A4A;margin:4px 4px 4px 0">L&D Programme Design</span><span style="display:inline-block;padding:5px 14px;background:#F6F4F2;border:1px solid #E8E3DE;border-radius:50px;font-size:0.78rem;font-weight:700;color:#2E3A4A;margin:4px 4px 4px 0">HR Technology Strategy</span></div>
         </div>
       </div>
@@ -705,12 +705,12 @@
       </div>
 
       <div class="footer-col">
-        <h5>Programmes</h5>
+        <h2>Programmes</h2>
         <ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul>
       </div>
 
       <div class="footer-col">
-        <h5>Experts</h5>
+        <h2>Experts</h2>
         <ul>
           <li><a href="experts.html">Meet Our Experts</a></li>
           <li><a href="experts.html#qualify">Become an Expert</a></li>
@@ -720,7 +720,7 @@
       </div>
 
       <div class="footer-col">
-        <h5>Organisation</h5>
+        <h2>Organisation</h2>
         <ul>
           <li><a href="about.html">About Brixgate</a></li>
           <li><a href="organisations.html">Corporate Programmes</a></li>
@@ -775,7 +775,7 @@ var PROGRAM_ID = 0;
     if (fmt)        details.push({ l: 'Format',   v: fmt });
     if (instr)      details.push({ l: 'Lead Practitioner', v: instr });
     var detailsHtml = details.map(function(d) {
-      return '<div><div style="font-size:0.68rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">' + d.l + '</div>'
+      return '<div><div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">' + d.l + '</div>'
            + '<div style="font-size:0.95rem;font-weight:800;color:#021024">' + d.v + '</div></div>';
     }).join('');
     var footer = c.status !== 'CLOSED'

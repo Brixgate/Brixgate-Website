@@ -19,9 +19,9 @@
    touches is preserved verbatim.
    ============================================================ */
 :root{
-  --cb-ink:#021024; --cb-body:#4A5568; --cb-muted:#6B7A90; --cb-faint:#98A4B5;
+  --cb-ink:#021024; --cb-body:#4A5568; --cb-muted:#5D6A7D; --cb-faint:#5F6E84;
   --cb-line:#E6E8EC; --cb-surface:#F6F5F5;
-  --cb-red:var(--red-ink); --cb-deep:#C4173A; --cb-orange:#FF5748; --cb-green:#16A34A;
+  --cb-red:var(--red-ink); --cb-deep:#C4173A; --cb-orange:#FF5748; --cb-green:#15803D;
   --g-navy:#021024; --g-card:#0D1C34; --g-steel:#1B3A5C; --g-wine:#9A2335;
   --cb-ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -79,15 +79,15 @@ body{
 .cb-rail-logo img{ height:30px; width:auto; display:block; }
 
 .cb-rail-eyebrow{
-  margin-top:34px; font-size:.66rem; font-weight:800;
-  letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.46);
+  margin-top:34px; font-size: 0.6875rem; font-weight:800;
+  letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,0.5);
 }
 
 /* ---------- progress track ---------- */
 .cb-track{ margin-top:18px; list-style:none; padding:0; }
 .cb-track li{
   position:relative; padding:0 0 26px 34px; font-size:.86rem; line-height:1.45;
-  color:rgba(255,255,255,.44); transition:color .4s var(--cb-ease);
+  color:rgba(255,255,255,0.5); transition:color .4s var(--cb-ease);
 }
 .cb-track li:last-child{ padding-bottom:0; }
 /* connector */
@@ -105,7 +105,7 @@ body{
 .cb-track li.is-done{ color:rgba(255,255,255,.78); }
 .cb-track li.is-done::after{
   border-color:var(--cb-green); background:var(--cb-green);
-  box-shadow:0 0 0 4px rgba(22,163,74,.16);
+  box-shadow:0 0 0 4px rgba(21,128,61,.16);
 }
 .cb-track li.is-active{ color:#fff; font-weight:650; }
 .cb-track li.is-active::after{
@@ -129,8 +129,8 @@ body{
   background:rgba(255,255,255,.045); padding:12px 14px;
 }
 .cb-ref-k{
-  font-size:.6rem; font-weight:800; letter-spacing:.14em;
-  text-transform:uppercase; color:rgba(255,255,255,.42);
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.14em;
+  text-transform:uppercase; color:rgba(255,255,255,0.5);
 }
 .cb-ref-v{
   margin-top:5px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -138,7 +138,7 @@ body{
 }
 .cb-secure{
   margin-top:14px; display:flex; align-items:center; gap:8px;
-  font-size:.72rem; color:rgba(255,255,255,.44);
+  font-size:.72rem; color:rgba(255,255,255,0.5);
 }
 .cb-secure svg{ width:13px; height:13px; flex:none; }
 
@@ -154,7 +154,7 @@ body{
   display:grid; place-items:center; margin-bottom:24px;
 }
 .cb-badge svg{ width:28px; height:28px; }
-.cb-badge.is-ok{ background:rgba(22,163,74,.11); color:var(--cb-green); animation:cbPop .5s var(--cb-ease) both .06s; }
+.cb-badge.is-ok{ background:rgba(21,128,61,.11); color:var(--cb-green); animation:cbPop .5s var(--cb-ease) both .06s; }
 .cb-badge.is-bad{ background:rgba(255,41,78,.09); color:var(--cb-red); animation:cbPop .5s var(--cb-ease) both .06s; }
 @keyframes cbPop{ from{ transform:scale(.62); opacity:0 } to{ transform:scale(1); opacity:1 } }
 .cb-badge.is-ok svg{ stroke-dasharray:32; stroke-dashoffset:32; animation:cbDraw .5s var(--cb-ease) forwards .3s; }
@@ -195,7 +195,7 @@ body{
   padding:26px 26px 24px;
 }
 .cb-next-k{
-  font-size:.64rem; font-weight:800; letter-spacing:.15em;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.15em;
   text-transform:uppercase; color:var(--cb-deep);
 }
 .cb-next-h{
@@ -208,7 +208,7 @@ body{
 /* ---------- the two steps that follow ---------- */
 .cb-then{ margin-top:26px; }
 .cb-then-k{
-  font-size:.64rem; font-weight:800; letter-spacing:.15em;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.15em;
   text-transform:uppercase; color:var(--cb-faint);
 }
 .cb-then ol{ margin:12px 0 0; padding:0; list-style:none; counter-reset:cbstep; }
@@ -222,7 +222,7 @@ body{
   width:21px; height:21px; border-radius:50%;
   background:var(--cb-surface); border:1px solid var(--cb-line);
   display:grid; place-items:center;
-  font-size:.68rem; font-weight:800; color:var(--cb-muted);
+  font-size: 0.6875rem; font-weight:800; color:var(--cb-muted);
 }
 
 /* ---------- failed reference (JS flips display to block) ---------- */
@@ -295,7 +295,7 @@ body{
   }
   .cb-ref{ border:0; background:none; padding:0; display:flex; align-items:baseline; gap:8px; }
   .cb-ref-v{ margin-top:0; font-size:.74rem; }
-  .cb-secure{ margin-top:0; font-size:.68rem; }
+  .cb-secure{ margin-top:0; font-size: 0.6875rem; }
 
   .cb-panel{ padding:32px 22px 44px; }
   .cb-h{ font-size:1.6rem; }

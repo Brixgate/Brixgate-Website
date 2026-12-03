@@ -25,7 +25,7 @@ body.og{
   --og-line-2:rgba(255,255,255,.16);
   --og-ink:#FFFFFF;
   --og-body:rgba(255,255,255,.66);
-  --og-muted:rgba(255,255,255,.44);
+  --og-muted:rgba(255,255,255,0.5);
   --og-light:#F7F5F2;
   --og-light-ink:#0A1424;
   --og-light-body:#43536A;
@@ -70,14 +70,14 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 /* section label — 01 / Something */
 .og-label{ display:inline-flex; align-items:center; gap:11px; margin-bottom:20px; }
 .og-label .n{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.68rem; font-weight:700;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 0.6875rem; font-weight:700;
   letter-spacing:.1em; color:#fff; background:linear-gradient(135deg,var(--g-deep),var(--g-red));
   padding:4px 9px; border-radius:6px;
 }
 .og-label .t{
   font-size:.7rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--og-muted);
 }
-.og-light-sec .og-label .t{ color:#7B8A9E; }
+.og-light-sec .og-label .t{ color:#5F6E84; }
 
 .og-h2{
   font-size:clamp(1.85rem,3.5vw,2.9rem); font-weight:800; letter-spacing:-.035em;
@@ -194,9 +194,10 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:linear-gradient(135deg, rgba(255,255,255,.16) 0%, transparent 34%);
 }
 .og-glass-k{
-  font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
   color:rgba(255,255,255,.6); margin-bottom:6px;
 }
+.og-glass h2,
 .og-glass h3{
   font-size:1.24rem; font-weight:750; letter-spacing:-.025em; color:#fff; margin:0 0 4px;
 }
@@ -212,7 +213,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   color:#fff; font-family:inherit; font-size:.92rem; outline:none;
   transition:border-color .22s, background .22s, box-shadow .22s;
 }
-.og-field input::placeholder{ color:rgba(255,255,255,.38); }
+.og-field input::placeholder{ color:rgba(255,255,255,0.5); }
 .og-field input:focus, .og-field select:focus{
   border-color:rgba(255,138,107,.85); background:rgba(255,255,255,.13);
   box-shadow:0 0 0 3px rgba(255,87,72,.18);
@@ -251,10 +252,11 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:linear-gradient(140deg, rgba(255,41,78,.20), rgba(27,58,92,.35));
   border:1px solid rgba(255,255,255,.12); color:#FF8A6B;
 }
+.og-art h3,
 .og-art h4{ font-size:1rem; font-weight:700; letter-spacing:-.02em; color:#fff; margin:0 0 8px; }
 .og-art p{ font-size:.85rem; line-height:1.62; color:var(--og-body); margin:0; }
 .og-art-tag{
-  display:inline-block; margin-top:14px; font-size:.66rem; font-weight:800; letter-spacing:.1em;
+  display:inline-block; margin-top:14px; font-size: 0.6875rem; font-weight:800; letter-spacing:.1em;
   text-transform:uppercase; color:var(--og-muted);
 }
 
@@ -284,7 +286,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .og-rung-b b{ display:block; font-size:.97rem; font-weight:700; color:#fff; letter-spacing:-.015em; }
 .og-rung-b span{ display:block; font-size:.84rem; color:var(--og-body); margin-top:4px; line-height:1.55; }
 .og-rung-mark{
-  position:absolute; right:0; top:19px; font-size:.62rem; font-weight:800; letter-spacing:.1em;
+  position:absolute; right:0; top:19px; font-size: 0.6875rem; font-weight:800; letter-spacing:.1em;
   text-transform:uppercase; padding:4px 9px; border-radius:6px;
 }
 .og-rung-mark.stop{ background:rgba(255,255,255,.07); color:var(--og-muted); border:1px solid var(--og-line); }
@@ -358,10 +360,11 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   letter-spacing:.06em; text-transform:uppercase; color:#FF8A6B; padding-top:3px;
 }
 .og-tl-when small{ display:block; color:var(--og-muted); font-weight:600; margin-top:5px; letter-spacing:.04em; }
+.og-tl-b h3,
 .og-tl-b h4{ font-size:1.12rem; font-weight:700; letter-spacing:-.025em; color:#fff; margin:0 0 8px; }
 .og-tl-b p{ font-size:.9rem; line-height:1.65; color:var(--og-body); margin:0; max-width:60ch; }
 .og-tl-owner{
-  flex-shrink:0; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  flex-shrink:0; font-size: 0.6875rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
   color:var(--og-muted); padding:6px 11px; border-radius:7px;
   background:rgba(255,255,255,.05); border:1px solid var(--og-line); white-space:nowrap;
 }
@@ -380,7 +383,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 }
 .og-week.pre .og-week-bar i{ background:linear-gradient(90deg,var(--g-steel),#2F5B85); }
 .og-week span{
-  display:block; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  display:block; font-size: 0.6875rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
   color:var(--og-muted); margin-top:10px;
 }
 .og-week b{ display:block; font-size:.78rem; color:#fff; font-weight:650; margin-top:3px; }
@@ -424,11 +427,12 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .og-prog:hover{ transform:translateY(-6px); border-color:rgba(255,138,107,.4); box-shadow:var(--og-shadow); }
 .og-prog-top{ padding:24px 22px 20px; }
 .og-prog-st{
-  display:inline-flex; align-items:center; gap:6px; font-size:.63rem; font-weight:800;
+  display:inline-flex; align-items:center; gap:6px; font-size: 0.6875rem; font-weight:800;
   letter-spacing:.1em; text-transform:uppercase; padding:4px 9px; border-radius:6px; margin-bottom:14px;
 }
 .og-prog-st.open{ background:rgba(74,222,128,.14); color:#4ADE80; border:1px solid rgba(74,222,128,.28); }
 .og-prog-st.soon{ background:rgba(255,255,255,.06); color:var(--og-muted); border:1px solid var(--og-line); }
+.og-prog h3,
 .og-prog h4{ font-size:1.05rem; font-weight:700; letter-spacing:-.025em; color:#fff; margin:0 0 8px; }
 .og-prog p{ font-size:.84rem; line-height:1.6; color:var(--og-body); margin:0; }
 .og-prog-more{
@@ -480,7 +484,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 }
 /* result panel */
 .og-out-k{
-  font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
   color:rgba(255,255,255,.5); margin-bottom:16px;
 }
 .og-out-row{
@@ -492,7 +496,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .og-out-row .v{ font-size:.9rem; font-weight:650; color:#fff; text-align:right; line-height:1.5; }
 .og-out-split{ display:flex; gap:5px; margin-top:16px; height:34px; border-radius:9px; overflow:hidden; }
 .og-out-split i{
-  display:grid; place-items:center; font-style:normal; font-size:.66rem; font-weight:800;
+  display:grid; place-items:center; font-style:normal; font-size: 0.6875rem; font-weight:800;
   letter-spacing:.05em; color:#fff; min-width:0; overflow:hidden; white-space:nowrap;
   transition:flex-grow .6s var(--og-ease);
 }
@@ -521,7 +525,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .og-pk.feat{ border-color:rgba(255,41,78,.42); }
 .og-pk.feat::before{
   content:'Most chosen'; position:absolute; top:0; right:0; z-index:2;
-  font-size:.6rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#fff;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#fff;
   padding:5px 11px; border-radius:0 0 0 10px;
   background:linear-gradient(120deg,var(--g-deep),var(--g-red));
 }
@@ -575,18 +579,18 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 }
 .og-doc-bar img{ height:17px; width:auto; display:block; filter:brightness(0) invert(1); opacity:.94; }
 .og-doc-bar span{
-  margin-left:auto; font-size:.62rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+  margin-left:auto; font-size: 0.6875rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
   color:rgba(255,255,255,.6);
 }
 .og-doc-body{ padding:24px 24px 26px; color:var(--og-light-ink); }
 .og-doc-h{ font-size:1.02rem; font-weight:750; letter-spacing:-.025em; margin:0 0 3px; }
-.og-doc-sub{ font-size:.74rem; color:#7B8A9E; margin:0 0 20px; }
+.og-doc-sub{ font-size:.74rem; color:#5F6E84; margin:0 0 20px; }
 .og-doc-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:11px; margin-bottom:20px; }
 .og-doc-stat{ padding:13px 14px; border-radius:10px; background:#F4F2EF; border:1px solid var(--og-light-line); }
 .og-doc-stat b{
   display:block; font-size:1.32rem; font-weight:800; letter-spacing:-.035em; color:var(--og-light-ink); line-height:1;
 }
-.og-doc-stat span{ display:block; font-size:.64rem; color:#7B8A9E; margin-top:5px; line-height:1.35; }
+.og-doc-stat span{ display:block; font-size: 0.6875rem; color:#5F6E84; margin-top:5px; line-height:1.35; }
 .og-doc-chart{
   height:104px; display:flex; align-items:flex-end; gap:7px; padding:0 2px 0;
   border-bottom:1px solid var(--og-light-line); margin-bottom:9px;
@@ -596,7 +600,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:linear-gradient(180deg,var(--g-red),var(--g-wine));
 }
 .og-doc-chart i:nth-child(even){ background:linear-gradient(180deg,#2F5B85,#1B3A5C); }
-.og-doc-legend{ display:flex; justify-content:space-between; font-size:.6rem; color:#94A2B4; }
+.og-doc-legend{ display:flex; justify-content:space-between; font-size: 0.6875rem; color:#94A2B4; }
 .og-doc-note{
   margin-top:18px; padding:12px 14px; border-radius:9px;
   background:rgba(255,41,78,.06); border:1px solid rgba(255,41,78,.16);
@@ -604,7 +608,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 }
 .og-doc-stamp{
   position:absolute; top:14px; left:50%; transform:translateX(-50%) rotate(-3deg); z-index:3;
-  font-size:.6rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
   padding:5px 12px; border-radius:6px; color:#fff; pointer-events:none;
   background:rgba(2,16,36,.82); border:1px solid rgba(255,255,255,.3); backdrop-filter:blur(6px);
 }
@@ -671,7 +675,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 }
 .og-form-card .og-field textarea{ min-height:104px; resize:vertical; line-height:1.6; }
 .og-form-card .og-field input::placeholder,
-.og-form-card .og-field textarea::placeholder{ color:rgba(255,255,255,.3); }
+.og-form-card .og-field textarea::placeholder{ color:rgba(255,255,255,0.5); }
 .og-form-card .og-field input:focus,
 .og-form-card .og-field select:focus,
 .og-form-card .og-field textarea:focus{
@@ -755,7 +759,7 @@ body.og ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .og-modal-x:hover{ background:rgba(255,255,255,.2); }
 .og-modal-body{ padding:26px 30px 30px; }
 .og-modal-body h5{
-  font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
   color:var(--og-muted); margin:0 0 14px;
 }
 .og-modal-body h5 + h5{ margin-top:26px; }
@@ -854,7 +858,7 @@ html.og-anim .og-fade{ opacity:0; }
   margin-top:40px; background:var(--og-surface); border:1px solid var(--og-line);
   border-radius:var(--og-r-lg); padding:30px 32px;
 }
-.og-govern-k{ font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#FF6B85; }
+.og-govern-k{ font-size: 0.6875rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#FF6B85; }
 .og-govern ul{ list-style:none; margin:16px 0 0; padding:0; display:grid; gap:12px; }
 .og-govern li{ display:flex; gap:12px; font-size:.95rem; color:var(--og-body); line-height:1.6; }
 .og-govern li svg{ width:18px; height:18px; flex-shrink:0; margin-top:3px; color:#FF6B85; }
@@ -868,7 +872,7 @@ html.og-anim .og-fade{ opacity:0; }
   border-radius:var(--og-r-lg); padding:clamp(32px,4vw,52px); margin-top:52px;
 }
 .og-founding .og-h2{ color:var(--og-ink); }
-.og-founding-k{ font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#FF8095; }
+.og-founding-k{ font-size: 0.6875rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#FF8095; }
 .og-founding p{ color:var(--og-body); font-size:1rem; line-height:1.72; margin-top:14px; max-width:62ch; }
 .og-sectors{ display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
 .og-sector{
@@ -975,7 +979,8 @@ html.og-anim .og-fade{ opacity:0; }
 
       <div class="og-glass og-fade" id="og-glass">
         <div class="og-glass-k">Start here</div>
-        <h3>Scope your deployment</h3>
+        <!-- h2: first section under the page h1 -->
+        <h2>Scope your deployment</h2>
         <p class="sub">Four questions. We come back within one business day with a discovery call and a preliminary shape.</p>
         <form id="og-hero-form" novalidate>
           <div class="og-field">
@@ -1029,25 +1034,25 @@ html.og-anim .og-fade{ opacity:0; }
     <div class="og-arts" data-stagger>
       <div class="og-art og-rise">
         <div class="og-art-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <h4>Expert Practitioner Certificate</h4>
+        <h3>Expert Practitioner Certificate</h3>
         <p>Issued per participant and checkable by anyone at brixgate.com/verify. A credential with a lookup, not a PDF badge.</p>
         <span class="og-art-tag">Per participant</span>
       </div>
       <div class="og-art og-rise">
         <div class="og-art-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
-        <h4>Capability matrix</h4>
+        <h3>Capability matrix</h3>
         <p>Where each person landed across the competencies their field actually demands, so you can see depth, not just attendance.</p>
         <span class="og-art-tag">Per cohort</span>
       </div>
       <div class="og-art og-rise">
         <div class="og-art-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
-        <h4>An applied project, shipped</h4>
+        <h3>An applied project, shipped</h3>
         <p>Every participant builds against your real workflows, then defends it live to a practitioner. The artefact stays with you.</p>
         <span class="og-art-tag">Per participant</span>
       </div>
       <div class="og-art og-rise">
         <div class="og-art-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-        <h4>Leadership impact report</h4>
+        <h3>Leadership impact report</h3>
         <p>What changed, where it changed, and what we would not recommend automating next. Written for the people signing off.</p>
         <span class="og-art-tag">Per engagement</span>
       </div>
@@ -1126,7 +1131,7 @@ html.og-anim .og-fade{ opacity:0; }
         <span class="og-tl-dot" aria-hidden="true"></span>
         <div class="og-tl-when">Day 0<small>45 minutes</small></div>
         <div class="og-tl-b">
-          <h4>Discovery call and scoping</h4>
+          <h3>Discovery call and scoping</h3>
           <p>We work out your AI maturity, team structure, the fields involved and what outcome you actually need. If we are not the right fit we will say so on this call rather than in a proposal.</p>
         </div>
         <span class="og-tl-owner">Us &amp; you</span>
@@ -1135,7 +1140,7 @@ html.og-anim .og-fade{ opacity:0; }
         <span class="og-tl-dot" aria-hidden="true"></span>
         <div class="og-tl-when">Day 1–5<small>5 business days</small></div>
         <div class="og-tl-b">
-          <h4>Proposal and package confirmation</h4>
+          <h3>Proposal and package confirmation</h3>
           <p>A written proposal: the package, the fields, the cohort structure, the price. One document, no hidden line items, no per-seat surprises later.</p>
         </div>
         <span class="og-tl-owner">Us</span>
@@ -1144,7 +1149,7 @@ html.og-anim .og-fade{ opacity:0; }
         <span class="og-tl-dot" aria-hidden="true"></span>
         <div class="og-tl-when">Week 1–2<small>1–2 weeks</small></div>
         <div class="og-tl-b">
-          <h4>Onboarding and field assessments</h4>
+          <h3>Onboarding and field assessments</h3>
           <p>Participants complete their field assessment, we match practitioners and confirm cohort scheduling. Length depends on your team size. 50 people takes longer than 5.</p>
         </div>
         <span class="og-tl-owner">Your team</span>
@@ -1153,7 +1158,7 @@ html.og-anim .og-fade{ opacity:0; }
         <span class="og-tl-dot" aria-hidden="true"></span>
         <div class="og-tl-when">Week 3–6<small>4 weeks</small></div>
         <div class="og-tl-b">
-          <h4>The sprint</h4>
+          <h3>The sprint</h3>
           <p>Eight live sessions. Applied project running throughout against your own workflows. You get progress reporting as it happens, not a summary at the end.</p>
         </div>
         <span class="og-tl-owner">Us &amp; your team</span>
@@ -1162,7 +1167,7 @@ html.og-anim .og-fade{ opacity:0; }
         <span class="og-tl-dot" aria-hidden="true"></span>
         <div class="og-tl-when">Week 6<small>On completion</small></div>
         <div class="og-tl-b">
-          <h4>Certification and impact report</h4>
+          <h3>Certification and impact report</h3>
           <p>Certificates issued and verifiable. Leadership receives the impact report, capability gains, project outcomes, and an honest read on what to do next.</p>
         </div>
         <span class="og-tl-owner">Us</span>
@@ -1317,7 +1322,7 @@ html.og-anim .og-fade{ opacity:0; }
           <span>AI Capability Report</span>
         </div>
         <div class="og-doc-body">
-          <h4 class="og-doc-h">Cohort summary</h4>
+          <h3 class="og-doc-h">Cohort summary</h3>
           <p class="og-doc-sub">Prepared for organisation leadership · End of engagement</p>
           <div class="og-doc-stats">
             <div class="og-doc-stat"><b data-count="24">24</b><span>Practitioners certified</span></div>
@@ -1607,9 +1612,9 @@ html.og-anim .og-fade{ opacity:0; }
           </a>
         </div>
         </div>
-      <div class="footer-col"><h5>Programmes</h5><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
-      <div class="footer-col"><h5>Experts</h5><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="experts.html#qualify">Become an Expert</a></li></ul></div>
-      <div class="footer-col"><h5>Organisation</h5><ul>
+      <div class="footer-col"><h2>Programmes</h2><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
+      <div class="footer-col"><h2>Experts</h2><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="experts.html#qualify">Become an Expert</a></li></ul></div>
+      <div class="footer-col"><h2>Organisation</h2><ul>
           <li><a href="about.html">About Brixgate</a></li>
           <li><a href="organisations.html#transform">Brixgate Transform</a></li><li><a href="#packages">Packages</a></li><li><a href="#contact">Get a Demo</a></li><li><a href="mailto:we@brixgate.com">we@brixgate.com</a></li></ul></div>
     </div>
@@ -1852,7 +1857,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
         : '<span class="og-prog-st soon">Scheduling</span>';
       return '<button type="button" class="og-prog og-rise" data-prog="' + p.key + '">' +
         '<div class="og-prog-top">' + st +
-          '<h4>' + esc(p.name) + '</h4><p>' + esc(p.blurb) + '</p>' +
+          '<h3>' + esc(p.name) + '</h3><p>' + esc(p.blurb) + '</p>' +
         '</div>' +
         '<div class="og-prog-more"><span>What your team leaves with</span>' + arrow + '</div>' +
       '</button>';

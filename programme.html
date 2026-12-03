@@ -18,9 +18,9 @@
    ============================================================ */
 :root{
   --tc-ink:#021024; --tc-card:#0D1C34; --tc-steel:#1B3A5C;
-  --tc-body:#4A5568; --tc-muted:#6B7A90; --tc-faint:#98A4B5;
+  --tc-body:#4A5568; --tc-muted:#5D6A7D; --tc-faint:#5F6E84;
   --tc-line:#E6E8EC; --tc-surface:#F6F5F5; --tc-cream:#FBF9F6;
-  --tc-red:var(--red-ink); --tc-deep:#C4173A; --tc-orange:#FF5748; --tc-green:#16A34A;
+  --tc-red:var(--red-ink); --tc-deep:#C4173A; --tc-orange:#FF5748; --tc-green:#15803D;
   --tc-ease:cubic-bezier(.2,.7,.2,1);
   --tc-r:20px;
 }
@@ -33,7 +33,7 @@
 .tc-lead{ font-size:clamp(1rem,1.3vw,1.14rem); line-height:1.7; color:var(--tc-body); }
 .tc-kicker{
   display:inline-flex; align-items:center; gap:9px;
-  font-size:.68rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
   color:var(--tc-muted);
 }
 .tc-kicker::before{ content:""; width:22px; height:1.5px; background:var(--tc-red); }
@@ -182,7 +182,7 @@ body.tc{ color:var(--tc-ink); }
 /* ---------- the courses behind each door ---------- */
 .tc-courses{ margin-top:4px; }
 .tc-courses-k{
-  font-size:.64rem; font-weight:800; letter-spacing:.15em;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.15em;
   text-transform:uppercase; margin-bottom:12px;
 }
 .tc-door-f .tc-courses-k{ color:rgba(255,255,255,.5); }
@@ -264,7 +264,7 @@ body.tc{ color:var(--tc-ink); }
 }
 .tc-badge i{ width:6px; height:6px; border-radius:50%; background:currentColor; }
 .tc-badge-soon{ background:rgba(255,255,255,.09); color:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.16); }
-.tc-badge-open{ background:rgba(22,163,74,.1); color:#127A38; border:1px solid rgba(22,163,74,.25); }
+.tc-badge-open{ background:rgba(21,128,61,.1); color:#0F6B30; border:1px solid rgba(21,128,61,.25); }
 
 .tc-facts{ margin-top:30px; display:flex; flex-direction:column; gap:12px; }
 .tc-fact{ display:flex; gap:12px; align-items:flex-start; font-size:.94rem; line-height:1.55; }
@@ -290,7 +290,7 @@ body.tc{ color:var(--tc-ink); }
 .tc-door-f .tc-you{ background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.12); }
 .tc-door-p .tc-you{ background:#fff; border:1px solid var(--tc-line); }
 .tc-you-k{
-  font-size:.66rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase;
 }
 .tc-door-f .tc-you-k{ color:rgba(255,255,255,.5); }
 .tc-door-p .tc-you-k{ color:var(--tc-faint); }
@@ -369,13 +369,13 @@ body.tc{ color:var(--tc-ink); }
 .lp{
   --lp-ink:      #021024;
   --lp-body:     #4A5568;
-  --lp-muted:    #6B7A90;
-  --lp-faint:    #98A4B5;
+  --lp-muted:    #5D6A7D;
+  --lp-faint:    #5F6E84;
   --lp-line:     #E6E8EC;
   --lp-line-2:   #EEF0F3;
   --lp-surface:  #F6F5F5;
   --lp-red:      var(--red-ink);
-  --lp-green:    #16A34A;
+  --lp-green:    #15803D;
   --lp-ease: cubic-bezier(.2,.7,.2,1);
   --lp-r-sm: 10px; --lp-r-md: 16px; --lp-r-lg: 24px;
   --lp-shadow-sm: 0 2px 8px rgba(1,11,30,.06);
@@ -648,13 +648,13 @@ body.tc{ color:var(--tc-ink); }
 .lp .lp-prog-status {
   display: inline-flex; align-items: center; gap: 6px;
   background: rgba(255,255,255,.94); color: var(--lp-ink);
-  font-size: .64rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  font-size: 0.6875rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
   padding: 5px 10px; border-radius: 999px;
   box-shadow: 0 2px 8px rgba(1,11,30,.18);
 }
 .lp .lp-prog-dur {
   background: rgba(2,16,36,.74); color: #fff;
-  font-size: .64rem; font-weight: 700;
+  font-size: 0.6875rem; font-weight: 700;
   padding: 5px 10px; border-radius: 999px;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
@@ -663,7 +663,7 @@ body.tc{ color:var(--tc-ink); }
 .lp .lp-prog-tag {
   position: absolute; left: 12px; bottom: 12px; z-index: 2;
   display: inline-flex; align-items: center; gap: 6px; color: #fff;
-  font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  font-size: 0.6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   padding: 5px 11px; border-radius: 999px;
 }
 .lp .lp-prog-tag i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
@@ -712,7 +712,7 @@ body.tc{ color:var(--tc-ink); }
 .lp .lp-pkg:last-child{ border-bottom: 0; }
 .lp .lp-pkg-name{ font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
 .lp .lp-pkg-seats{ font-size: .82rem; font-weight: 700; color: rgba(255,255,255,.7); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); padding: 6px 12px; border-radius: 999px; }
-.lp .lp-pkgs-label{ font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); padding: 16px 0 6px; }
+.lp .lp-pkgs-label{ font-size: 0.6875rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); padding: 16px 0 6px; }
 /* Specificity is deliberate. The responsive `.lp .lp-section` rule further
        down the sheet sets `padding` as a shorthand at equal weight, so a bare
        `.lp .lp-global{ padding-top }
@@ -732,7 +732,7 @@ body.tc{ color:var(--tc-ink); }
       width: clamp(18px, 3.3cqw, 30px); height: clamp(18px, 3.3cqw, 30px);
       border-radius: 50%; background: #fff; cursor: default;
       display: grid; place-items: center;
-      font-size: clamp(10px, 1.95cqw, 17px); line-height: 1;
+      font-size: clamp(11px, 1.95cqw, 17px); line-height: 1;
       box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 6px 16px -6px rgba(0,0,0,.7);
       transition: transform .3s var(--lp-ease), box-shadow .3s var(--lp-ease);
       opacity: 0; animation: lpPinIn .5s var(--lp-ease) forwards;
@@ -752,7 +752,7 @@ body.tc{ color:var(--tc-ink); }
       position: absolute; bottom: 128%; left: 50%; transform: translateX(-50%);
       white-space: nowrap; padding: 5px 10px; border-radius: 8px;
       background: #fff; color: var(--lp-ink);
-      font-size: clamp(9px, 1.25cqw, 12px); font-weight: 700; letter-spacing: -.01em;
+      font-size: clamp(11px, 1.25cqw, 12px); font-weight: 700; letter-spacing: -.01em;
       opacity: 0; pointer-events: none;
       transition: opacity .22s var(--lp-ease), transform .22s var(--lp-ease);
     }
@@ -1595,9 +1595,9 @@ body.tc{ color:var(--tc-ink); }
           <a href="mailto:we@brixgate.com" class="social-icon" aria-label="Email" title="Email us"><img src="assets/gmail.png" alt="Email" width="22" height="22" style="display:block" loading="lazy" decoding="async"></a>
         </div>
       </div>
-      <div class="footer-col"><h5>Programmes</h5><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
-      <div class="footer-col"><h5>Experts</h5><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="experts.html#qualify">Become an Expert</a></li></ul></div>
-      <div class="footer-col"><h5>Organisation</h5><ul><li><a href="about.html">About Brixgate</a></li><li><a href="organisations.html">For Organisations</a></li><li><a href="organisations.html#transform">Brixgate Transform</a></li><li><a href="organisations.html#contact">Get a Quote</a></li><li><a href="mailto:we@brixgate.com">we@brixgate.com</a></li></ul></div>
+      <div class="footer-col"><h2>Programmes</h2><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
+      <div class="footer-col"><h2>Experts</h2><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="experts.html#qualify">Become an Expert</a></li></ul></div>
+      <div class="footer-col"><h2>Organisation</h2><ul><li><a href="about.html">About Brixgate</a></li><li><a href="organisations.html">For Organisations</a></li><li><a href="organisations.html#transform">Brixgate Transform</a></li><li><a href="organisations.html#contact">Get a Quote</a></li><li><a href="mailto:we@brixgate.com">we@brixgate.com</a></li></ul></div>
     </div>
   </div>
   <div class="footer-bottom">

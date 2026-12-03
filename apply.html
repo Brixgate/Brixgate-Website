@@ -241,7 +241,8 @@
       opacity: 1 !important;
     }
 
-    .apply-form-card h3 {
+    .apply-form-card h2,
+.apply-form-card h3 {
       font-size: 1.4rem;
       margin-bottom: 8px;
     }
@@ -298,9 +299,11 @@
     .step-line.done { background: #34C759; }
 
     .step-label {
-      font-size: 0.68rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      color: var(--muted);
+      /* this rail is dark; --muted is tuned for light surfaces and came out
+         at 3.56:1 here */
+      color: rgba(255,255,255,0.62);
       text-transform: uppercase;
       letter-spacing: 0.07em;
     }
@@ -360,7 +363,7 @@
     .form-group textarea:focus { border-color:var(--red-ink); }
 
     .form-group input::placeholder,
-    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.5); }
 
     .form-group select option { background: #0D1C34; color: var(--white); }
 
@@ -375,7 +378,7 @@
     .form-note {
       text-align: center;
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.5);
       margin-top: 16px;
       line-height: 1.6;
     }
@@ -503,7 +506,7 @@
       gap: 6px;
       margin-top: 14px;
       font-size: 0.74rem;
-      color: rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.5);
     }
 
     /* ---- Processing state ---- */
@@ -524,7 +527,8 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .apply-processing h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .apply-processing h2,
+.apply-processing h3 { font-size: 1.2rem; margin-bottom: 8px; }
     .apply-processing p  { font-size: 0.88rem; color: var(--muted); }
 
     /* ---- Success state ---- */
@@ -547,7 +551,8 @@
       margin: 0 auto 20px;
     }
 
-    .apply-success h3     { font-size: 1.5rem; margin-bottom: 8px; }
+    .apply-success h2,
+.apply-success h3     { font-size: 1.5rem; margin-bottom: 8px; }
     .apply-success .success-sub {
       font-size: 0.9rem;
       color: var(--muted);
@@ -616,7 +621,7 @@
       border-radius: 50%;
       background:var(--red-fill);
       color: #fff;
-      font-size: 0.65rem;
+      font-size: 0.6875rem;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -647,7 +652,8 @@
       margin: 0 auto 20px;
     }
 
-    .apply-failed h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .apply-failed h2,
+.apply-failed h3 { font-size: 1.3rem; margin-bottom: 10px; }
     .apply-failed p  {
       font-size: 0.88rem;
       color: var(--muted);
@@ -676,7 +682,7 @@
 
     .practitioner-nudge p {
       font-size: 0.8rem;
-      color: rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.5);
       margin: 0;
       line-height: 1.6;
     }
@@ -702,9 +708,9 @@
    Only visual: every id/hook the payment JS uses is untouched.
    ============================================================ */
 :root {
-  --ap-ink:#021024; --ap-ink2:#1B2A41; --ap-body:#4A5568; --ap-muted:#6B7A90;
-  --ap-faint:#98A4B5; --ap-line:#E6E8EC; --ap-line2:#EEF0F3; --ap-surface:#F7F8FA;
-  --ap-red:var(--red-ink); --ap-green:#16A34A;
+  --ap-ink:#021024; --ap-ink2:#1B2A41; --ap-body:#4A5568; --ap-muted:#5D6A7D;
+  --ap-faint:#5F6E84; --ap-line:#E6E8EC; --ap-line2:#EEF0F3; --ap-surface:#F7F8FA;
+  --ap-red:var(--red-ink); --ap-green:#15803D;
   --ap-ease:cubic-bezier(.2,.7,.2,1); --ap-r:16px;
   --ap-sh:0 1px 2px rgba(2,16,36,.04), 0 14px 34px -16px rgba(2,16,36,.16);
   --g-navy:#021024; --g-card:#0D1C34; --g-steel:#1B3A5C;
@@ -756,6 +762,7 @@ body.ap .apply-form-card {
   background:#fff !important; border:1px solid var(--ap-line) !important;
   border-radius:22px !important; padding:44px 46px !important; box-shadow:var(--ap-sh) !important;
 }
+body.ap .apply-form-card h2,
 body.ap .apply-form-card h3 { font-size:1.5rem !important; font-weight:750 !important; letter-spacing:-.026em; color:var(--ap-ink) !important; margin:0 0 8px !important; }
 body.ap .form-subtitle { font-size:.94rem !important; color:var(--ap-body) !important; margin:0 0 8px !important; }
 
@@ -770,7 +777,8 @@ body.ap .step-dot {
 }
 body.ap .step-dot.active { background:var(--ap-ink) !important; border-color:var(--ap-ink) !important; color:#fff !important; }
 body.ap .step-dot.done { background:var(--ap-green) !important; border-color:var(--ap-green) !important; color:#fff !important; }
-body.ap .step-label { font-size:.82rem !important; font-weight:650 !important; color:var(--ap-faint) !important; }
+/* the step rail is dark: --ap-faint is tuned for light and read 3.56:1 here */
+body.ap .step-label { font-size:.82rem !important; font-weight:650 !important; color:rgba(255,255,255,.62) !important; }
 body.ap .step-label.active { color:var(--ap-ink) !important; }
 body.ap .step-label.done { color:var(--ap-green) !important; }
 body.ap .step-line { flex:1; height:1.5px !important; background:var(--ap-line) !important; margin:0 16px !important; border-radius:2px; }
@@ -784,7 +792,7 @@ body.ap .step-line.done { background:var(--ap-green) !important; }
 }
 .ap-legend .n {
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:.66rem; font-weight:700; letter-spacing:.13em; color:var(--red-ink);
+  font-size: 0.6875rem; font-weight:700; letter-spacing:.13em; color:var(--red-ink);
 }
 .ap-legend .t { font-size:.72rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; color:var(--ap-muted); }
 
@@ -873,7 +881,7 @@ body.ap .enroll-toggle-btn.is-on .ap-choice-radio::after { transform:translate(-
   border:1px solid rgba(255,41,78,.18);
 }
 .ap-scholar .pill { display:inline-flex; align-items:center; gap:6px; background:var(--ap-red); color:#fff;
-  font-size:.63rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:5px 11px; border-radius:999px; white-space:nowrap; }
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:5px 11px; border-radius:999px; white-space:nowrap; }
 .ap-scholar p { font-size:.85rem; color:var(--ap-body); line-height:1.5; margin:0; }
 .ap-scholar b { color:var(--ap-ink); }
 
@@ -937,7 +945,7 @@ body.ap #form-error-banner, body.ap #review-error-banner {
 /* draft-restored note */
 .ap-draft {
   display:none; align-items:center; gap:10px; margin-bottom:22px;
-  background:rgba(22,163,74,.06); border:1px solid rgba(22,163,74,.22);
+  background:rgba(21,128,61,.06); border:1px solid rgba(21,128,61,.22);
   border-radius:11px; padding:11px 15px; font-size:.83rem; color:#15803D;
 }
 .ap-draft.show { display:flex; }
@@ -1097,7 +1105,7 @@ body.ap .ap-rail { display:none !important; }
      computing to 18px of a declared 34. */
   flex:none; height:34px; min-height:34px; padding:0 16px; border-radius:999px;
   background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.2);
-  font-size:.68rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:#fff;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:#fff;
 }
 /* guarantees the gap whichever way the auto margin resolves */
 .ap-back { margin-bottom:26px; }
@@ -1112,7 +1120,7 @@ body.ap .ap-rail { display:none !important; }
   background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16);
   -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
 }
-.ap-price-k { font-size:.63rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+.ap-price-k { font-size: 0.6875rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:rgba(255,255,255,.6); }
 .ap-price-v { font-size:2.1rem; font-weight:800; letter-spacing:-.045em; line-height:1; margin-top:8px; color:#fff; }
 .ap-price-meta { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
 .ap-price-meta span {
@@ -1253,6 +1261,7 @@ body.ap.ap-dark .apply-wrapper { background:#070E18; }
 
 body.ap.ap-dark .ap-legend { border-bottom-color:#1B2A3D !important; }
 body.ap.ap-dark .ap-legend .t { color:#7E8FA3 !important; }
+body.ap.ap-dark .apply-form-card h2,
 body.ap.ap-dark .apply-form-card h3 { color:#F2F5F9 !important; }
 body.ap.ap-dark .form-subtitle { color:#9FB0C4 !important; }
 body.ap.ap-dark .form-group label { color:#DCE3EC !important; }
@@ -1304,7 +1313,8 @@ body.ap.ap-dark .ap-choice-d { color:#9FB0C4; }
 body.ap.ap-dark .step-dot { background:#0D1826 !important; border-color:#1E2F45 !important; color:#5C6B7E !important; }
 body.ap.ap-dark .step-dot.active { background:#fff !important; border-color:#fff !important; color:#070E18 !important; }
 body.ap.ap-dark .step-line { background:#1E2F45 !important; }
-body.ap.ap-dark .step-label { color:#5C6B7E !important; }
+/* 3.56:1 on this rail; white at .62 alpha is 6.9:1 */
+body.ap.ap-dark .step-label { color:rgba(255,255,255,.62) !important; }
 body.ap.ap-dark .step-label.active { color:#F2F5F9 !important; }
 
 /* misc surfaces */
@@ -1314,7 +1324,7 @@ body.ap.ap-dark .ap-locked-t { color:#F2F5F9; }
 body.ap.ap-dark .ap-scholar { background:linear-gradient(110deg, rgba(255,41,78,.13), rgba(255,87,72,.06)); border-color:rgba(255,41,78,.3); }
 body.ap.ap-dark .ap-scholar p { color:#C3D0DE; }
 body.ap.ap-dark .ap-scholar b { color:#fff; }
-body.ap.ap-dark .ap-draft { background:rgba(22,163,74,.10); border-color:rgba(22,163,74,.28); color:#6EE7A0; }
+body.ap.ap-dark .ap-draft { background:rgba(21,128,61,.10); border-color:rgba(21,128,61,.28); color:#6EE7A0; }
 body.ap.ap-dark .ap-draft button { color:#6EE7A0; }
 body.ap.ap-dark .ap-hint, .ap-dark .ap-handoff { color:#7E8FA3; }
 body.ap.ap-dark .price-row { border-bottom-color:#182437; }
@@ -1632,7 +1642,7 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
 
           <!-- Cohort info — shown when a cohort is selected -->
           <div id="fees2-cohort-info" style="display:none;padding-bottom:12px;border-bottom:1px solid var(--border-card);margin-bottom:12px">
-            <div style="font-size:0.65rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Selected Cohort</div>
+            <div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Selected Cohort</div>
             <div style="font-size:0.82rem;font-weight:700;color:var(--white);line-height:1.4" id="fees2-cohort-name">—</div>
             <div style="font-size:0.75rem;color:var(--muted);margin-top:3px">Starts <span id="fees2-cohort-start">—</span></div>
           </div>
@@ -1731,7 +1741,8 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
             <p>A limited number of scholarship places are open. <b>Your fee is reduced automatically</b> at checkout, no code needed.</p>
           </div>
 
-          <h3>Apply for the Programme</h3>
+          <!-- h2: this is the first section under the page h1; an h3 skipped a level -->
+          <h2>Apply for the Programme</h2>
           <p class="form-subtitle">Takes under 2 minutes. No CV needed.</p>
 
           <form id="apply-form" novalidate>
@@ -1844,19 +1855,19 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
             <div id="cohort-info-panel" style="display:none;margin-top:-8px;margin-bottom:20px;padding:12px 14px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);border-radius:10px">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
                 <div>
-                  <div style="font-size:0.63rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">Start Date</div>
+                  <div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">Start Date</div>
                   <div style="font-size:0.8rem;font-weight:700;color:var(--white)" id="cohort-info-start">—</div>
                 </div>
                 <div>
-                  <div style="font-size:0.63rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">End Date</div>
+                  <div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">End Date</div>
                   <div style="font-size:0.8rem;font-weight:700;color:var(--white)" id="cohort-info-end">—</div>
                 </div>
                 <div>
-                  <div style="font-size:0.63rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">Format</div>
+                  <div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">Format</div>
                   <div style="font-size:0.8rem;font-weight:700;color:var(--white)" id="cohort-info-format">—</div>
                 </div>
                 <div>
-                  <div style="font-size:0.63rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">Status</div>
+                  <div style="font-size: 0.6875rem;font-weight:700;color:#7A94A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">Status</div>
                   <div style="font-size:0.8rem;font-weight:700" id="cohort-info-status">—</div>
                 </div>
               </div>
@@ -2101,9 +2112,9 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
           </a>
         </div>
         </div>
-      <div class="footer-col"><h5>Programmes</h5><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
-      <div class="footer-col"><h5>Experts</h5><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="join-as-expert.html">Join as an Expert</a></li></ul></div>
-      <div class="footer-col"><h5>Organisation</h5><ul>
+      <div class="footer-col"><h2>Programmes</h2><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
+      <div class="footer-col"><h2>Experts</h2><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="join-as-expert.html">Join as an Expert</a></li></ul></div>
+      <div class="footer-col"><h2>Organisation</h2><ul>
           <li><a href="about.html">About Brixgate</a></li>
           <li><a href="organisations.html#transform">Brixgate Transform</a></li><li><a href="organisations.html">Corporate Programmes</a></li><li><a href="organisations.html#contact">Get a Demo</a></li></ul></div>
     </div>

@@ -24,7 +24,7 @@ body.qz{
   --qz-line:rgba(255,255,255,.10);
   --qz-line-2:rgba(255,255,255,.17);
   --qz-body:rgba(255,255,255,.66);
-  --qz-muted:rgba(255,255,255,.44);
+  --qz-muted:rgba(255,255,255,0.5);
   --qz-r:15px;
   --qz-r-lg:22px;
   --qz-ease:cubic-bezier(.22,1,.36,1);
@@ -131,9 +131,10 @@ body.qz ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:linear-gradient(135deg, rgba(255,255,255,.16) 0%, transparent 34%);
 }
 .qz-start-k{
-  font-size:.67rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
   color:rgba(255,255,255,.58); margin-bottom:7px;
 }
+.qz-start h2,
 .qz-start h3{ font-size:1.2rem; font-weight:750; letter-spacing:-.025em; color:#fff; margin:0 0 18px; }
 #field-input-wrap{ position:relative; text-align:left; margin-bottom:16px; }
 #field-input-wrap label{
@@ -146,7 +147,7 @@ body.qz ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   color:#fff; font-family:inherit; font-size:.96rem; outline:none;
   transition:border-color .22s, background .22s, box-shadow .22s;
 }
-#profession-input::placeholder{ color:rgba(255,255,255,.36); }
+#profession-input::placeholder{ color:rgba(255,255,255,0.5); }
 #profession-input:focus{
   border-color:rgba(255,138,107,.85); background:rgba(255,255,255,.13);
   box-shadow:0 0 0 3px rgba(255,87,72,.18);
@@ -164,7 +165,7 @@ body.qz ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 /* ---- tier ladder: what you are being measured against ---- */
 .qz-scale{ margin-top:26px; padding-top:22px; border-top:1px solid rgba(255,255,255,.14); }
 .qz-scale-k{
-  font-size:.67rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase;
   color:rgba(255,255,255,.5); margin-bottom:14px;
 }
 .qz-scale-bar{ display:flex; gap:4px; margin-bottom:12px; }
@@ -176,7 +177,7 @@ body.qz ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .qz-scale-bar i:nth-child(5){ background:linear-gradient(90deg,#FF294E,#FF5748); }
 .qz-scale-names{ display:flex; justify-content:space-between; gap:6px; }
 .qz-scale-names span{
-  font-size:.63rem; font-weight:700; letter-spacing:.02em; color:rgba(255,255,255,.5);
+  font-size: 0.6875rem; font-weight:700; letter-spacing:.02em; color:rgba(255,255,255,.5);
   text-align:center; flex:1; line-height:1.3;
 }
 .qz-scale-names span:first-child{ text-align:left; }
@@ -238,7 +239,7 @@ body.qz ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:linear-gradient(90deg,var(--g-steel),var(--g-red),var(--g-orange));
 }
 .q-number{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.66rem; font-weight:700;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 0.6875rem; font-weight:700;
   letter-spacing:.13em; text-transform:uppercase; color:#FF8A6B; margin-bottom:14px;
 }
 .q-text{
@@ -282,7 +283,7 @@ body.qz ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .q-back-btn:hover{ color:#fff; border-color:var(--qz-line-2); background:rgba(255,255,255,.05); }
 .q-next-btn{
   padding:14px 30px; border-radius:11px; cursor:not-allowed; font-family:inherit;
-  font-size:.94rem; font-weight:700; color:rgba(255,255,255,.35);
+  font-size:.94rem; font-weight:700; color:rgba(255,255,255,0.5);
   background:rgba(255,255,255,.06); border:1px solid var(--qz-line);
   transition:all .3s var(--qz-ease);
 }
@@ -328,7 +329,7 @@ body.qz ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   color:#fff !important; font-family:inherit; font-size:.94rem; outline:none;
   transition:border-color .22s, background .22s, box-shadow .22s;
 }
-.capture-modal-input::placeholder, #capture-phone::placeholder{ color:rgba(255,255,255,.36); }
+.capture-modal-input::placeholder, #capture-phone::placeholder{ color:rgba(255,255,255,0.5); }
 .capture-modal-input:focus, #capture-phone:focus, #capture-cc:focus{
   border-color:rgba(255,138,107,.8) !important; background:rgba(255,255,255,.11) !important;
   box-shadow:0 0 0 3px rgba(255,87,72,.16);
@@ -561,7 +562,8 @@ html.qz-anim .qz-rise{ opacity:0; }
 
       <div class="qz-start qz-rise">
         <div class="qz-start-k">Begin</div>
-        <h3>Tell us your field first</h3>
+        <!-- h2: first section under the page h1; h3 skipped a level -->
+        <h2>Tell us your field first</h2>
 
         <div id="field-input-wrap">
           <label for="profession-input">What's your professional field?</label>
@@ -702,7 +704,7 @@ html.qz-anim .qz-rise{ opacity:0; }
           Apply as practitioner
         </a>
       </div>
-      <p style="font-size:0.77rem;color:rgba(255,255,255,.44);margin-top:12px;text-align:center">4-week sprint · led by practitioners · built for your field</p>
+      <p style="font-size:0.77rem;color:rgba(255,255,255,0.5);margin-top:12px;text-align:center">4-week sprint · led by practitioners · built for your field</p>
     </div>
 
     <!-- Signal cards -->
@@ -750,9 +752,9 @@ html.qz-anim .qz-rise{ opacity:0; }
           </a>
         </div>
       </div>
-      <div class="footer-col"><h5>Programmes</h5><ul><li><a href="/foundations.html">AI Foundations</a></li><li><a href="/professionals.html">AI for Professionals</a></li><li><a href="/professionals.html#pricing">Pricing</a></li><li><a href="/apply.html">Apply Now</a></li><li><a href="/verify.html">Verify a Certificate</a></li></ul></div>
-      <div class="footer-col"><h5>Experts</h5><ul><li><a href="/experts.html">Meet Our Experts</a></li><li><a href="/experts.html#qualify">Become an Expert</a></li></ul></div>
-      <div class="footer-col"><h5>Organisation</h5><ul>
+      <div class="footer-col"><h2>Programmes</h2><ul><li><a href="/foundations.html">AI Foundations</a></li><li><a href="/professionals.html">AI for Professionals</a></li><li><a href="/professionals.html#pricing">Pricing</a></li><li><a href="/apply.html">Apply Now</a></li><li><a href="/verify.html">Verify a Certificate</a></li></ul></div>
+      <div class="footer-col"><h2>Experts</h2><ul><li><a href="/experts.html">Meet Our Experts</a></li><li><a href="/experts.html#qualify">Become an Expert</a></li></ul></div>
+      <div class="footer-col"><h2>Organisation</h2><ul>
           <li><a href="../about.html">About Brixgate</a></li>
           <li><a href="../organisations.html#transform">Brixgate Transform</a></li><li><a href="/organisations.html">For Organisations</a></li><li><a href="/organisations.html#contact">Get a Quote</a></li><li><a href="mailto:we@brixgate.com">we@brixgate.com</a></li></ul></div>
     </div>

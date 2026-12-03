@@ -24,7 +24,7 @@ body.pg{
   --pg-line:rgba(255,255,255,.10);
   --pg-line-2:rgba(255,255,255,.17);
   --pg-body:rgba(255,255,255,.66);
-  --pg-muted:rgba(255,255,255,.44);
+  --pg-muted:rgba(255,255,255,0.5);
   --pg-cream:#F6F5F5;
   --pg-ink:#0A1424;
   --pg-ink-body:#43536A;
@@ -41,7 +41,7 @@ body.pg ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .pg-cream-sec{ background:var(--pg-cream); color:var(--pg-ink); }
 .pg-cream-sec .pg-h2{ color:var(--pg-ink); }
 .pg-cream-sec .pg-lead{ color:var(--pg-ink-body); }
-.pg-cream-sec .pg-label .t{ color:#7B8A9E; }
+.pg-cream-sec .pg-label .t{ color:#5F6E84; }
 .pg-surface-sec{ background:var(--pg-surface); }
 .pg-tint{
   background:
@@ -52,7 +52,7 @@ body.pg ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 
 .pg-label{ display:inline-flex; align-items:center; gap:11px; margin-bottom:20px; }
 .pg-label .n{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.68rem; font-weight:700;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 0.6875rem; font-weight:700;
   letter-spacing:.1em; color:#fff; background:linear-gradient(135deg,var(--g-deep),var(--g-red));
   padding:4px 9px; border-radius:6px;
 }
@@ -162,12 +162,12 @@ body.pg ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .pg-field-b{ padding:20px 20px 18px; display:flex; flex-direction:column; flex:1; }
 .pg-field-st{
   display:inline-flex; align-items:center; gap:6px; align-self:flex-start;
-  font-size:.62rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
   padding:4px 9px; border-radius:6px; margin-bottom:11px;
 }
 /* On the dark art these sit over ink, so they carry their own contrast
    rather than the pale-on-pale treatment they had on a white card. */
-.pg-field-st.open{ background:rgba(22,163,74,.9); color:#fff; border:1px solid rgba(255,255,255,.22); }
+.pg-field-st.open{ background:rgba(21,128,61,.9); color:#fff; border:1px solid rgba(255,255,255,.22); }
 .pg-field-st.soon{ background:rgba(2,16,36,.68); color:rgba(255,255,255,.86); border:1px solid rgba(255,255,255,.2); }
 .pg-field h3{ font-size:1.02rem; font-weight:750; letter-spacing:-.025em; color:var(--pg-ink); margin:0 0 7px; }
 .pg-field p{ font-size:.85rem; line-height:1.58; color:var(--pg-ink-body); margin:0 0 14px; flex:1; }
@@ -200,7 +200,7 @@ body.pg ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 .pg-tier-x:hover{ transform:translateY(-3px); box-shadow:0 24px 50px -26px rgba(2,16,36,.7); }
 .pg-tier-x > *{ position:relative; z-index:1; }
 .pg-tier-x-k{
-  font-size:.66rem; font-weight:800; letter-spacing:.15em;
+  font-size: 0.6875rem; font-weight:800; letter-spacing:.15em;
   text-transform:uppercase; color:rgba(255,255,255,.52);
 }
 .pg-tier-x-t{ font-size:.95rem; line-height:1.65; color:rgba(255,255,255,.78); max-width:62ch; }
@@ -231,6 +231,7 @@ body.pg ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:linear-gradient(140deg, rgba(255,41,78,.2), rgba(27,58,92,.36));
   border:1px solid rgba(255,255,255,.12); color:#FF8A6B;
 }
+.pg-diff-c h3,
 .pg-diff-c h4{ font-size:1.04rem; font-weight:750; letter-spacing:-.02em; color:#fff; margin:0 0 9px; }
 .pg-diff-c p{ font-size:.88rem; line-height:1.65; color:var(--pg-body); margin:0; }
 
@@ -243,9 +244,10 @@ body.pg ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 }
 .pg-week:hover{ transform:translateY(-5px); box-shadow:0 20px 46px -20px rgba(10,20,36,.26); }
 .pg-week-n{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.66rem; font-weight:700;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 0.6875rem; font-weight:700;
   letter-spacing:.13em; text-transform:uppercase; color:var(--g-red); margin-bottom:12px;
 }
+.pg-week h3,
 .pg-week h4{ font-size:1.02rem; font-weight:750; letter-spacing:-.025em; color:var(--pg-ink); margin:0 0 9px; }
 .pg-week p{ font-size:.86rem; line-height:1.62; color:var(--pg-ink-body); margin:0; }
 .pg-week-bar{ height:4px; border-radius:99px; background:#EDEAE6; overflow:hidden; margin-bottom:18px; }
@@ -266,6 +268,7 @@ body.pg ::selection{ background:rgba(255,41,78,.28); color:#fff; }
   background:linear-gradient(140deg,rgba(255,255,255,.42),rgba(255,255,255,.08));
   -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:14px;
 }
+.pg-pillar h3,
 .pg-pillar h4{ font-size:1.2rem; font-weight:750; letter-spacing:-.025em; color:#fff; margin:0 0 10px; }
 .pg-pillar p{ font-size:.9rem; line-height:1.68; color:rgba(255,255,255,.7); margin:0; }
 
@@ -295,12 +298,12 @@ body.pg ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 }
 .price-card:hover{ transform:translateY(-5px); background:rgba(255,255,255,.1); }
 .price-card.featured{ background:rgba(255,255,255,.97); border-color:transparent; box-shadow:0 26px 60px -22px rgba(0,0,0,.6); }
-.price-tier{ font-size:.68rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:rgba(255,255,255,.6); }
-.price-card.featured .price-tier{ color:#7B8A9E; }
+.price-tier{ font-size: 0.6875rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+.price-card.featured .price-tier{ color:#5F6E84; }
 .price-amount{ font-size:2.6rem; font-weight:800; letter-spacing:-.05em; line-height:1; margin-top:14px; color:#fff; }
 .price-card.featured .price-amount{ color:var(--pg-ink); }
 .price-period{ font-size:.8rem; color:rgba(255,255,255,.55); margin-top:8px; }
-.price-card.featured .price-period{ color:#7B8A9E; }
+.price-card.featured .price-period{ color:#5F6E84; }
 .price-description{ font-size:.88rem; line-height:1.6; color:rgba(255,255,255,.68); margin:16px 0 0; }
 .price-card.featured .price-description{ color:var(--pg-ink-body); }
 .price-features{ list-style:none; padding:0; margin:20px 0 24px; display:flex; flex-direction:column; gap:10px; flex:1; }
@@ -340,7 +343,7 @@ body.pg ::selection{ background:rgba(255,41,78,.28); color:#fff; }
 }
 .pg-faq-q:hover{ color:var(--g-red); }
 .pg-faq-q:focus-visible{ outline:2px solid var(--g-red); outline-offset:3px; border-radius:6px; }
-.pg-faq-chev{ flex-shrink:0; color:var(--pg-ink-muted, #6B7A90); transition:transform .38s var(--pg-ease), color .2s; }
+.pg-faq-chev{ flex-shrink:0; color:var(--pg-ink-muted, #5D6A7D); transition:transform .38s var(--pg-ease), color .2s; }
 .pg-faq-item.open .pg-faq-chev{ transform:rotate(180deg); color:var(--g-red); }
 .pg-faq-a{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .38s var(--pg-ease); }
 .pg-faq-item.open .pg-faq-a{ grid-template-rows:1fr; }
@@ -537,17 +540,17 @@ html.pg-anim .pg-rise{ opacity:0; }
     <div class="pg-diff" data-stagger>
       <div class="pg-diff-c pg-rise">
         <div class="pg-diff-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
-        <h4>Built for your field alone</h4>
+        <h3>Built for your field alone</h3>
         <p>No shared curriculum. Every programme is written for one profession, against the workflows people in it actually run.</p>
       </div>
       <div class="pg-diff-c pg-rise">
         <div class="pg-diff-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 10-16 0"/></svg></div>
-        <h4>Taught by practitioners, not trainers</h4>
+        <h3>Taught by practitioners, not trainers</h3>
         <p>Every expert has already applied AI in that exact field. You can push back on them. That is why the classes are live.</p>
       </div>
       <div class="pg-diff-c pg-rise">
         <div class="pg-diff-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-        <h4>Real deliverables, verified certificate</h4>
+        <h3>Real deliverables, verified certificate</h3>
         <p>A capstone you build and defend, plus a field-verified certificate an employer can check from a public page.</p>
       </div>
     </div>
@@ -568,25 +571,25 @@ html.pg-anim .pg-rise{ opacity:0; }
       <div class="pg-week pg-rise">
         <div class="pg-week-bar"><i></i></div>
         <div class="pg-week-n">Week 01</div>
-        <h4>Foundation &amp; mapping</h4>
+        <h3>Foundation &amp; mapping</h3>
         <p>Map the AI landscape in your field, audit your current tools, and find the highest-leverage opportunities in your specific role. Scope your project.</p>
       </div>
       <div class="pg-week pg-rise">
         <div class="pg-week-bar"><i></i></div>
         <div class="pg-week-n">Week 02</div>
-        <h4>Applied build</h4>
+        <h3>Applied build</h3>
         <p>Hands-on deployment in live work scenarios, guided by your practitioner. First deliverable built, reviewed, and ready to use in your actual role.</p>
       </div>
       <div class="pg-week pg-rise">
         <div class="pg-week-bar"><i></i></div>
         <div class="pg-week-n">Week 03</div>
-        <h4>Depth &amp; judgement</h4>
+        <h3>Depth &amp; judgement</h3>
         <p>Where the tools break, what to verify before you trust an output, and which parts of your work should never be automated at all.</p>
       </div>
       <div class="pg-week pg-rise">
         <div class="pg-week-bar"><i></i></div>
         <div class="pg-week-n">Week 04</div>
-        <h4>Capstone &amp; defence</h4>
+        <h3>Capstone &amp; defence</h3>
         <p>Ship your project against a real workflow, then defend it live to your practitioner and your cohort. Certificate issued on completion.</p>
       </div>
     </div>
@@ -606,17 +609,17 @@ html.pg-anim .pg-rise{ opacity:0; }
     <div class="pg-pillars" data-stagger>
       <div class="pg-pillar pg-rise">
         <div class="pg-pillar-n">01</div>
-        <h4>Capacity</h4>
+        <h3>Capacity</h3>
         <p>Fluency in your own field, not general AI literacy. Which tools to reach for, when, and how to read their output in your professional context.</p>
       </div>
       <div class="pg-pillar pg-rise">
         <div class="pg-pillar-n">02</div>
-        <h4>Character</h4>
+        <h3>Character</h3>
         <p>The judgement to deploy AI accountably. Every field creates decisions a model should not make alone, knowing where that line sits is the skill.</p>
       </div>
       <div class="pg-pillar pg-rise">
         <div class="pg-pillar-n">03</div>
-        <h4>Cadence</h4>
+        <h3>Cadence</h3>
         <p>The habit of applying it week after week, not once in a workshop. Built through a cohort on the same problems and a practitioner holding the pace.</p>
       </div>
     </div>
@@ -891,9 +894,9 @@ html.pg-anim .pg-rise{ opacity:0; }
           <a href="mailto:we@brixgate.com" class="social-icon" aria-label="Email" title="Email us"><img src="assets/gmail.png" alt="Email" width="22" height="22" style="display:block" loading="lazy" decoding="async"></a>
         </div>
       </div>
-      <div class="footer-col"><h5>Programmes</h5><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
-      <div class="footer-col"><h5>Experts</h5><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="experts.html#qualify">Become an Expert</a></li></ul></div>
-      <div class="footer-col"><h5>Organisation</h5><ul><li><a href="about.html">About Brixgate</a></li><li><a href="organisations.html">For Organisations</a></li><li><a href="organisations.html#transform">Brixgate Transform</a></li><li><a href="organisations.html#contact">Get a Quote</a></li><li><a href="mailto:we@brixgate.com">we@brixgate.com</a></li></ul></div>
+      <div class="footer-col"><h2>Programmes</h2><ul><li><a href="foundations.html">AI Foundations</a></li><li><a href="professionals.html">AI for Professionals</a></li><li><a href="professionals.html#pricing">Pricing</a></li><li><a href="apply.html">Apply Now</a></li><li><a href="verify.html">Verify a Certificate</a></li></ul></div>
+      <div class="footer-col"><h2>Experts</h2><ul><li><a href="experts.html">Meet Our Experts</a></li><li><a href="experts.html#qualify">Become an Expert</a></li></ul></div>
+      <div class="footer-col"><h2>Organisation</h2><ul><li><a href="about.html">About Brixgate</a></li><li><a href="organisations.html">For Organisations</a></li><li><a href="organisations.html#transform">Brixgate Transform</a></li><li><a href="organisations.html#contact">Get a Quote</a></li><li><a href="mailto:we@brixgate.com">we@brixgate.com</a></li></ul></div>
     </div>
   </div>
   <div class="footer-bottom">

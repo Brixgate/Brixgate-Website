@@ -125,6 +125,30 @@ button[data-on-red]:focus-visible,
   outline-offset: -6px !important;
 }
 
+/* ---------- Secondary grey in context ----------
+   The same complementary pair as the two reds. #7A94A8 is 6.01:1 on the navy
+   shell but only 2.91:1 on cream; #5D6A7D is 5.05:1 on cream and 3.47:1 on
+   navy. Neither works on both, so the surface picks — the dark and light
+   blocks below set --muted-ink alongside --red-ink.
+
+   Several hundred of these are written inline as style="color:#7A94A8",
+   which no selector can override without !important, hence the attribute
+   match: it routes the hard-coded literal through the token. */
+:root { --muted-ink: #5D6A7D; --green-ink: #15803D; }
+
+/* The status greens are another complementary pair: #22C55E is 8.36:1 on the
+   navy shell but 2.28:1 on white, and #15803D reverses it. Same treatment. */
+[style*="color:#22C55E"], [style*="color: #22C55E"], [style*="color:#22c55e"],
+[style*="color:#34C759"], [style*="color: #34C759"], [style*="color:#34c759"] {
+  color: var(--green-ink) !important;
+}
+
+[style*="color:#7A94A8"],
+[style*="color: #7A94A8"],
+[style*="color:#7a94a8"] {
+  color: var(--muted-ink) !important;
+}
+
 /* ---------- Red in context ----------
    --red-ink is the colour of red TEXT. On the light surfaces it has to be the
    darker red (#D6002C, 5.39:1 on white; the brand #FF294E is only 3.7:1).
@@ -158,13 +182,21 @@ button[data-on-red]:focus-visible,
 [style*="background: var(--bg-card)"],
 [style*="background: var(--bg-dark)"] {
   --red-ink: var(--red);
+  --muted-ink: #7A94A8;
+  --green-ink: #22C55E;
 }
 
 /* The dark page shells. These set their surface from a body class rather than
    an inline background, so they are listed by class instead. */
-body.ap, body.pg, body.ex, body.cp, body.ps, body.vf,
+/* body.ps is a cream page with two dark sections, not a dark shell — listing
+   it here painted its red text bright on cream (3.4:1). The sections are
+   named instead. */
+body.ap, body.pg, body.ex, body.cp, body.vf,
+.ps-hero, .ps-dark,
 .section-dark, .dark, .bg-navy {
   --red-ink: var(--red);
+  --muted-ink: #7A94A8;
+  --green-ink: #22C55E;
 }
 
 /* #1A3050 is the one surface where neither red clears AA: the brand red is
@@ -187,7 +219,7 @@ body.ap, body.pg, body.ex, body.cp, body.ps, body.vf,
 .card [style*="background:#fff"],
 .card [style*="background:#FFF"],
 /* the light sections inside the dark page shells above */
-.pg-cream-sec, .lp-surface, .bg-light, .cream, .section-light,
+.pg-cream-sec, .lp-surface, .cp-surface, .bg-light, .cream, .section-light,
 /* The nav bar is white on every page, whatever the page shell behind it.
    The same goes for white cards that sit on a dark page shell. */
 .nav, .nav-inner, .nav-links, .nav-mega, .nav-prog-menu,
@@ -195,6 +227,8 @@ body.ap, body.pg, body.ex, body.cp, body.ps, body.vf,
 [style*="background:#F6F5F5"], [style*="background:#fff"], [style*="background:#FFF"],
 [style*="background:#FAFAFA"], [style*="background:var(--bg-light)"] {
   --red-ink: #D6002C;
+  --muted-ink: #5D6A7D;
+  --green-ink: #15803D;
 }
 
 
@@ -1300,7 +1334,7 @@ a.sector-item {
   align-items: center;
   justify-content: center;
   font-size: 3rem;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.5);
 }
 
 .expert-avatar-placeholder {
@@ -1586,7 +1620,16 @@ a.sector-item {
   transform: translateY(-2px);
 }
 
-.footer-col h5 {
+/* h2, not h5: these are the footer's own section headings, and coming
+   after the page's h2s an h5 skipped two levels. The size is set here,
+   so the visual result is unchanged.
+
+   Scoped through .footer deliberately. Several pages carry a page-scoped
+   `.lp h2` / `.pg h2` rule in an inline <style>, which has the same
+   specificity as a bare `.footer-col h2` but comes later in the cascade —
+   it won, and painted these headings navy on the navy footer. */
+.footer .footer-col h2,
+.footer .footer-col h5 {
   font-size: 0.82rem;
   font-weight: 800;
   color: var(--muted);
@@ -1598,13 +1641,18 @@ a.sector-item {
 .footer-col ul {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  /* 2px here + 4px padding top and bottom on each link below = the same
+     10px between one label and the next as before, but the links now
+     touch, so every hit area clears the 24px minimum (SC 2.5.8). */
+  gap: 2px;
 }
 
 .footer-col li a {
   font-size: 0.88rem;
   color: rgba(255,255,255,0.65);
   transition: var(--transition);
+  display: inline-block;
+  padding-block: 4px;
 }
 
 .footer-col li a:hover { color: var(--white); }
@@ -1635,6 +1683,16 @@ a.sector-item {
   /* was rgba(255,255,255,.75) = 2.57:1, the worst ratio on the site */
   color: #fff;
   transition: var(--transition);
+  display: inline-block;
+  padding-block: 4px;
+}
+
+/* Any other link in the footer — the phone number and address sit in
+   paragraphs rather than the link lists. */
+.footer a,
+.footer-bottom p a {
+  padding-block: 4px;
+  display: inline-block;
 }
 
 .footer-bottom-links a:hover { color: var(--white); }
@@ -1721,7 +1779,7 @@ a.sector-item {
   box-shadow: 0 0 0 3px rgba(255,41,78,0.12);
 }
 
-.form-control::placeholder { color: rgba(255,255,255,0.25); }
+.form-control::placeholder { color: rgba(255,255,255,0.5); }
 
 select.form-control { cursor: pointer; }
 
@@ -1795,7 +1853,7 @@ textarea.form-control {
 
 .breadcrumb a { color: var(--muted); transition: var(--transition); }
 .breadcrumb a:hover { color: var(--white); }
-.breadcrumb span { color: rgba(255,255,255,0.3); }
+.breadcrumb span { color: rgba(255,255,255,0.5); }
 .breadcrumb .current { color: rgba(255,255,255,0.6); }
 
 /* ---------- Two-column content ---------- */
@@ -1995,7 +2053,7 @@ textarea.form-control {
   table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   body { overflow-x: hidden; }
   .region-banner .regions { gap: 10px; }
-  .region-banner { font-size: 0.68rem; padding: 0 12px; }
+  .region-banner { font-size: 0.6875rem; padding: 0 12px; }
 
   /* ── Expert + org image grids ── */
   .expert-visual-grid,
@@ -2424,7 +2482,7 @@ body.show-cad .currency-cad { display: inline !important; }
 .nav-mega-tier-ic {
   grid-row: 1 / 3; width: 36px; height: 36px; border-radius: 9px;
   display: grid; place-items: center; flex: none;
-  background: #E9EBEF; color: #6B7A90;
+  background: #E9EBEF; color: #5D6A7D;
   transition: background 0.22s ease, color 0.22s ease;
 }
 .nav-mega-tier-ic svg { width: 18px; height: 18px; }
@@ -2433,7 +2491,7 @@ body.show-cad .currency-cad { display: inline !important; }
   font-size: 0.92rem; font-weight: 700; color: #021024; letter-spacing: -0.015em;
 }
 .nav-mega-tier-d {
-  grid-column: 2 / -1; font-size: 0.78rem; line-height: 1.5; color: #6B7A90;
+  grid-column: 2 / -1; font-size: 0.78rem; line-height: 1.5; color: #5D6A7D;
 }
 
 /* ---- right: the hovered tier's courses ---- */
@@ -2443,8 +2501,8 @@ body.show-cad .currency-cad { display: inline !important; }
 @keyframes navMegaIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 .nav-mega-kicker {
-  font-size: 0.63rem; font-weight: 800; letter-spacing: 0.15em;
-  text-transform: uppercase; color: #98A4B5;
+  font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.15em;
+  text-transform: uppercase; color: #5F6E84;
   padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid #E9EBEF;
 }
 .nav-mega-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
@@ -2459,14 +2517,14 @@ body.show-cad .currency-cad { display: inline !important; }
 }
 .nav-mega-course:hover .nav-mega-course-t { color: var(--red-ink); }
 .nav-mega-course-d {
-  display: block; margin-top: 3px; font-size: 0.78rem; line-height: 1.45; color: #6B7A90;
+  display: block; margin-top: 3px; font-size: 0.78rem; line-height: 1.45; color: #5D6A7D;
 }
 .nav-mega-soon {
-  font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-  padding: 2px 6px; border-radius: 4px; background: #EDEFF3; color: #7B8A9E; white-space: nowrap;
+  font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 6px; border-radius: 4px; background: #EDEFF3; color: #5F6E84; white-space: nowrap;
 }
 .nav-mega-empty {
-  margin: 14px 0 0; font-size: 0.85rem; line-height: 1.6; color: #6B7A90; max-width: 46ch;
+  margin: 14px 0 0; font-size: 0.85rem; line-height: 1.6; color: #5D6A7D; max-width: 46ch;
 }
 .nav-mega-all {
   display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 0 12px;
@@ -2497,11 +2555,11 @@ body.show-cad .currency-cad { display: inline !important; }
    it belongs to once both dropdowns look alike. */
 .nav-prog-kicker {
   padding: 8px 12px 6px;
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #98A4B5;
+  color: #5F6E84;
 }
 .nav-prog-note {
   margin: 4px 0 2px;
@@ -2509,7 +2567,7 @@ body.show-cad .currency-cad { display: inline !important; }
   border-top: 1px solid #F0EDEA;
   font-size: 0.76rem;
   line-height: 1.5;
-  color: #6B7A90;
+  color: #5D6A7D;
   max-width: 240px;
 }
 .nav-prog-dropdown:hover .nav-prog-menu,
