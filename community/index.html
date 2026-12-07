@@ -271,6 +271,32 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
   background:rgba(255,41,78,.10); color:#A5102F;
   font-size:.72rem; font-weight:800; letter-spacing:.04em; text-transform:none;
 }
+/* A paid session among free ones. The price has to read as the
+   headline fact of the card, not as another meta line, so it sits
+   below the blurb at body size rather than in the uppercase row. */
+/* Scoped through .cm-card: `.cm-card p` is (0,1,1) and would otherwise
+   win over a bare class and repaint the price muted grey. The figure
+   takes the heading ink rather than red — the DISCOUNTED pill beside
+   it already carries the accent, and two reds compete. */
+.cm-card .cm-card-price {
+  display:flex; align-items:baseline; gap:9px; flex-wrap:wrap;
+  margin-top:14px; font-size:1.3rem; font-weight:900; letter-spacing:-.02em;
+  color:#0B1A2E;
+}
+.cm-card-price span {
+  font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  /* same pairing the countdown chip uses, which is measured */
+  background:rgba(255,41,78,.10); color:#A5102F;
+  padding:3px 9px; border-radius:999px;
+}
+/* Says why there is no button yet. Without it a priced card with
+   nothing to click reads as broken rather than as not-open-yet. */
+.cm-card .cm-card-status {
+  margin-top:12px; padding-top:12px; border-top:1px dashed #E6E3E3;
+  font-size:.82rem; font-weight:700; color:#5A6B7D;
+}
+.cm-card.is-paid { border-color:#DCD7D7; }
+
 .cm-note { margin-top:26px; font-size:.84rem; color:#5E6B7A; }
 
 /* Nothing scheduled yet: the band says so plainly rather than
@@ -484,7 +510,7 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
   <div class="cm-wrap">
     <div class="cm-sec-head">
       <h2 class="cm-h2" id="cm-month-head">Coming up</h2>
-      <p class="cm-sec-sub">Live, free and open to everyone in the community. Register inside the group to save your place.</p>
+      <p class="cm-sec-sub">Live and open to everyone in the community. Free unless a price is shown. Register inside the group to save your place.</p>
     </div>
     <div id="cm-sessions-out"></div>
     <p class="cm-note">Dates may shift slightly. Final dates and times are confirmed inside the community.</p>
@@ -736,12 +762,41 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
     return u || (cfg.fallback_chat || '').trim() || '#';
   }
 
-  function renderSessions(upcoming, today) {
+  /* One card. Everything except the title is optional, so the same
+     function renders a free dated session and a paid one whose date
+     is not fixed yet. */
+  function card(s, opts) {
+    var t = timeLabel(s.time);
+    var bits = [];
+    if (s._d)  bits.push('<span>' + esc(dayLabel(s._d)) + '</span>');
+    if (s.kind) bits.push('<span>' + esc(s.kind) + '</span>');
+    if (t)     bits.push('<span>' + esc(t) + '</span>');
+
+    return '<article class="cm-card' + (opts.next ? ' is-next' : '') +
+             (s.price ? ' is-paid' : '') + '">' +
+      (opts.chip ? '<span class="cm-chip">' + esc(opts.chip) + '</span>' : '') +
+      (bits.length
+        ? '<div class="cm-card-meta">' +
+            bits.join('<span class="cm-card-sep">&middot;</span>') +
+          '</div>'
+        : '') +
+      '<h3>' + esc(s.title) + '</h3>' +
+      (s.blurb ? '<p>' + esc(s.blurb) + '</p>' : '') +
+      (s.price
+        ? '<p class="cm-card-price">' + esc(s.price) +
+            (s.price_note ? '<span>' + esc(s.price_note) + '</span>' : '') +
+          '</p>'
+        : '') +
+      (s.status ? '<p class="cm-card-status">' + esc(s.status) + '</p>' : '') +
+    '</article>';
+  }
+
+  function renderSessions(upcoming, featured, today) {
     var out = document.getElementById('cm-sessions-out');
     var head = document.getElementById('cm-month-head');
     if (!out) return;
 
-    if (!upcoming.length) {
+    if (!upcoming.length && !featured.length) {
       head.textContent = 'Coming up next';
       out.innerHTML =
         '<div class="cm-empty">' +
@@ -752,42 +807,71 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
       return;
     }
 
-    /* The heading names the month the next session falls in, so it
-       can never say November while listing December. */
-    head.textContent = 'Coming up in ' + MONTHS[upcoming[0]._d.getMonth()];
+    /* The heading names the month the next DATED session falls in, so
+       it can never say November while listing December. With nothing
+       dated it stays generic rather than naming a month at random. */
+    head.textContent = upcoming.length
+      ? 'Coming up in ' + MONTHS[upcoming[0]._d.getMonth()]
+      : 'Coming up next';
 
-    /* Only the sessions in that same month — a stray date far ahead
-       does not belong under this month's heading. */
-    var m = upcoming[0]._d.getMonth(), y = upcoming[0]._d.getFullYear();
-    var thisMonth = upcoming.filter(function (s) {
-      return s._d.getMonth() === m && s._d.getFullYear() === y;
-    });
+    /* Only the dated sessions in that same month — a stray date far
+       ahead does not belong under this month's heading. */
+    var thisMonth = [];
+    if (upcoming.length) {
+      var m = upcoming[0]._d.getMonth(), y = upcoming[0]._d.getFullYear();
+      thisMonth = upcoming.filter(function (s) {
+        return s._d.getMonth() === m && s._d.getFullYear() === y;
+      });
+    }
 
-    out.innerHTML = '<div class="cm-grid">' + thisMonth.map(function (s, i) {
-      var t = timeLabel(s.time);
-      return '<article class="cm-card' + (i === 0 ? ' is-next' : '') + '">' +
-        (i === 0 ? '<span class="cm-chip">' + esc(relative(s._d, today)) + '</span>' : '') +
-        '<div class="cm-card-meta">' +
-          '<span>' + esc(dayLabel(s._d)) + '</span>' +
-          (s.kind ? '<span class="cm-card-sep">&middot;</span><span>' + esc(s.kind) + '</span>' : '') +
-          (t ? '<span class="cm-card-sep">&middot;</span><span>' + esc(t) + '</span>' : '') +
-        '</div>' +
-        '<h3>' + esc(s.title) + '</h3>' +
-        (s.blurb ? '<p>' + esc(s.blurb) + '</p>' : '') +
-      '</article>';
-    }).join('') + '</div>';
+    /* Undated sessions lead: they are the ones being announced. The
+       first card overall carries the accent, and only a dated one can
+       carry a countdown chip. */
+    var cards = featured.map(function (s, i) {
+      return card(s, { next: i === 0 });
+    }).concat(thisMonth.map(function (s, i) {
+      return card(s, {
+        next: !featured.length && i === 0,
+        chip: i === 0 ? relative(s._d, today) : ''
+      });
+    }));
+
+    out.innerHTML = '<div class="cm-grid">' + cards.join('') + '</div>';
   }
 
-  function renderNext(upcoming, today) {
+  function renderNext(upcoming, featured, today) {
     var box = document.getElementById('cm-next');
-    if (!box || !upcoming.length) return;
-    var s0 = upcoming[0], t = timeLabel(s0.time);
-    /* The same date string the cards below carry, so the hero and the
-       schedule can never disagree about when a session runs. */
-    document.getElementById('cm-next-when').textContent  = dayLabel(s0._d) + (t ? ' \u00B7 ' + t : '');
-    document.getElementById('cm-next-away').textContent  = relative(s0._d, today);
-    document.getElementById('cm-next-title').textContent = s0.title;
-    box.hidden = false;
+    if (!box) return;
+
+    var whenEl  = document.getElementById('cm-next-when');
+    var awayEl  = document.getElementById('cm-next-away');
+    var titleEl = document.getElementById('cm-next-title');
+
+    /* A dated session wins the hero: it is the one with a countdown,
+       and a countdown is what makes the chip worth looking at. */
+    if (upcoming.length) {
+      var s0 = upcoming[0], t = timeLabel(s0.time);
+      /* The same date string the cards below carry, so the hero and the
+         schedule can never disagree about when a session runs. */
+      whenEl.textContent  = dayLabel(s0._d) + (t ? ' \u00B7 ' + t : '');
+      awayEl.textContent  = relative(s0._d, today);
+      awayEl.hidden       = false;
+      titleEl.textContent = s0.title;
+      box.hidden = false;
+      return;
+    }
+
+    /* Nothing dated, but something announced — say that instead of
+       leaving the hero empty. dayLabel() would throw on a null date,
+       so this path never touches it. */
+    if (featured.length) {
+      var f = featured[0];
+      whenEl.textContent  = f.status || 'Announced';
+      awayEl.textContent  = '';
+      awayEl.hidden       = true;
+      titleEl.textContent = f.title;
+      box.hidden = false;
+    }
   }
 
   /* Hidden until there is something to show. A section headed
@@ -817,14 +901,22 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
       var today = startOfToday();
       var all = (cfg.sessions || [])
         .map(function (s) { s._d = parseDay(s.date); return s; })
-        .filter(function (s) { return s._d && s.title; })
-        .sort(function (a, b) { return a._d - b._d; });
+        .filter(function (s) { return s.title; });
 
-      var upcoming = all.filter(function (s) { return s._d >= today; });
-      var past     = all.filter(function (s) { return s._d <  today; }).reverse();
+      /* A session with no date is one that is announced before it is
+         scheduled. It is not upcoming and it is not past, so it sits
+         outside the date sort entirely and is pinned to the front of
+         the grid — otherwise the filter below would drop it and the
+         page would silently omit a session someone had added. */
+      var featured = all.filter(function (s) { return !s._d; });
+      var dated    = all.filter(function (s) { return s._d; })
+                        .sort(function (a, b) { return a._d - b._d; });
 
-      renderSessions(upcoming, today);
-      renderNext(upcoming, today);
+      var upcoming = dated.filter(function (s) { return s._d >= today; });
+      var past     = dated.filter(function (s) { return s._d <  today; }).reverse();
+
+      renderSessions(upcoming, featured, today);
+      renderNext(upcoming, featured, today);
       renderPast(past);
     })
     .catch(function () {
@@ -834,7 +926,7 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
       [].forEach.call(document.querySelectorAll('[data-join]'), function (a) {
         a.href = 'https://wa.me/2348079160291?text=Hi%20Brixgate%2C%20I%27d%20like%20to%20join%20the%20free%20AI%20training%20community.';
       });
-      renderSessions([], startOfToday());
+      renderSessions([], [], startOfToday());
     });
 })();
 </script>
