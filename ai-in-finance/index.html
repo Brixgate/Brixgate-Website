@@ -45,7 +45,29 @@
 .fin-wrap { width:min(1100px, 92vw); margin:0 auto; }
 
 /* ---- hero ---- */
-.fin-hero { padding:72px 0 64px; border-bottom:1px solid var(--fin-line); }
+.fin-hero { padding:64px 0 60px; border-bottom:1px solid var(--fin-line); }
+/* Copy leads; the picture sits beside it rather than behind it, so
+   nothing has to be overlaid on an image to stay readable. */
+.fin-hero-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,46%); gap:52px; align-items:center; }
+@media (max-width:900px) { .fin-hero-in { grid-template-columns:1fr; gap:36px; } }
+
+/* One radius, one border, no shadow: the page already separates
+   sections with rules, and a glow under each photo would be the only
+   decoration on it. */
+.fin-shot { margin:0; border-radius:16px; overflow:hidden; border:1px solid var(--fin-line); }
+.fin-shot img { display:block; width:100%; height:100%; object-fit:cover; }
+.fin-shot-hero img { aspect-ratio:11/9; }
+.fin-shot-wide { margin-top:52px; }
+.fin-shot-wide img { aspect-ratio:21/9; }
+@media (max-width:700px) { .fin-shot-wide img { aspect-ratio:3/2; } }
+
+/* Picture first on a narrow screen would push the claim below the
+   fold, so the text keeps its place and the image follows. */
+.fin-split-img { align-items:center; gap:48px; }
+.fin-split-img .fin-shot img { aspect-ratio:4/3; }
+@media (max-width:860px) {
+  .fin-split-img { display:flex; flex-direction:column-reverse; gap:28px; }
+}
 .fin-h1 {
   font-size:clamp(2.1rem, 5vw, 3.4rem); line-height:1.08; letter-spacing:-.035em;
   font-weight:900; color:var(--fin-ink); max-width:16ch;
@@ -213,7 +235,8 @@
 
   <!-- ====== HERO ====== -->
   <header class="fin-hero">
-    <div class="fin-wrap">
+    <div class="fin-wrap fin-hero-in">
+     <div>
       <h1 class="fin-h1">AI in <em>Finance</em></h1>
       <p class="fin-lead">
         For finance professionals who want to integrate AI into their existing work &mdash; to improve
@@ -226,6 +249,15 @@
         <div class="fin-fact"><dt>Delivery</dt><dd>Online</dd></div>
         <div class="fin-fact"><dt>Enrolment</dt><dd>Open now</dd></div>
       </dl>
+     </div>
+
+     <!-- eager: this is the largest thing in the first viewport, and
+          deferring it only makes the page slower to feel ready. -->
+     <figure class="fin-shot fin-shot-hero">
+       <img src="/assets/course/finance/present.webp"
+            alt="A finance team reviewing a performance chart together in a meeting room"
+            width="1100" height="733" loading="eager" decoding="async" />
+     </figure>
     </div>
   </header>
 
@@ -259,20 +291,37 @@
         </ul>
       </div>
     </div>
+
+    <div class="fin-wrap">
+      <figure class="fin-shot fin-shot-wide">
+        <img src="/assets/course/finance/desk.webp"
+             alt="An analyst working across two screens of market and portfolio data"
+             width="1100" height="733" loading="lazy" decoding="async" />
+      </figure>
+    </div>
   </section>
 
 
   <!-- ====== HOW IT'S TAUGHT ====== -->
   <section class="fin-sec">
     <div class="fin-wrap">
-      <h2 class="fin-h2">Built around the work you already do</h2>
-      <p class="fin-p">
-        At Brixgate we focus on practical application. You work on real-world finance scenarios and learn
-        how to integrate AI into the work you already do, to improve productivity and efficiency.
-      </p>
-      <p class="fin-p">
-        Classes run live for four weeks, led by an instructor and delivered online.
-      </p>
+      <div class="fin-split fin-split-img">
+        <figure class="fin-shot">
+          <img src="/assets/course/finance/hands.webp"
+               alt="Someone marking up a printed financial report beside a calculator and laptop"
+               width="1100" height="733" loading="lazy" decoding="async" />
+        </figure>
+        <div>
+          <h2 class="fin-h2">Built around the work you already do</h2>
+          <p class="fin-p">
+            At Brixgate we focus on practical application. You work on real-world finance scenarios and
+            learn how to integrate AI into the work you already do, to improve productivity and efficiency.
+          </p>
+          <p class="fin-p">
+            Classes run live for four weeks, led by an instructor and delivered online.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
