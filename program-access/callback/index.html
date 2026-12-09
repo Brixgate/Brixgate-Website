@@ -446,10 +446,15 @@ body.pa .footer { margin-top:auto; }
             'get an email with your next steps shortly.</p>' +
             '<p style="font-size:.88rem"><b>To be clear about what this is:</b> you have registered your ' +
             'interest. This is not enrolment, and the fee is not credited toward tuition.</p>',
+      /* Deliberately silent about the portal and about setting a
+         password. This branch is reached on a 404 from the claim, and
+         404 is inferred to mean "this programme has nothing to hand
+         over" — if it also covers a missing or expired cookie, then a
+         masterclass payer lands here, and they are never invited to
+         the portal. Saying nothing is true in both cases; promising a
+         password link is only true in one. */
       next: '<li>Paystack has emailed you a receipt for the payment itself.</li>' +
-            '<li>Once our team confirms it, we\u2019ll email you \u2014 if you\u2019re new to Brixgate ' +
-              'that email carries a link to set your password.</li>' +
-            '<li>We\u2019ll then be in touch about the cohort and the next steps.</li>',
+            '<li>Once our team confirms it, we\u2019ll email you with your next steps.</li>',
       ref: p.brixgate_reference || reference,
       cta: '<a class="pa-btn ghost" href="/">Back to site</a>'
     });
