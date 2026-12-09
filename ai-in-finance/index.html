@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI in Finance | Brixgate</title>
+  <meta name="description" content="A four-week live programme for finance professionals who want to use AI in the work they already do: financial analysis, reporting, forecasting, research and workflow automation. Enrolment is open." />
+  <link rel="canonical" href="https://brixgate.com/ai-in-finance/" />
+  <link rel="icon" type="image/png" href="/assets/faviii.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/tracking.js"></script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI in Finance | Brixgate" />
+  <meta property="og:description" content="Four weeks, live and online, for finance professionals putting AI into the work they already do." />
+  <meta property="og:url" content="https://brixgate.com/ai-in-finance/" />
+  <meta property="og:image" content="https://brixgate.com/assets/og-brixgate.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI in Finance | Brixgate" />
+  <meta name="twitter:description" content="Four weeks, live and online, for finance professionals putting AI into the work they already do." />
+  <meta name="twitter:image" content="https://brixgate.com/assets/og-brixgate.jpg" />
+
+<style>
+/* ============================================================
+   AI IN FINANCE · one programme, read and register in one page
+
+   Dark, on the same palette as the other paid-registration pages,
+   so arriving here from an ad and arriving from /program-access feel
+   like the same product rather than two sites.
+
+   Everything on this page is from the programme brief. Where the
+   brief is silent — curriculum weeks, instructors, outcomes, student
+   numbers — the page is silent too.
+   ============================================================ */
+.fin {
+  --fin-bg:#050C16; --fin-card:#0B1626; --fin-line:#1B2A3E;
+  --fin-ink:#F4F7FA; --fin-body:#B9C6D4; --fin-muted:#8295A8;
+  --fin-red:#FF294E;
+  background:var(--fin-bg); color:var(--fin-body);
+}
+
+/* Chrome's selection blue on a near-black page belongs to no one. */
+.fin ::selection { background:rgba(255,41,78,.3); color:#fff; }
+
+.fin-wrap { width:min(1100px, 92vw); margin:0 auto; }
+
+/* ---- hero ---- */
+.fin-hero { padding:72px 0 64px; border-bottom:1px solid var(--fin-line); }
+.fin-h1 {
+  font-size:clamp(2.1rem, 5vw, 3.4rem); line-height:1.08; letter-spacing:-.035em;
+  font-weight:900; color:var(--fin-ink); max-width:16ch;
+}
+.fin-h1 em { font-style:normal; color:var(--fin-red); }
+.fin-lead {
+  margin-top:20px; font-size:clamp(1rem, 1.6vw, 1.12rem); line-height:1.72;
+  color:var(--fin-body); max-width:62ch;
+}
+
+/* The three facts the brief actually states. Not a stats band: no
+   invented numbers, and the labels carry the weight. */
+/* Four short label-and-value pairs. Rules between them were two
+   attempts at a divider that both left text flush against a line;
+   space separates them perfectly well and is one less thing drawn. */
+.fin-facts { display:flex; flex-wrap:wrap; gap:14px 56px; margin-top:36px; padding-top:28px; border-top:1px solid var(--fin-line); }
+.fin-fact { flex:0 0 auto; }
+.fin-fact dt { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--fin-muted); }
+.fin-fact dd { margin-top:6px; font-size:1.02rem; font-weight:700; color:var(--fin-ink); }
+@media (max-width:620px) { .fin-facts { gap:18px 34px; } }
+
+/* ---- body sections ---- */
+.fin-sec { padding:64px 0; border-bottom:1px solid var(--fin-line); }
+.fin-h2 {
+  font-size:clamp(1.4rem, 2.6vw, 1.9rem); line-height:1.22; letter-spacing:-.03em;
+  font-weight:800; color:var(--fin-ink); max-width:20ch;
+}
+.fin-p { margin-top:16px; font-size:1rem; line-height:1.76; color:var(--fin-body); max-width:66ch; }
+
+/* A plain list, because that is what the brief gives: named tools and
+   named tasks. Boxing each one would invent an importance the brief
+   does not assign. */
+.fin-list { margin-top:26px; display:grid; gap:0; max-width:66ch; }
+.fin-list li { list-style:none; padding:15px 0; border-top:1px solid var(--fin-line); font-size:1rem; color:var(--fin-ink); }
+.fin-list li:last-child { border-bottom:1px solid var(--fin-line); }
+.fin-list b { font-weight:700; }
+.fin-list span { display:block; margin-top:4px; font-size:.92rem; color:var(--fin-muted); line-height:1.6; }
+
+.fin-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; }
+@media (max-width:860px) { .fin-split { grid-template-columns:1fr; gap:36px; } }
+
+/* ---- register ---- */
+.fin-reg { padding:72px 0 88px; }
+.fin-reg-in { display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:56px; align-items:start; }
+@media (max-width:940px) { .fin-reg-in { grid-template-columns:1fr; gap:36px; } }
+
+.fin-card {
+  background:var(--fin-card); border:1px solid var(--fin-line); border-radius:16px;
+  padding:30px 28px 28px;
+}
+.fin-for { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--fin-muted); }
+.fin-prog { margin-top:8px; font-size:1.06rem; font-weight:800; color:var(--fin-ink); line-height:1.4; }
+.fin-amount { margin-top:18px; font-size:2.6rem; font-weight:900; letter-spacing:-.035em; line-height:1; color:#fff; }
+.fin-amount-sub { margin-top:9px; font-size:.8rem; color:var(--fin-muted); line-height:1.6; }
+
+.fin-cur { display:flex; gap:7px; margin-top:16px; }
+.fin-cur button {
+  padding:7px 15px; border-radius:999px; border:1.5px solid var(--fin-line);
+  background:transparent; color:var(--fin-muted); font:inherit; font-size:.78rem; font-weight:800; cursor:pointer;
+}
+/* --fin-red under white text is 3.70:1; the fill red is 5.39:1.
+   The bright one stays for borders and focus, where it is not
+   carrying text. */
+.fin-cur button[aria-pressed="true"] { background:var(--red-fill); border-color:var(--red-fill); color:#fff; }
+
+.fin-card label { display:block; font-size:.78rem; font-weight:700; color:var(--fin-ink); margin:16px 0 6px; }
+.fin-card input[type=text],
+.fin-card input[type=email],
+.fin-card input[type=tel],
+.fin-card select {
+  width:100%; padding:12px 14px; border-radius:12px;
+  border:1.5px solid var(--fin-line); background:#071020; font:inherit; color:var(--fin-ink);
+}
+.fin-card input::placeholder { color:#6B7F94; }
+.fin-card input:focus, .fin-card select:focus { outline:0; border-color:var(--fin-red); background:#0A1524; }
+.fin-card input.is-bad, .fin-card select.is-bad { border-color:var(--fin-red); background:rgba(255,41,78,.08); }
+
+/* Drawn chevron, with room kept for it so a long option never runs
+   underneath. The native arrow sits against the field edge. */
+.fin-card select {
+  cursor:pointer; appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238295A8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center;
+}
+.fin-row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.fin-row2 label { margin-top:16px; }
+@media (max-width:400px) { .fin-row2 { grid-template-columns:1fr; gap:0; } }
+.fin-phone { display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:start; }
+.fin-phone select { padding-left:12px; padding-right:30px; background-position:right 10px center; }
+
+.fin-err { display:none; color:#FF8FA3; font-size:.76rem; font-weight:600; margin-top:5px; }
+.fin-err.on { display:block; }
+
+.fin-agree { display:flex; gap:10px; align-items:flex-start; margin:20px 0 6px; font-size:.84rem; color:var(--fin-body); line-height:1.6; }
+.fin-agree input { margin-top:3px; flex:none; accent-color:var(--fin-red); }
+
+.fin-btn {
+  width:100%; margin-top:18px; padding:14px 20px; border:0; border-radius:999px;
+  background:var(--red-fill); color:#fff; font:inherit; font-size:.95rem; font-weight:800; cursor:pointer;
+  transition:transform .15s, box-shadow .15s;
+}
+.fin-btn:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 12px 28px -14px rgba(214,0,44,.9); }
+.fin-btn:disabled { opacity:.55; cursor:not-allowed; }
+
+.fin-msg { margin-top:12px; font-size:.84rem; line-height:1.6; display:none; }
+.fin-msg.on { display:block; }
+.fin-msg.err { color:#FF8FA3; }
+.fin-msg.info { color:var(--fin-muted); }
+
+.fin-trust { display:flex; gap:16px; flex-wrap:wrap; margin-top:16px; font-size:.76rem; color:var(--fin-muted); }
+.fin-trust span { display:inline-flex; align-items:center; gap:6px; }
+.fin-trust svg { flex:none; opacity:.85; }
+
+/* Loading and dead-link states live in the same box as the form, so
+   the page never shows a priced card with nothing behind it. */
+.fin-state { padding:34px 26px; text-align:center; }
+.fin-state h2 { font-size:1.06rem; color:var(--fin-ink); font-weight:800; }
+.fin-state p { margin-top:10px; font-size:.9rem; color:var(--fin-muted); line-height:1.65; }
+.fin-spin {
+  width:26px; height:26px; margin:0 auto 16px; border-radius:50%;
+  border:2.5px solid var(--fin-line); border-top-color:var(--fin-red);
+  animation:fin-spin .8s linear infinite;
+}
+@keyframes fin-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .fin-spin { animation-duration:2.4s; } }
+</style>
+</head>
+
+<body class="fin">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/index.html" class="nav-logo">
+      <img src="/assets/logo-color-nobg.svg" alt="Brixgate" class="nav-logo-img" />
+    </a>
+
+    <div class="nav-links">
+      <a href="/index.html">Home</a>
+      <div class="nav-mega" data-nav-mega></div>
+      <a class="nav-community" href="/community/">Community</a>
+      <a class="nav-wide-only" href="/experts.html">Experts</a>
+      <a class="nav-wide-only" href="/organisations.html">For Organisations</a>
+      <div class="nav-more" style="display:none">
+        <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="nav-more-menu" id="nav-more-menu">
+          <a href="/experts.html">Experts</a>
+          <a href="/organisations.html">For Organisations</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-cta">
+      <a href="https://portal.brixgate.com/login" class="btn btn-outline-dark btn-sm" target="_blank" rel="noopener">Login</a>
+      <a href="/apply.html" class="btn btn-primary btn-sm">Apply Now</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ====== HERO ====== -->
+  <header class="fin-hero">
+    <div class="fin-wrap">
+      <h1 class="fin-h1">AI in <em>Finance</em></h1>
+      <p class="fin-lead">
+        For finance professionals who want to integrate AI into their existing work &mdash; to improve
+        financial analysis, reporting, forecasting, decision-making and everyday finance workflows.
+      </p>
+
+      <dl class="fin-facts">
+        <div class="fin-fact"><dt>Length</dt><dd>4 weeks</dd></div>
+        <div class="fin-fact"><dt>Format</dt><dd>Live, instructor-led</dd></div>
+        <div class="fin-fact"><dt>Delivery</dt><dd>Online</dd></div>
+        <div class="fin-fact"><dt>Enrolment</dt><dd>Open now</dd></div>
+      </dl>
+    </div>
+  </header>
+
+
+  <!-- ====== WHAT YOU WORK WITH / WHAT YOU USE IT FOR ====== -->
+  <section class="fin-sec">
+    <div class="fin-wrap fin-split">
+      <div>
+        <h2 class="fin-h2">The tools you&rsquo;ll work in</h2>
+        <p class="fin-p">
+          The ones finance teams already run on, used the way AI makes possible rather than replaced by it.
+        </p>
+        <ul class="fin-list">
+          <li><b>Microsoft Excel</b></li>
+          <li><b>Power BI</b></li>
+          <li><b>Generative AI tools</b></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="fin-h2">What you&rsquo;ll use AI for</h2>
+        <p class="fin-p">
+          Practical ways to apply it across the work a finance role already involves.
+        </p>
+        <ul class="fin-list">
+          <li><b>Financial analysis</b></li>
+          <li><b>Reporting</b></li>
+          <li><b>Forecasting</b></li>
+          <li><b>Research</b></li>
+          <li><b>Workflow automation</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====== HOW IT'S TAUGHT ====== -->
+  <section class="fin-sec">
+    <div class="fin-wrap">
+      <h2 class="fin-h2">Built around the work you already do</h2>
+      <p class="fin-p">
+        At Brixgate we focus on practical application. You work on real-world finance scenarios and learn
+        how to integrate AI into the work you already do, to improve productivity and efficiency.
+      </p>
+      <p class="fin-p">
+        Classes run live for four weeks, led by an instructor and delivered online.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ====== REGISTER ====== -->
+  <section class="fin-reg" id="register">
+    <div class="fin-wrap fin-reg-in">
+      <div>
+        <h2 class="fin-h2">Register for the programme</h2>
+        <p class="fin-p">
+          Enrolment is open. Fill in your details and pay to secure your place &mdash; the fee below is the
+          price of the programme.
+        </p>
+        <p class="fin-p" id="fin-terms"></p>
+      </div>
+
+      <aside>
+        <div class="fin-card" id="fin-box">
+          <div class="fin-state">
+            <div class="fin-spin" aria-hidden="true"></div>
+            <h2>Loading the programme&hellip;</h2>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/index.html" class="nav-logo footer-logo">
+          <img src="/assets/logo-color-nobg.svg" alt="Brixgate" class="nav-logo-img" />
+        </a>
+        <p>We produce the professionals the AI era runs on, and rebuild the institutions they work in. Live sprints built for each field, led by practitioners who do the work.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/share/1Hzr1L25Vo/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook" title="Facebook">
+            <img src="/assets/Facebook.png" alt="Facebook" width="22" height="22" style="display:block" loading="lazy" decoding="async">
+          </a>
+          <a href="https://www.instagram.com/brixgate?igsh=bWFtdnE3NnpyZXAw&utm_source=qr" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram" title="Instagram">
+            <img src="/assets/social.png" alt="Instagram" width="22" height="22" style="display:block" loading="lazy" decoding="async">
+          </a>
+          <a href="https://x.com/brixgate?s=21" target="_blank" rel="noopener" class="social-icon" aria-label="X / Twitter" title="X">
+            <img src="/assets/twitter (1).png" alt="Twitter" width="22" height="22" style="display:block" loading="lazy" decoding="async">
+          </a>
+          <a href="https://www.linkedin.com/company/brixgate" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn" title="LinkedIn">
+            <img src="/assets/linkedin.png" alt="LinkedIn" width="22" height="22" style="display:block" loading="lazy" decoding="async">
+          </a>
+          <a href="mailto:we@brixgate.com" class="social-icon" aria-label="Email" title="Email us">
+            <img src="/assets/gmail.png" alt="Email" width="22" height="22" style="display:block" loading="lazy" decoding="async">
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>Programmes</h2>
+        <ul><li><a href="/foundations.html">AI Foundations</a></li><li><a href="/professionals.html">AI for Professionals</a></li><li><a href="/professionals.html#pricing">Pricing</a></li><li><a href="/apply.html">Apply Now</a></li><li><a href="/verify.html">Verify a Certificate</a></li></ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Community</h2>
+        <ul>
+          <li><a href="/community/">Free AI Trainings</a></li>
+          <li><a href="/experts.html">Meet Our Experts</a></li>
+          <li><a href="/experts.html#qualify">Become an Expert</a></li>
+          <li><a href="/experts.html#apply">Expert Application</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Organisation</h2>
+        <ul>
+          <li><a href="/about.html">About Brixgate</a></li>
+          <li><a href="/organisations.html">Corporate Programmes</a></li>
+          <li><a href="/organisations.html#packages">Packages &amp; Pricing</a></li>
+          <li><a href="/organisations.html#contact">Request a Demo</a></li>
+          <li><a href="mailto:we@brixgate.com">we@brixgate.com</a></li>
+          <li><a href="/verify.html">Verify a Certificate</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="footer-year">2025</span> Brixgate Ltd, RC 9082968. All rights reserved. | 128 City Road, London, UK · <a href="tel:+2347083031095">+234 708 303 1095</a></p>
+    <div class="footer-bottom-links">
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Service</a>
+      <a href="/privacy-policy.html#cookies">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+<script src="/nav-programmes.js"></script>
+<script src="/access-fee.js"></script>
+<script>
+/* ============================================================
+   The registration card.
+
+   This page is dedicated to one programme, so the key is a constant
+   rather than a query string — the URL stays /ai-in-finance/ and
+   nothing depends on the link someone was sent. The key is not
+   secret: it only tells the backend which programme and price the
+   page is for.
+
+   Price, terms and the programme name all come from the API, so an
+   admin changing any of them in the portal changes this page with no
+   deploy. Nothing about the fee is written here.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* PASTE THE PAGE KEY HERE. The admin portal shows it on the
+     programme's Access Fee tab, as the link
+     https://brixgate.com/program-access?key=<this>. Until it is
+     filled in, the card says registration is not open rather than
+     rendering a form that cannot take money. */
+  var KEY = '';
+
+  var AF = window.BxAccessFee;
+  var box = document.getElementById('fin-box');
+  var termsOut = document.getElementById('fin-terms');
+
+  var PAGE = null, CURS = [], cur = 'NGN';
+
+  var CC = [
+    ['+234', '🇳🇬'], ['+1', '🇺🇸'],
+    ['+44', '🇬🇧'], ['+254', '🇰🇪'],
+    ['+233', '🇬🇭'], ['+27', '🇿🇦'],
+    ['+256', '🇺🇬'], ['+255', '🇹🇿'],
+    ['+251', '🇪🇹'], ['+212', '🇲🇦'],
+    ['+20',  '🇪🇬'], ['+49', '🇩🇪'],
+    ['+33',  '🇫🇷'], ['+971', '🇦🇪'],
+    ['+91',  '🇮🇳']
+  ];
+
+  /* Sent verbatim as current_role: the portal groups registrations
+     by these exact strings. */
+  var ROLES = [
+    'Student', 'Employed Professional', 'Entrepreneur / Business Owner',
+    'Freelancer', 'Job Seeker', 'Other'
+  ];
+
+  var ICON = {
+    lock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+          'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    mail: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+          'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>'
+  };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function state(title, body) {
+    box.innerHTML =
+      '<div class="fin-state"><h2>' + esc(title) + '</h2>' +
+      (body ? '<p>' + body + '</p>' : '') + '</div>';
+  }
+
+  /* ---------- load ---------- */
+
+  if (!KEY) {
+    state('Registration is not open yet',
+      'We are finishing the setup for this cohort. ' +
+      '<a href="mailto:we@brixgate.com" style="color:#FF8FA3;font-weight:600">Email us</a> ' +
+      'and we will tell you the moment it opens.');
+    return;
+  }
+
+  AF.load(KEY).then(function (r) {
+    if (r.status === 404) {
+      return state('Registration is closed',
+        'This programme is not taking registrations right now. ' +
+        '<a href="mailto:we@brixgate.com" style="color:#FF8FA3;font-weight:600">Email us</a> ' +
+        'and we will let you know when the next cohort opens.');
+    }
+    if (!r.ok) {
+      return state('We could not load this', 'Please refresh the page and try again.');
+    }
+
+    PAGE = r.body.data || {};
+    CURS = AF.currencies(PAGE);
+    if (!CURS.length) {
+      return state('Registration is not open yet',
+        'This programme has no fee configured yet. ' +
+        '<a href="mailto:we@brixgate.com" style="color:#FF8FA3;font-weight:600">Email us</a> and we will help.');
+    }
+    cur = CURS[0];
+    if (PAGE.terms && termsOut) termsOut.textContent = PAGE.terms;
+    render();
+  }).catch(function () {
+    state('We could not reach our server', 'Please check your connection and refresh the page.');
+  });
+
+  /* ---------- the form ---------- */
+
+  function render() {
+    box.innerHTML =
+      '<form id="fin-form" novalidate>' +
+        '<div class="fin-for">You are registering for</div>' +
+        '<div class="fin-prog">' + esc(PAGE.program_name || 'AI in Finance') + '</div>' +
+
+        '<div class="fin-amount" id="fin-amount"></div>' +
+        '<div class="fin-amount-sub">Programme fee &middot; non-refundable</div>' +
+
+        (CURS.length > 1
+          ? '<div class="fin-cur" id="fin-cur" role="group" aria-label="Currency">' +
+              CURS.map(function (c) {
+                return '<button type="button" data-cur="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
+              }).join('') +
+            '</div>'
+          : '') +
+
+        '<div class="fin-row2">' +
+          '<div><label for="fin-first">First name</label>' +
+            '<input id="fin-first" type="text" autocomplete="given-name" placeholder="Adunola" required></div>' +
+          '<div><label for="fin-last">Last name</label>' +
+            '<input id="fin-last" type="text" autocomplete="family-name" placeholder="Okafor" required></div>' +
+        '</div>' +
+        '<div class="fin-err" data-for="name"></div>' +
+
+        '<label for="fin-email">Email address</label>' +
+        '<input id="fin-email" type="email" autocomplete="email" placeholder="adunola.okafor@gmail.com" required>' +
+        '<div class="fin-err" data-for="email"></div>' +
+
+        '<label for="fin-phone">WhatsApp number</label>' +
+        '<div class="fin-phone">' +
+          '<select id="fin-cc" autocomplete="tel-country-code" aria-label="Country code">' +
+            CC.map(function (c) {
+              return '<option value="' + esc(c[0]) + '"' + (c[0] === '+234' ? ' selected' : '') + '>' +
+                       esc(c[1]) + ' ' + esc(c[0]) + '</option>';
+            }).join('') +
+          '</select>' +
+          '<input id="fin-phone" type="tel" autocomplete="tel-national" placeholder="801 234 5678" required>' +
+        '</div>' +
+        '<div class="fin-err" data-for="full_phone_number"></div>' +
+
+        '<label for="fin-role">What best describes you?</label>' +
+        '<select id="fin-role" required>' +
+          '<option value="">Select one</option>' +
+          ROLES.map(function (r) { return '<option value="' + esc(r) + '">' + esc(r) + '</option>'; }).join('') +
+        '</select>' +
+        '<div class="fin-err" data-for="current_role"></div>' +
+
+        '<label class="fin-agree"><input type="checkbox" id="fin-agree">' +
+          '<span>I understand this fee is non-refundable.</span></label>' +
+        '<div class="fin-err" data-for="agreed"></div>' +
+
+        '<button class="fin-btn" id="fin-pay" type="submit">Register and pay</button>' +
+        '<div class="fin-msg" id="fin-msg"></div>' +
+
+        '<div class="fin-trust">' +
+          '<span>' + ICON.lock + 'Paystack</span>' +
+          '<span>' + ICON.mail + 'Receipt by email</span>' +
+        '</div>' +
+      '</form>';
+
+    paintAmount();
+    wire();
+  }
+
+  function paintAmount() {
+    var el = document.getElementById('fin-amount');
+    if (el) el.textContent = AF.money((PAGE.amounts || {})[cur], cur);
+    var btn = document.getElementById('fin-pay');
+    if (btn) btn.textContent = 'Pay ' + AF.money((PAGE.amounts || {})[cur], cur) + ' and register';
+    [].forEach.call(document.querySelectorAll('#fin-cur button'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.cur === cur ? 'true' : 'false');
+    });
+  }
+
+  function clearErrors() {
+    [].forEach.call(document.querySelectorAll('.fin-err'), function (e) { e.classList.remove('on'); e.textContent = ''; });
+    [].forEach.call(document.querySelectorAll('.is-bad'), function (e) { e.classList.remove('is-bad'); });
+    var m = document.getElementById('fin-msg'); if (m) m.classList.remove('on');
+  }
+
+  function fail(field, message, el) {
+    var box2 = document.querySelector('.fin-err[data-for="' + field + '"]');
+    if (box2) { box2.textContent = message; box2.classList.add('on'); }
+    if (el) { el.classList.add('is-bad'); el.focus(); }
+  }
+
+  function say(text, kind) {
+    var m = document.getElementById('fin-msg');
+    if (!m) return;
+    m.className = 'fin-msg on ' + (kind || 'info');
+    m.innerHTML = text;
+  }
+
+  function wire() {
+    [].forEach.call(document.querySelectorAll('#fin-cur button'), function (b) {
+      b.addEventListener('click', function () { cur = b.dataset.cur; paintAmount(); });
+    });
+    document.getElementById('fin-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      submit();
+    });
+  }
+
+  function submit() {
+    clearErrors();
+    var btn = document.getElementById('fin-pay');
+    if (btn.disabled) return;          /* one click, one request */
+
+    var firstEl = document.getElementById('fin-first');
+    var lastEl  = document.getElementById('fin-last');
+    var mailEl  = document.getElementById('fin-email');
+    var phoneEl = document.getElementById('fin-phone');
+    var roleEl  = document.getElementById('fin-role');
+
+    var name  = AF.fullName(firstEl.value.trim(), lastEl.value.trim());
+    var email = mailEl.value.trim();
+    var phone = AF.e164(document.getElementById('fin-cc').value, phoneEl.value);
+    var role  = roleEl.value;
+
+    if (!firstEl.value.trim()) return fail('name', 'Please enter your first name.', firstEl);
+    if (!lastEl.value.trim())  return fail('name', 'Please enter your last name.', lastEl);
+    if (name.length > 150)     return fail('name', 'That name is too long for our records (150 characters).', firstEl);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      return fail('email', 'Please enter a valid email address.', mailEl);
+    }
+    if (!phone) return fail('full_phone_number', 'Please enter your WhatsApp number.', phoneEl);
+    if (!role)  return fail('current_role', 'Please choose the option that best describes you.', roleEl);
+    if (!document.getElementById('fin-agree').checked) {
+      return fail('agreed', 'Please confirm you have read the terms above.');
+    }
+
+    btn.disabled = true;
+    say('Taking you to secure checkout…', 'info');
+
+    AF.register({
+      name: name, email: email, program_id: PAGE.program_id,
+      currency: cur, current_role: role, full_phone_number: phone
+    }).then(function (r) {
+      if (r.status === 422) {
+        btn.disabled = false;
+        var errs = r.body.errors || {};
+        Object.keys(errs).forEach(function (k) {
+          var b = document.querySelector('.fin-err[data-for="' + k + '"]');
+          if (b) { b.textContent = [].concat(errs[k])[0]; b.classList.add('on'); }
+        });
+        return say(esc(r.body.message || 'Please check the details above.'), 'err');
+      }
+      if (!r.ok) {
+        btn.disabled = false;
+        return say(esc(r.body.message || 'Something went wrong. Please try again.'), 'err');
+      }
+
+      var co = ((r.body.data || {}).access_fee_checkout) || {};
+
+      /* The backend refuses a second checkout for a registration that
+         is already paid, which is the right answer rather than an error. */
+      if (co.payment_status === 'SUCCESS') {
+        btn.style.display = 'none';
+        return say('You have already registered for this programme. Check your email for the confirmation.', 'info');
+      }
+      if (!co.authorization_url) {
+        btn.disabled = false;
+        return say('We could not start the payment. Please try again, or email we@brixgate.com.', 'err');
+      }
+
+      AF.remember(co.reference, PAGE);
+      window.location.assign(co.authorization_url);
+    }).catch(function () {
+      btn.disabled = false;
+      say('We could not reach our server. Check your connection and try again.', 'err');
+    });
+  }
+}());
+</script>
+
+</body>
+</html>
