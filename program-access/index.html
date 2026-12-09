@@ -326,7 +326,12 @@ body.pa .footer { margin-top:auto; }
   var main = document.getElementById('main');
   var KEY  = new URLSearchParams(location.search).get('key');
 
-  var PAGE = null;      /* { program_id, program_name, terms, amounts } */
+  var PAGE = null;      /* { program_id, program_name, terms, amounts,
+                             resource_label?, send_password_setup_email? } */
+  /* True when this programme hands something over the moment payment
+     clears. It changes what the page claims the fee buys, so it is read
+     from the API rather than assumed. */
+  var HAS_RESOURCE = false;
   var CURS = [];        /* configured currency codes, in display order  */
 
   /* Same list and order as apply.html, so a number entered on one page
@@ -411,6 +416,12 @@ body.pa .footer { margin-top:auto; }
       if (!r.ok) return state('Something went wrong', 'We could not load this page. Please refresh and try again.');
 
       PAGE = r.b.data || {};
+
+      /* resource_label names the button and says a resource exists; the
+         URL behind it is never sent here. send_password_setup_email is
+         the backend's own switch for "these people are not portal
+         users", which is the same class of programme. Either is enough. */
+      HAS_RESOURCE = !!(PAGE.resource_label || PAGE.send_password_setup_email === false);
       /* JSON key order is whatever the backend happened to serialise,
          which put USD before NGN. Home currency leads, the rest follow
          alphabetically, so the row is stable and does not reshuffle
@@ -447,16 +458,39 @@ body.pa .footer { margin-top:auto; }
         '<div>' +
           '<div class="pa-eyebrow">Registration</div>' +
           '<h1 class="pa-h1">Register your place on <em>' + esc(name) + '</em></h1>' +
-          '<p class="pa-lead">Pay the registration fee to put your name down for this programme. ' +
-            'Our team will then be in touch about dates, the full tuition and the next steps.</p>' +
 
-          '<div class="pa-note">' +
-            '<h2>Read this before you pay</h2>' +
-            '<p><b>This is a registration fee, not course payment.</b> It does not enrol you, ' +
-              'it does not give you access to the course, and it is <b>not deducted from your tuition</b>.</p>' +
-            '<p>It is non-refundable.</p>' +
-            (PAGE.terms ? '<p class="pa-terms-text">' + esc(PAGE.terms) + '</p>' : '') +
-          '</div>' +
+          /* Two different things are sold through this one page, and
+             saying the wrong one is worse than saying nothing.
+
+             A programme with a resource_label hands something over the
+             moment the payment clears — for the masterclass, the group
+             link. The fee IS the price. Telling that person the fee
+             "does not give you access" and asking them to tick a box
+             agreeing to it would be false, on a payment page.
+
+             Without one, the fee is the deposit it has always been:
+             it reserves a place and tuition follows. */
+          (HAS_RESOURCE
+            ? '<p class="pa-lead">Pay to secure your place. As soon as the payment clears you ' +
+                'will get the joining link on the next screen.</p>' +
+
+              '<div class="pa-note">' +
+                '<h2>Read this before you pay</h2>' +
+                '<p><b>This is the full price</b> \u2014 there is nothing further to pay.</p>' +
+                '<p>It is non-refundable.</p>' +
+                (PAGE.terms ? '<p class="pa-terms-text">' + esc(PAGE.terms) + '</p>' : '') +
+              '</div>'
+
+            : '<p class="pa-lead">Pay the registration fee to put your name down for this programme. ' +
+                'Our team will then be in touch about dates, the full tuition and the next steps.</p>' +
+
+              '<div class="pa-note">' +
+                '<h2>Read this before you pay</h2>' +
+                '<p><b>This is a registration fee, not course payment.</b> It does not enrol you, ' +
+                  'it does not give you access to the course, and it is <b>not deducted from your tuition</b>.</p>' +
+                '<p>It is non-refundable.</p>' +
+                (PAGE.terms ? '<p class="pa-terms-text">' + esc(PAGE.terms) + '</p>' : '') +
+              '</div>') +
         '</div>' +
 
         '<aside>' + card(name) + '</aside>' +
@@ -523,8 +557,12 @@ body.pa .footer { margin-top:auto; }
              '<div class="pa-err" data-for="current_role"></div>' +
 
              '<label class="pa-agree"><input type="checkbox" id="pa-agree">' +
-               '<span>I understand this fee is non-refundable, does not enrol me on the course, ' +
-               'and is not credited toward tuition.</span></label>' +
+               '<span>' +
+                 (HAS_RESOURCE
+                   ? 'I understand this fee is non-refundable.'
+                   : 'I understand this fee is non-refundable, does not enrol me on the course, ' +
+                     'and is not credited toward tuition.') +
+               '</span></label>' +
              '<div class="pa-err" data-for="agreed"></div>' +
 
              '<button class="pa-btn" id="pa-pay" type="submit">Pay and register</button>' +
@@ -701,7 +739,15 @@ body.pa .footer { margin-top:auto; }
 
         /* kept so the callback can still find the order if the
            provider returns without a reference in the URL */
-        try { sessionStorage.setItem('bx_access_fee_reference', co.reference); } catch (err) {}
+        try {
+          sessionStorage.setItem('bx_access_fee_reference', co.reference);
+          /* The LABEL only. The link itself never touches storage —
+             it exists nowhere on this origin until the claim returns
+             it, after the payment has been verified. */
+          if (PAGE.resource_label) sessionStorage.setItem('bx_access_fee_label', PAGE.resource_label);
+          else sessionStorage.removeItem('bx_access_fee_label');
+          sessionStorage.setItem('bx_access_fee_expects_resource', HAS_RESOURCE ? '1' : '0');
+        } catch (err) {}
         window.location.assign(co.authorization_url);
       })
       .catch(function () {

@@ -237,6 +237,10 @@ body.pa .footer { margin-top:auto; }
   }
 
   function stored() { try { return sessionStorage.getItem('bx_access_fee_reference'); } catch (e) { return null; } }
+  /* Carried over from the form page, which did see the access-fee page
+     response. The label only — the link is never stored anywhere. */
+  function storedLabel() { try { return sessionStorage.getItem('bx_access_fee_label') || ''; } catch (e) { return ''; } }
+  function expectsResource() { try { return sessionStorage.getItem('bx_access_fee_expects_resource') === '1'; } catch (e) { return false; } }
   function forget() { try { sessionStorage.removeItem('bx_access_fee_reference'); } catch (e) {} }
 
   var reference = q.get('reference') || q.get('trxref') || stored();
@@ -334,7 +338,7 @@ body.pa .footer { margin-top:auto; }
     if (!r || typeof r !== 'object') return null;
     var url   = r.url || r.link || r.invite_url || '';
     var label = r.label || r.name || r.title || '';
-    return url ? { url: String(url), label: String(label || 'Open the group') } : null;
+    return url ? { url: String(url), label: String(label || storedLabel() || 'Open the group') } : null;
   }
 
   /* Payment is confirmed. Ask for the resource behind it — for this
@@ -381,6 +385,13 @@ body.pa .footer { margin-top:auto; }
            cookies — which is worth telling the person about.
            CONFIRM the 404 with the backend; it is the one status this
            page infers rather than reads. */
+        /* The form page read resource_label straight from the
+           access-fee response, so it KNOWS whether something is owed.
+           That beats inferring it from a status code: a 404 here could
+           equally mean "nothing to hand over" or "your cookie is gone",
+           and those two want opposite screens. The status is only the
+           fallback, for someone who lands here without that context. */
+        if (expectsResource()) return confirmed(p, true);
         if (r.status === 404) return registered(p);
         confirmed(p, true);
       })
