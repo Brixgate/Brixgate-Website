@@ -149,6 +149,11 @@ button[data-on-red]:focus-visible,
   color: var(--muted-ink) !important;
 }
 
+/* Hover states are part of this too: a rule that writes var(--red)
+   straight onto a light surface reads 3.4:1 however carefully the
+   resting state was tokenised. They go through --red-ink like
+   everything else. */
+
 /* ---------- Red in context ----------
    --red-ink is the colour of red TEXT. On the light surfaces it has to be the
    darker red (#D6002C, 5.39:1 on white; the brand #FF294E is only 3.7:1).
@@ -333,13 +338,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-primary {
-  background: linear-gradient(90deg, #FF294E, #FF5748);
+  /* Both ends of this gradient sit under white text, so both have to
+     clear 4.5:1. The old pair read 3.70 and 3.13. These read 5.39 and
+     5.46 and keep the same red-to-ember direction. */
+  background: linear-gradient(90deg, #D6002C, #C92B1F);
   color: var(--white);
   border-color: transparent;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(90deg, #e0223f, #e64a3d);
+  background: linear-gradient(90deg, #BA0027, #AE241B);
   border-color: transparent;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(255,41,78,0.4);
@@ -2140,7 +2148,7 @@ body.show-cad .currency-cad { display: inline !important; }
   font-family: inherit;
   line-height: 1;
 }
-.cur-btn:hover { border-color: var(--red); color: var(--red); }
+.cur-btn:hover { border-color: var(--red-ink); color: var(--red-ink); }
 .cur-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
 
 /* ---------- Scroll progress bar ---------- */
@@ -2814,7 +2822,7 @@ body.show-cad .currency-cad { display: inline !important; }
   font: inherit; font-size: 0.82rem; font-weight: 600; color: #4A5568;
   border-radius: 6px; white-space: nowrap; transition: var(--transition);
 }
-.nav-more-btn:hover { color: var(--red); background: rgba(255,41,78,.06); }
+.nav-more-btn:hover { color: var(--red-ink); background: rgba(255,41,78,.06); }
 .nav-more-btn svg { transition: transform .2s; }
 .nav-more:hover .nav-more-btn svg, .nav-more:focus-within .nav-more-btn svg { transform: rotate(180deg); }
 .nav-more-menu {
@@ -2831,7 +2839,7 @@ body.show-cad .currency-cad { display: inline !important; }
   display: block; padding: 9px 12px; border-radius: 8px;
   font-size: 0.86rem; font-weight: 600; color: #4A5568; white-space: nowrap;
 }
-.nav-more-menu a:hover { background: #F6F5F5; color: var(--red); }
+.nav-more-menu a:hover { background: #F6F5F5; color: var(--red-ink); }
 
 /* The element carries style="display:none" inline so that a browser
    holding a stale stylesheet renders nothing at all rather than a bare

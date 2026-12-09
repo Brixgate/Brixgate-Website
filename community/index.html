@@ -245,13 +245,27 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
 }
 .cm-sec-sub { margin-top:12px; font-size:.98rem; line-height:1.65; color:#5A6B7D; max-width:620px; }
 
-.cm-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:20px; }
+/* auto-fit collapses the empty tracks, so one session stretched to the
+   full 1092px and stopped reading as a card at all. Capping the track
+   and starting the row keeps a single card card-shaped and lets two or
+   three sit in a rhythm. */
+/* Left to the browser these are Chrome blue on a navy page. */
+::selection { background:rgba(214,0,44,.28); color:#fff; }
+.cm-sessions ::selection { background:rgba(214,0,44,.18); color:#0B1A2E; }
+
+.cm-grid {
+  display:grid; gap:20px; justify-content:start;
+  grid-template-columns:repeat(auto-fit, minmax(290px, 360px));
+}
+@media (max-width:640px) { .cm-grid { grid-template-columns:1fr; } }
 .cm-card {
   position:relative; background:#fff; border:1px solid #E6E3E3; border-radius:16px;
   padding:26px 24px 28px; transition:transform .2s, box-shadow .2s, border-color .2s;
 }
 .cm-card:hover { transform:translateY(-3px); box-shadow:0 18px 40px -22px rgba(2,16,36,.35); border-color:#D6D2D2; }
-.cm-card.is-next { border-color:rgba(255,41,78,.45); box-shadow:0 18px 44px -24px rgba(255,41,78,.5); }
+/* Elevation once. The border alone marks the next session; a 1px
+   border under a wide soft shadow is the ghost-card look. */
+.cm-card.is-next { border-color:rgba(214,0,44,.5); }
 .cm-card.is-next::before {
   content:''; position:absolute; top:0; left:22px; right:22px; height:3px; border-radius:0 0 3px 3px;
   background:linear-gradient(90deg, var(--red), var(--orange));
@@ -330,11 +344,16 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
   color:#fff; font-size:.83rem; line-height:1.5;
 }
 .cm-vgrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:34px 30px; margin-top:34px; }
-.cm-v-ico {
-  width:40px; height:40px; border-radius:11px; display:grid; place-items:center;
-  background:rgba(255,41,78,.10); color:var(--red); margin-bottom:15px;
+/* The icon sits on the heading's line, at its weight, with no tile
+   behind it. A tinted rounded square above a heading is the shape every
+   generated feature grid arrives in, and it reads as filler rather than
+   as this community's own page. */
+.cm-v-ico { display:inline-flex; color:var(--red-ink); vertical-align:-3px; margin-right:9px; }
+.cm-vgrid h3 {
+  font-size:1.02rem; color:#0B1A2E; margin-bottom:9px; font-weight:800; letter-spacing:-.01em;
+  display:flex; align-items:baseline; gap:0;
 }
-.cm-vgrid h3 { font-size:1.02rem; color:#0B1A2E; margin-bottom:9px; font-weight:800; letter-spacing:-.01em; }
+.cm-vgrid h3 .cm-v-ico { flex:none; align-self:center; }
 .cm-vgrid p { font-size:.92rem; line-height:1.68; color:#5A6B7D; }
 
 /* ---- how it works ---- */
@@ -351,13 +370,28 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
 .cm-step p { font-size:.92rem; line-height:1.68; color:rgba(255,255,255,.66); }
 
 /* ---- past sessions ---- */
-.cm-past { padding:84px 0; background:var(--bg-light); color:var(--body-dark); }
-.cm-past-list { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-top:32px; }
-.cm-past-item {
-  background:#fff; border:1px solid #E6E3E3; border-radius:12px; padding:18px 20px;
+/* What is next and what just happened, side by side. One upcoming card
+   alone in a full-width band reads as a promoted product; beside the
+   weeks behind it, it reads as a place that keeps running. The history
+   column is secondary, so it is a list rather than more cards. */
+.cm-sched { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:48px; align-items:start; }
+@media (max-width:900px) { .cm-sched { grid-template-columns:1fr; gap:40px; } }
+
+.cm-recent { border-left:1px solid #E6E3E3; padding-left:28px; }
+@media (max-width:900px) { .cm-recent { border-left:0; border-top:1px solid #E6E3E3; padding:28px 0 0; } }
+.cm-recent-h {
+  font-size:.74rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+  color:#5A6B7D; margin-bottom:18px;
 }
-.cm-past-date { font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#626F7D; margin-bottom:7px; }
-.cm-past-item h3 { font-size:.97rem; line-height:1.4; color:#0B1A2E; font-weight:700; }
+.cm-recent-note { margin-top:16px; font-size:.78rem; color:#5A6B7D; }
+
+/* Dates and titles in a column, so the eye runs down the history
+   rather than across three more cards. */
+.cm-past-list { display:flex; flex-direction:column; gap:14px; }
+.cm-past-item { padding-bottom:14px; border-bottom:1px solid #EDEAEA; }
+.cm-past-item:last-child { border-bottom:0; padding-bottom:0; }
+.cm-past-date { font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#626F7D; margin-bottom:5px; }
+.cm-past-item h3 { font-size:.92rem; line-height:1.45; color:#0B1A2E; font-weight:700; }
 
 /* ---- closing ---- */
 .cm-end { position:relative; overflow:hidden; padding:112px 0; text-align:center; background:var(--bg-dark); }
@@ -468,7 +502,6 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
 <header class="cm-hero">
   <div class="cm-wrap cm-hero-in">
    <div class="cm-hero-copy">
-    <span class="cm-eyebrow"><span class="cm-dot"></span>Free AI training community</span>
     <h1 class="cm-h1">Get better at your work with AI. <em>Free, every month.</em></h1>
     <p class="cm-lead">
       Join the Brixgate WhatsApp community and get free live trainings on using AI at work,
@@ -521,8 +554,20 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
       <h2 class="cm-h2" id="cm-month-head">Coming up</h2>
       <p class="cm-sec-sub">Live and open to everyone in the community. Free unless a price is shown. Register inside the group to save your place.</p>
     </div>
-    <div id="cm-sessions-out"></div>
-    <p class="cm-note" id="cm-note">Dates may shift slightly. Final dates and times are confirmed inside the community.</p>
+    <div class="cm-sched">
+      <div>
+        <div id="cm-sessions-out"></div>
+        <p class="cm-note" id="cm-note">Dates may shift slightly. Final dates and times are confirmed inside the community.</p>
+      </div>
+
+      <!-- Populated from the same schedule, by date. Hidden until there
+           is a history to show, so it never claims one that isn't there. -->
+      <aside class="cm-recent" id="cm-past" hidden>
+        <h3 class="cm-recent-h">Recently in here</h3>
+        <div class="cm-past-list" id="cm-past-list"></div>
+        <p class="cm-recent-note">Every session is recorded in the group.</p>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -543,23 +588,19 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
 
     <div class="cm-vgrid">
       <div>
-        <div class="cm-v-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
-        <h3>Free trainings, monthly</h3>
+        <h3><span class="cm-v-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>Free trainings, monthly</h3>
         <p>New live sessions every month, open to everyone. Nothing is paywalled and nothing is pre-recorded.</p>
       </div>
       <div>
-        <div class="cm-v-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
-        <h3>Skills you can use</h3>
+        <h3><span class="cm-v-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></span>Skills you can use</h3>
         <p>Practical ways to use AI in your work, career and business &mdash; the kind you can apply the same week.</p>
       </div>
       <div>
-        <div class="cm-v-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
-        <h3>First to know</h3>
+        <h3><span class="cm-v-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></span>First to know</h3>
         <p>Dates, links and reminders land in the group before each session, so you never find out afterwards.</p>
       </div>
       <div>
-        <div class="cm-v-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div>
-        <h3>Resources and giveaways</h3>
+        <h3><span class="cm-v-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></span>Resources and giveaways</h3>
         <p>Templates, prompt packs and giveaways for members who register for sessions.</p>
       </div>
     </div>
@@ -592,18 +633,6 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
         <p>Show up, ask questions, and take the skills back to your work the same week.</p>
       </div>
     </div>
-  </div>
-</section>
-
-
-<!-- ====== PAST SESSIONS (auto-populates as dates pass) ====== -->
-<section class="cm-past" id="cm-past" hidden>
-  <div class="cm-wrap">
-    <div class="cm-sec-head">
-      <h2 class="cm-h2">What we&rsquo;ve covered</h2>
-      <p class="cm-sec-sub">Sessions the community has already run. This is what a month in here looks like.</p>
-    </div>
-    <div class="cm-past-list" id="cm-past-list"></div>
   </div>
 </section>
 
