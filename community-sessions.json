@@ -19,19 +19,16 @@
     "             says so. Absent means free, which is the default for this community.",
     "price_note — optional, sits beside the price, e.g. 'Discounted'",
     "status     — optional line at the foot of the card, e.g. 'Registration opens soon'.",
-    "             Use it when a session is announced before you can take money for it."
+    "             Use it when a session is announced before you can take money for it.",
+    "end_date  — optional YYYY-MM-DD for a session that runs across several days.",
+    "            The card shows '21-23 DEC' and the session stays in 'Coming up'",
+    "            until that last day has passed, not the first.",
+    "cta_url   — optional. A button replaces the 'status' line once there is",
+    "cta_label   somewhere to send people. Omit both to go back to a status line."
   ],
   "join_url": "https://chat.whatsapp.com/ByVY6PATDEq2tkB40PUSzU?s=sw&p=a&iam=2",
   "fallback_chat": "https://wa.me/2348079160291?text=Hi%20Brixgate%2C%20I%27d%20like%20to%20join%20the%20free%20AI%20training%20community.",
   "sessions": [
-    {
-      "kind": "Paid Masterclass",
-      "title": "AI Agents, Automation & Monetisation Masterclass",
-      "blurb": "Learn to build AI agents, automate workflows and explore practical ways to monetise AI skills.",
-      "price": "₦10,000",
-      "price_note": "Discounted",
-      "status": "Registration opens soon"
-    },
     {
       "date": "2026-11-21",
       "time": "16:00",
@@ -52,6 +49,17 @@
       "kind": "Live Session",
       "title": "Can You Really Make Money With AI?",
       "blurb": "A realistic look at AI income options, skills, freelancing and business use, so you can tell what works from hype."
+    },
+    {
+      "kind": "Paid Masterclass",
+      "title": "AI Agents, Automation & Monetisation Masterclass",
+      "blurb": "Learn to build AI agents, automate workflows and explore practical ways to monetise AI skills.",
+      "price": "₦10,000",
+      "price_note": "Discounted",
+      "date": "2026-12-21",
+      "end_date": "2026-12-23",
+      "cta_url": "https://brixgate.com/program-access?key=QdgR4ljcSKaKWbSNzLsdih4AC_CKW0tZ",
+      "cta_label": "Register and pay"
     }
   ]
 }

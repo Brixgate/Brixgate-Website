@@ -295,6 +295,15 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
   margin-top:12px; padding-top:12px; border-top:1px dashed #E6E3E3;
   font-size:.82rem; font-weight:700; color:#5A6B7D;
 }
+/* Sits where the status line was, once there is somewhere to send
+   people. Full width on the card so it is the obvious next move. */
+.cm-card .cm-card-cta {
+  display:block; margin-top:16px; padding:12px 18px; border-radius:999px;
+  background:var(--red-fill); color:#fff; text-align:center;
+  font-size:.9rem; font-weight:800; text-decoration:none;
+  transition:transform .15s, box-shadow .15s;
+}
+.cm-card .cm-card-cta:hover { transform:translateY(-1px); box-shadow:0 10px 24px -12px rgba(214,0,44,.8); }
 .cm-card.is-paid { border-color:#DCD7D7; }
 
 .cm-note { margin-top:26px; font-size:.84rem; color:#5E6B7A; }
@@ -513,7 +522,7 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
       <p class="cm-sec-sub">Live and open to everyone in the community. Free unless a price is shown. Register inside the group to save your place.</p>
     </div>
     <div id="cm-sessions-out"></div>
-    <p class="cm-note">Dates may shift slightly. Final dates and times are confirmed inside the community.</p>
+    <p class="cm-note" id="cm-note">Dates may shift slightly. Final dates and times are confirmed inside the community.</p>
   </div>
 </section>
 
@@ -765,10 +774,20 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
   /* One card. Everything except the title is optional, so the same
      function renders a free dated session and a paid one whose date
      is not fixed yet. */
+  /* "SAT 21 DEC" for one day, "21–23 DEC" for a run of them. The month
+     is printed once: repeating it reads as two separate events. */
+  function rangeLabel(a, b) {
+    if (!b || +b === +a) return dayLabel(a);
+    var sameMonth = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
+    return sameMonth
+      ? a.getDate() + '\u2013' + b.getDate() + ' ' + MONTHS[a.getMonth()].slice(0, 3).toUpperCase()
+      : dayLabel(a) + ' \u2013 ' + dayLabel(b);
+  }
+
   function card(s, opts) {
     var t = timeLabel(s.time);
     var bits = [];
-    if (s._d)  bits.push('<span>' + esc(dayLabel(s._d)) + '</span>');
+    if (s._d)  bits.push('<span>' + esc(rangeLabel(s._d, s._end)) + '</span>');
     if (s.kind) bits.push('<span>' + esc(s.kind) + '</span>');
     if (t)     bits.push('<span>' + esc(t) + '</span>');
 
@@ -787,7 +806,11 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
             (s.price_note ? '<span>' + esc(s.price_note) + '</span>' : '') +
           '</p>'
         : '') +
-      (s.status ? '<p class="cm-card-status">' + esc(s.status) + '</p>' : '') +
+      (s.cta_url
+        ? '<a class="cm-card-cta" href="' + esc(s.cta_url) + '">' +
+            esc(s.cta_label || 'Register') +
+          '</a>'
+        : (s.status ? '<p class="cm-card-status">' + esc(s.status) + '</p>' : '')) +
     '</article>';
   }
 
@@ -837,6 +860,16 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
     }));
 
     out.innerHTML = '<div class="cm-grid">' + cards.join('') + '</div>';
+
+    /* "Dates may shift slightly" is fair warning for a free session
+       announced in advance. Printed under a button asking for money for
+       a specific date, it reads as a warning not to trust the date you
+       are paying for. It stays only while something free is listed. */
+    var note = document.getElementById('cm-note');
+    if (note) {
+      var anyFree = featured.concat(thisMonth).some(function (s) { return !s.price; });
+      note.hidden = !anyFree;
+    }
   }
 
   function renderNext(upcoming, featured, today) {
@@ -852,8 +885,9 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
     if (upcoming.length) {
       var s0 = upcoming[0], t = timeLabel(s0.time);
       /* The same date string the cards below carry, so the hero and the
-         schedule can never disagree about when a session runs. */
-      whenEl.textContent  = dayLabel(s0._d) + (t ? ' \u00B7 ' + t : '');
+         schedule can never disagree about when a session runs — a range
+         included. */
+      whenEl.textContent  = rangeLabel(s0._d, s0._end) + (t ? ' \u00B7 ' + t : '');
       awayEl.textContent  = relative(s0._d, today);
       awayEl.hidden       = false;
       titleEl.textContent = s0.title;
@@ -900,7 +934,7 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
 
       var today = startOfToday();
       var all = (cfg.sessions || [])
-        .map(function (s) { s._d = parseDay(s.date); return s; })
+        .map(function (s) { s._d = parseDay(s.date); s._end = parseDay(s.end_date); return s; })
         .filter(function (s) { return s.title; });
 
       /* A session with no date is one that is announced before it is
@@ -912,8 +946,10 @@ body.cm { --cm-nav-h:63px; padding-top:calc(var(--banner-height) + var(--cm-nav-
       var dated    = all.filter(function (s) { return s._d; })
                         .sort(function (a, b) { return a._d - b._d; });
 
-      var upcoming = dated.filter(function (s) { return s._d >= today; });
-      var past     = dated.filter(function (s) { return s._d <  today; }).reverse();
+      /* Judged on the last day, not the first: a three-day event is
+         still on while you are standing in the middle of it. */
+      var upcoming = dated.filter(function (s) { return (s._end || s._d) >= today; });
+      var past     = dated.filter(function (s) { return (s._end || s._d) <  today; }).reverse();
 
       renderSessions(upcoming, featured, today);
       renderNext(upcoming, featured, today);
