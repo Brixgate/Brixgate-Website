@@ -266,7 +266,12 @@ body.pa .footer { margin-top:auto; }
   run(0);
 
   function run(attempt) {
-    fetch(API + '/waitlist/access-fee-payments/' + encodeURIComponent(reference))
+    fetch(API + '/waitlist/access-fee-payments/' + encodeURIComponent(reference), {
+      /* The claim below is authorised by the __Secure-bga_claim cookie
+         the backend set during checkout, not by the reference. Cookies
+         have to ride every call in the flow or that claim fails. */
+      credentials: 'include'
+    })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, status: r.status, b: b }; });
       })
@@ -299,7 +304,11 @@ body.pa .footer { margin-top:auto; }
            happened and one that has not settled. Telling the second
            person they were not charged is the one mistake this page
            must not make. */
-        if (st === 'SUCCESS' && d.access_granted === true) { forget(); return received(p); }
+        /* The reference is deliberately NOT forgotten here. The claim
+           below still needs it, and so does a reload if the claim has
+           to be retried. CANCELLED keeps forgetting it: nothing more
+           will ever be done with that one. */
+        if (st === 'SUCCESS' && d.access_granted === true) { return received(p); }
         if (st === 'CANCELLED')                            { forget(); return cancelled(p); }
 
         return again(attempt, p);
@@ -314,7 +323,122 @@ body.pa .footer { margin-top:auto; }
 
   /* ---------- outcomes ---------- */
 
+  /* The claim response shape is not documented yet, so this reads the
+     two fields it needs from any of the shapes the API might use rather
+     than betting on one. If none match, the page falls back to the
+     ordinary confirmation instead of showing an empty button. */
+  function resourceOf(body) {
+    if (!body) return null;
+    var d = body.data || body;
+    var r = d.resource || d.access_resource || d;
+    if (!r || typeof r !== 'object') return null;
+    var url   = r.url || r.link || r.invite_url || '';
+    var label = r.label || r.name || r.title || '';
+    return url ? { url: String(url), label: String(label || 'Open the group') } : null;
+  }
+
+  /* Payment is confirmed. Ask for the resource behind it — for this
+     programme that is the WhatsApp group, for others there is none and
+     the ordinary confirmation is correct.
+
+     Only ever called from the SUCCESS branch: claiming before the
+     payment is verified would hand the link to someone who has not
+     paid. */
   function received(p) {
+    var done = false;
+    /* The claim must not hold the page hostage if it hangs. */
+    var fallback = setTimeout(function () {
+      if (!done) { done = true; confirmed(p, true); }
+    }, 8000);
+
+    fetch(API + '/waitlist/access-fee-payments/' + encodeURIComponent(reference) + '/claim', {
+      method: 'POST',
+      credentials: 'include'
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; })
+          .then(function (b) { return { ok: r.ok, status: r.status, b: b }; });
+      })
+      .then(function (r) {
+        if (done) return;
+        done = true; clearTimeout(fallback);
+
+        /* Dev only, and keys only — never the url. A link in a console
+           log is a link that can be shoulder-surfed or pasted into a
+           bug report. */
+        if (/^(localhost|127\.|dev\.)/.test(location.hostname)) {
+          try { console.log('[claim]', r.status, Object.keys(r.b || {}), Object.keys((r.b || {}).data || {})); }
+          catch (e) {}
+        }
+
+        var res = r.ok ? resourceOf(r.b) : null;
+        if (res) return joined(p, res);
+
+        /* 404 means this programme has nothing to hand over, which is
+           the ordinary case for every access-fee programme that is not
+           the masterclass. Anything else means there IS something and
+           we could not get it — a different browser, or cleared
+           cookies — which is worth telling the person about.
+           CONFIRM the 404 with the backend; it is the one status this
+           page infers rather than reads. */
+        if (r.status === 404) return registered(p);
+        confirmed(p, true);
+      })
+      .catch(function () {
+        if (done) return;
+        done = true; clearTimeout(fallback);
+        confirmed(p, true);
+      });
+  }
+
+  /* Paid, and the link came back. */
+  function joined(p, res) {
+    show({
+      icon: 'ok', glyph: '\u2713',
+      title: 'You\u2019re in',
+      body: '<p>Your payment is confirmed and your place is saved. The last step is to join the ' +
+            'group \u2014 that is where the session link and everything else is shared.</p>',
+      next: '<li>Tap the button below to join. Keep it somewhere you can find it again.</li>' +
+            '<li>Paystack has emailed you a receipt for the payment.</li>',
+      ref: p.brixgate_reference || reference,
+      /* rel=noopener: the group is a third-party page and must not get
+         a handle on this one. */
+      cta: '<a class="pa-btn" href="' + esc(res.url) + '" target="_blank" rel="noopener noreferrer">' +
+             esc(res.label) +
+           '</a>'
+    });
+  }
+
+  /* Paid, but no link came back: a different browser, cleared cookies,
+     or a programme that simply has no resource. Never says the link was
+     emailed — nobody has confirmed that it is. */
+  function confirmed(p, retryable) {
+    show({
+      icon: 'ok', glyph: '\u2713',
+      title: 'Payment confirmed',
+      body: '<p>Your payment has gone through and your place is saved.</p>' +
+            '<p style="font-size:.88rem">If you started this payment in a different browser or on ' +
+            'another device, we cannot hand you the joining link here. Send us the reference below ' +
+            'and we will pass it on.</p>',
+      next: '<li>Paystack has emailed you a receipt for the payment.</li>' +
+            '<li>Our team will be in touch with the joining details.</li>',
+      ref: p.brixgate_reference || reference,
+      cta: (retryable
+              /* Carries the reference explicitly: it may only ever have
+                 existed in sessionStorage, and a reload is exactly when
+                 that is least to be relied on. */
+              ? '<a class="pa-btn" href="' + esc(location.pathname) + '?reference=' +
+                  encodeURIComponent(reference) + '">Try again</a> '
+              : '') +
+           '<a class="pa-btn ghost" href="https://wa.me/2348079160291?text=' +
+             encodeURIComponent('Hi Brixgate, I have paid for a programme. My reference is ' + reference + '.') +
+           '" target="_blank" rel="noopener">Message us</a>'
+    });
+  }
+
+  /* Paid, and the programme has no resource to hand over: the original
+     access-fee path, where the next step arrives by email. */
+  function registered(p) {
     show({
       icon: 'ok', glyph: '\u2713',
       title: 'Payment received',

@@ -126,10 +126,25 @@ main { flex:1; }
 .pa-card label { display:block; font-size:.78rem; font-weight:700; color:var(--pa-ink2); margin:14px 0 6px; }
 .pa-card input[type=text],
 .pa-card input[type=email],
-.pa-card input[type=tel] {
+.pa-card input[type=tel],
+.pa-card select {
   width:100%; padding:12px 14px; border-radius:12px;
   border:1.5px solid var(--pa-line); background:#0A1320; font:inherit; color:var(--pa-ink);
 }
+.pa-card select { cursor:pointer; }
+.pa-card select:focus { outline:0; border-color:var(--pa-red); background:#0B1624; }
+.pa-card select.pa-bad { border-color:var(--pa-red); background:rgba(255,41,78,.08); }
+
+/* First and last name share a row down to 390px, where the gap alone
+   would leave each field too narrow to read a long surname in. */
+.pa-row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pa-row2 label { margin-top:14px; }
+@media (max-width:400px) { .pa-row2 { grid-template-columns:1fr; gap:0; } }
+
+/* The country code is a fixed width so the number field does not jump
+   when the selection changes length (+1 vs +234). */
+.pa-phone { display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:start; }
+.pa-phone select { padding-left:10px; padding-right:6px; }
 .pa-card input::placeholder { color:var(--pa-faint); }
 .pa-card input:focus { outline:0; border-color:var(--pa-red); background:#0B1624; }
 .pa-card input.pa-bad { border-color:var(--pa-red); background:rgba(255,41,78,.08); }
@@ -250,7 +265,7 @@ body.pa .footer { margin-top:auto; }
   <a href="https://portal.brixgate.com/login" class="btn btn-outline" style="margin-top:8px" target="_blank" rel="noopener">Login</a>
 </div>
 
-<main id="main" id="pa-main">
+<main id="main">
   <div class="pa-wrap">
     <div class="pa-state">
       <div class="pa-state-card">
@@ -308,11 +323,33 @@ body.pa .footer { margin-top:auto; }
 
   var API = 'https://dev.api.brixgate.com/api/v1';   /* rewritten to api.brixgate.com at deploy */
 
-  var main = document.getElementById('pa-main');
+  var main = document.getElementById('main');
   var KEY  = new URLSearchParams(location.search).get('key');
 
   var PAGE = null;      /* { program_id, program_name, terms, amounts } */
   var CURS = [];        /* configured currency codes, in display order  */
+
+  /* Same list and order as apply.html, so a number entered on one page
+     looks like a number entered on the other. Nigeria first and
+     selected: nearly everyone arrives here from WhatsApp on a Nigerian
+     number. */
+  var CC = [
+    ['+234', '\uD83C\uDDF3\uD83C\uDDEC'], ['+1', '\uD83C\uDDFA\uD83C\uDDF8'],
+    ['+44', '\uD83C\uDDEC\uD83C\uDDE7'], ['+254', '\uD83C\uDDF0\uD83C\uDDEA'],
+    ['+233', '\uD83C\uDDEC\uD83C\uDDED'], ['+27', '\uD83C\uDDFF\uD83C\uDDE6'],
+    ['+256', '\uD83C\uDDFA\uD83C\uDDEC'], ['+255', '\uD83C\uDDF9\uD83C\uDDFF'],
+    ['+251', '\uD83C\uDDEA\uD83C\uDDF9'], ['+212', '\uD83C\uDDF2\uD83C\uDDE6'],
+    ['+20',  '\uD83C\uDDEA\uD83C\uDDEC'], ['+49', '\uD83C\uDDE9\uD83C\uDDEA'],
+    ['+33',  '\uD83C\uDDEB\uD83C\uDDF7'], ['+971', '\uD83C\uDDE6\uD83C\uDDEA'],
+    ['+91',  '\uD83C\uDDEE\uD83C\uDDF3']
+  ];
+
+  /* Sent verbatim as `current_role`, which the API takes as free text.
+     The exact strings matter: the portal groups registrations by them. */
+  var ROLES = [
+    'Student', 'Employed Professional', 'Entrepreneur / Business Owner',
+    'Freelancer', 'Job Seeker', 'Other'
+  ];
   var cur  = null;      /* the one selected                             */
 
 
@@ -358,7 +395,7 @@ body.pa .footer { margin-top:auto; }
     );
   }
 
-  fetch(API + '/waitlist/access-fee-pages/' + encodeURIComponent(KEY))
+  fetch(API + '/waitlist/access-fee-pages/' + encodeURIComponent(KEY), { credentials: 'include' })
     .then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, status: r.status, b: b }; });
     })
@@ -444,17 +481,46 @@ body.pa .footer { margin-top:auto; }
                  '</div>'
                : '<div style="height:18px"></div>') +
 
-             '<label for="pa-name">Full name</label>' +
-             '<input id="pa-name" name="name" type="text" autocomplete="name" placeholder="Ada Okafor" required>' +
+             /* Two inputs, one API field. The API takes a single `name`
+                (max 150), so these are joined on submit — but people
+                read "First name" faster than "Full name", and the
+                portal's registration table sorts better for it. */
+             '<div class="pa-row2">' +
+               '<div>' +
+                 '<label for="pa-first">First name</label>' +
+                 '<input id="pa-first" type="text" autocomplete="given-name" placeholder="Adunola" required>' +
+               '</div>' +
+               '<div>' +
+                 '<label for="pa-last">Last name</label>' +
+                 '<input id="pa-last" type="text" autocomplete="family-name" placeholder="Okafor" required>' +
+               '</div>' +
+             '</div>' +
              '<div class="pa-err" data-for="name"></div>' +
 
              '<label for="pa-email">Email address</label>' +
-             '<input id="pa-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>' +
+             '<input id="pa-email" name="email" type="email" autocomplete="email" placeholder="adunola.okafor@gmail.com" required>' +
              '<div class="pa-err" data-for="email"></div>' +
 
-             '<label for="pa-phone">Phone number <span style="font-weight:500;color:var(--pa-muted)">(optional)</span></label>' +
-             '<input id="pa-phone" name="full_phone_number" type="tel" autocomplete="tel" placeholder="+234 801 234 5678">' +
+             '<label for="pa-phone">WhatsApp number</label>' +
+             '<div class="pa-phone">' +
+               '<select id="pa-cc" autocomplete="tel-country-code" aria-label="Country code">' +
+                 CC.map(function (c) {
+                   return '<option value="' + esc(c[0]) + '"' + (c[0] === '+234' ? ' selected' : '') + '>' +
+                            esc(c[1]) + ' ' + esc(c[0]) + '</option>';
+                 }).join('') +
+               '</select>' +
+               '<input id="pa-phone" name="full_phone_number" type="tel" autocomplete="tel-national" placeholder="801 234 5678" required>' +
+             '</div>' +
              '<div class="pa-err" data-for="full_phone_number"></div>' +
+
+             '<label for="pa-role">What best describes you?</label>' +
+             '<select id="pa-role" name="current_role" required>' +
+               '<option value="">Select one</option>' +
+               ROLES.map(function (r) {
+                 return '<option value="' + esc(r) + '">' + esc(r) + '</option>';
+               }).join('') +
+             '</select>' +
+             '<div class="pa-err" data-for="current_role"></div>' +
 
              '<label class="pa-agree"><input type="checkbox" id="pa-agree">' +
                '<span>I understand this fee is non-refundable, does not enrol me on the course, ' +
@@ -543,13 +609,34 @@ body.pa .footer { margin-top:auto; }
 
     function say(t, kind) { msg.className = 'pa-msg ' + kind; msg.innerHTML = t; }
 
-    var name  = document.getElementById('pa-name').value.trim();
+    var first = document.getElementById('pa-first').value.trim();
+    var last  = document.getElementById('pa-last').value.trim();
     var email = document.getElementById('pa-email').value.trim();
-    var phone = document.getElementById('pa-phone').value.trim();
+    var cc    = document.getElementById('pa-cc').value;
+    var local = document.getElementById('pa-phone').value.replace(/\D/g, '');
+    var role  = document.getElementById('pa-role').value;
 
-    if (!name)  { showErrors(form, { name: ['Please enter your full name.'] }); return; }
+    /* One API field, max 150. Collapsed so a stray double space in
+       either box does not travel. */
+    var name = (first + ' ' + last).replace(/\s+/g, ' ').trim();
+
+    /* A leading zero is how the number is written locally, but +2340801
+       is not a reachable number — +234801 is. */
+    var phone = local ? cc + local.replace(/^0+/, '') : '';
+
+    if (!first) { showErrors(form, { name: ['Please enter your first name.'] }); return; }
+    if (!last)  { showErrors(form, { name: ['Please enter your last name.'] }); return; }
+    if (name.length > 150) {
+      showErrors(form, { name: ['That name is too long for our records (150 characters).'] }); return;
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       showErrors(form, { email: ['Please enter a valid email address.'] }); return;
+    }
+    if (!local) {
+      showErrors(form, { full_phone_number: ['Please enter your WhatsApp number.'] }); return;
+    }
+    if (!role) {
+      showErrors(form, { current_role: ['Please choose the option that best describes you.'] }); return;
     }
     if (!document.getElementById('pa-agree').checked) {
       showErrors(form, { agreed: ['Please confirm you have read the terms above.'] }); return;
@@ -565,13 +652,19 @@ body.pa .footer { margin-top:auto; }
       /* A literal, never read from form state: without it the same
          endpoint quietly files a free waitlist signup instead. */
       access_fee: true,
-      currency: cur
+      currency: cur,
+      current_role: role
     };
     if (phone) body.full_phone_number = phone;
 
     fetch(API + '/waitlist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      /* The backend sets __Secure-bga_claim during checkout, and the
+         claim on the return page is authorised by that cookie alone —
+         the reference is not enough. It has to be allowed to be set
+         here, or the claim fails later with nothing to show for it. */
+      credentials: 'include',
       body: JSON.stringify(body)
     })
       .then(function (r) {
