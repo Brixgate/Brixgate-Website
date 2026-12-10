@@ -111,14 +111,22 @@
 
 /* ---- register ---- */
 .mc-reg { padding:72px 0 88px; }
-.mc-reg-in { display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:56px; align-items:start; }
-@media (max-width:940px) { .mc-reg-in { grid-template-columns:1fr; gap:36px; } }
+/* The form is what this page is for, so it takes the larger share.
+   The summary beside it is support: it needs a readable measure,
+   not half the page. */
+.mc-reg-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:56px; align-items:start; }
+/* Stacked, the card would otherwise run the full width of the page;
+   a 48px field stretched to 860px is a worse target, not a better one. */
+@media (max-width:940px) {
+  .mc-reg-in { grid-template-columns:1fr; gap:36px; }
+  .mc-reg-in > aside { max-width:560px; }
+}
 
 /* The left column of the registration row. Without it the row is a
    heading, one line, and 400px of nothing beside a form. */
 .mc-recap { margin:30px 0 0; max-width:46ch; }
 .mc-recap > div {
-  display:grid; grid-template-columns:132px minmax(0,1fr); gap:20px;
+  display:grid; grid-template-columns:104px minmax(0,1fr); gap:18px;
   padding:16px 0; border-top:1px solid var(--mc-line);
 }
 .mc-recap > div:last-child { border-bottom:1px solid var(--mc-line); }
@@ -177,8 +185,13 @@
 .mc-err { display:none; color:#FF8FA3; font-size:.76rem; font-weight:600; margin-top:5px; }
 .mc-err.on { display:block; }
 
-.mc-card label.mc-agree { display:flex; gap:10px; align-items:flex-start; margin:20px 0 6px; font-size:.84rem; color:var(--mc-body); line-height:1.6; }
-.mc-card label.mc-agree input { margin-top:3px; flex:none; accent-color:var(--mc-red); }
+.mc-card label.mc-agree { display:flex; gap:10px; align-items:flex-start; margin:18px 0 4px;
+  /* The whole row is the target (the box sits inside the label), so
+     it carries the 24px floor rather than the 18px box. */
+  padding:3px 0; cursor:pointer; font-size:.84rem; color:var(--mc-body); line-height:1.6; }
+.mc-card label.mc-agree input {
+  flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:var(--red-fill);
+}
 
 .mc-btn {
   width:100%; margin-top:18px; padding:14px 20px; border:0; border-radius:999px;
