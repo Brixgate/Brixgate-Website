@@ -32,7 +32,7 @@
    brief is silent — curriculum weeks, instructors, outcomes, student
    numbers — the page is silent too.
    ============================================================ */
-.fin {
+.mc {
   --mc-bg:#050C16; --mc-card:#0B1626; --mc-line:#1B2A3E;
   --mc-ink:#F4F7FA; --mc-body:#B9C6D4; --mc-muted:#8295A8;
   --mc-red:#FF294E;
@@ -40,7 +40,7 @@
 }
 
 /* Chrome's selection blue on a near-black page belongs to no one. */
-.fin ::selection { background:rgba(255,41,78,.3); color:#fff; }
+.mc ::selection { background:rgba(255,41,78,.3); color:#fff; }
 
 .mc-wrap { width:min(1100px, 92vw); margin:0 auto; }
 
@@ -114,6 +114,21 @@
 .mc-reg-in { display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:56px; align-items:start; }
 @media (max-width:940px) { .mc-reg-in { grid-template-columns:1fr; gap:36px; } }
 
+/* The left column of the registration row. Without it the row is a
+   heading, one line, and 400px of nothing beside a form. */
+.mc-recap { margin:30px 0 0; max-width:46ch; }
+.mc-recap > div {
+  display:grid; grid-template-columns:132px minmax(0,1fr); gap:20px;
+  padding:16px 0; border-top:1px solid var(--mc-line);
+}
+.mc-recap > div:last-child { border-bottom:1px solid var(--mc-line); }
+.mc-recap dt {
+  font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--mc-muted); padding-top:3px;
+}
+.mc-recap dd { margin:0; font-size:.94rem; color:var(--mc-ink); line-height:1.6; }
+@media (max-width:620px) { .mc-recap > div { grid-template-columns:1fr; gap:5px; } }
+
 .mc-card {
   background:var(--mc-card); border:1px solid var(--mc-line); border-radius:16px;
   padding:30px 28px 28px;
@@ -162,8 +177,8 @@
 .mc-err { display:none; color:#FF8FA3; font-size:.76rem; font-weight:600; margin-top:5px; }
 .mc-err.on { display:block; }
 
-.mc-agree { display:flex; gap:10px; align-items:flex-start; margin:20px 0 6px; font-size:.84rem; color:var(--mc-body); line-height:1.6; }
-.mc-agree input { margin-top:3px; flex:none; accent-color:var(--mc-red); }
+.mc-card label.mc-agree { display:flex; gap:10px; align-items:flex-start; margin:20px 0 6px; font-size:.84rem; color:var(--mc-body); line-height:1.6; }
+.mc-card label.mc-agree input { margin-top:3px; flex:none; accent-color:var(--mc-red); }
 
 .mc-btn {
   width:100%; margin-top:18px; padding:14px 20px; border:0; border-radius:999px;
@@ -350,10 +365,27 @@
     <div class="mc-wrap mc-reg-in">
       <div>
         <h2 class="mc-h2">Secure your place</h2>
-        <p class="mc-p">
-          Places are paid for in advance. Fill in your details, pay, and the joining link is on the next
-          screen.
-        </p>
+        <p class="mc-p">Places are paid for in advance.</p>
+
+        <!-- A recap at the decision point, so nobody has to scroll back
+             up to check what they are paying for. Every line restates
+             something already on this page: no new claim enters here. -->
+        <dl class="mc-recap">
+          <div>
+            <dt>When</dt>
+            <dd>21&ndash;23 December &middot; three days &middot; live</dd>
+          </div>
+          <div>
+            <dt>What's covered</dt>
+            <dd>Building AI agents, automating the work you repeat, and the practical ways people are
+              turning those skills into income.</dd>
+          </div>
+          <div>
+            <dt>After you pay</dt>
+            <dd>The joining link is on the next screen.</dd>
+          </div>
+        </dl>
+
         <p class="mc-p" id="mc-terms"></p>
       </div>
 
