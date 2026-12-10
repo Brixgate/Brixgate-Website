@@ -146,15 +146,6 @@
 .mc-amount { margin-top:18px; font-size:2.6rem; font-weight:900; letter-spacing:-.035em; line-height:1; color:#fff; }
 .mc-amount-sub { margin-top:9px; font-size:.8rem; color:var(--mc-muted); line-height:1.6; }
 
-.mc-cur { display:flex; gap:7px; margin-top:16px; }
-.mc-cur button {
-  padding:7px 15px; border-radius:999px; border:1.5px solid var(--mc-line);
-  background:transparent; color:var(--mc-muted); font:inherit; font-size:.78rem; font-weight:800; cursor:pointer;
-}
-/* --mc-red under white text is 3.70:1; the fill red is 5.39:1.
-   The bright one stays for borders and focus, where it is not
-   carrying text. */
-.mc-cur button[aria-pressed="true"] { background:var(--red-fill); border-color:var(--red-fill); color:#fff; }
 
 .mc-card label { display:block; font-size:.78rem; font-weight:700; color:var(--mc-ink); margin:16px 0 6px; }
 .mc-card input[type=text],
@@ -484,6 +475,7 @@
 
 <script src="/script.js"></script>
 <script src="/nav-programmes.js"></script>
+<script src="/currency.js"></script>
 <script src="/access-fee.js"></script>
 <script>
 /* ============================================================
@@ -590,12 +582,28 @@
         'This masterclass has no fee set yet. ' +
         '<a href="mailto:we@brixgate.com" style="color:#FF8FA3;font-weight:600">Email us</a> and we will help.');
     }
-    cur = CURS[0];
+    cur = pick();
+    /* currency.js paints the timezone's answer at once and corrects it
+       when the IP lookup lands, so a visitor abroad who was briefly
+       shown Naira is moved to USD without touching anything. */
+    document.addEventListener('bx:currency', function () {
+      var next = pick();
+      if (next !== cur) { cur = next; paintAmount(); }
+    });
     if (PAGE.terms && termsOut) termsOut.textContent = PAGE.terms;
     render();
   }).catch(function () {
     state('We could not reach our server', 'Please check your connection and refresh the page.');
   });
+
+  /* The site prices by location, not by choice: see currency.js. This
+     reads the currency it settled on and maps it onto whatever this
+     programme is actually priced in, falling back to the first listed
+     if the backend does not carry that one. */
+  function pick() {
+    var want = (typeof window.bxCurrency === 'function' ? window.bxCurrency() : 'ngn') === 'usd' ? 'USD' : 'NGN';
+    return CURS.indexOf(want) > -1 ? want : CURS[0];
+  }
 
   /* ---------- the form ---------- */
 
@@ -607,14 +615,6 @@
 
         '<div class="mc-amount" id="mc-amount"></div>' +
         '<div class="mc-amount-sub">Masterclass fee &middot; non-refundable</div>' +
-
-        (CURS.length > 1
-          ? '<div class="mc-cur" id="mc-cur" role="group" aria-label="Currency">' +
-              CURS.map(function (c) {
-                return '<button type="button" data-cur="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
-              }).join('') +
-            '</div>'
-          : '') +
 
         '<div class="mc-row2">' +
           '<div><label for="mc-first">First name</label>' +
@@ -669,9 +669,6 @@
     if (el) el.textContent = AF.money((PAGE.amounts || {})[cur], cur);
     var btn = document.getElementById('mc-pay');
     if (btn) btn.textContent = 'Pay ' + AF.money((PAGE.amounts || {})[cur], cur) + ' and register';
-    [].forEach.call(document.querySelectorAll('#mc-cur button'), function (b) {
-      b.setAttribute('aria-pressed', b.dataset.cur === cur ? 'true' : 'false');
-    });
   }
 
   function clearErrors() {
@@ -694,9 +691,6 @@
   }
 
   function wire() {
-    [].forEach.call(document.querySelectorAll('#mc-cur button'), function (b) {
-      b.addEventListener('click', function () { cur = b.dataset.cur; paintAmount(); });
-    });
     document.getElementById('mc-form').addEventListener('submit', function (e) {
       e.preventDefault();
       submit();
