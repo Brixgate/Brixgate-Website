@@ -262,6 +262,22 @@ body:has(.page-header) {
   padding-top: 0;
 }
 
+/* The nav is offset by --banner-height for the region strip above it,
+   and script.js only cancels that offset once it has found a
+   .region-banner to hide. A page without one therefore keeps a 44px
+   band at the top of the window that nothing paints, and its content
+   scrolls through the gap above the nav.
+
+   Matching the pattern above: a page with no banner puts the nav at
+   the top and reserves only the nav's own height. CSS rather than JS
+   so it is right on the first paint, with no visible jump. */
+body:not(:has(.region-banner)):not(:has(.hero)):not(:has(.page-header)) {
+  padding-top: var(--nav-height);
+}
+body:not(:has(.region-banner)) .nav {
+  top: 0;
+}
+
 img { max-width: 100%; display: block; }
 a  { text-decoration: none; color: inherit; }
 ul { list-style: none; }
