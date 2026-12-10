@@ -2838,10 +2838,15 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
       .then(function(data) {
         var raw = (data && data.data) || {};
         var cohorts = Array.isArray(raw) ? raw : (raw.cohorts || raw.items || []);
-        /* Pick OPEN/ACTIVE cohort first; fall back to first in list */
-        var active = cohorts.find(function(c) {
-          return c.status && /open|active|current/i.test(c.status);
-        }) || cohorts[0];
+        /* The soonest cohort that has not started. This used to prefer
+           OPEN, which is now exactly the wrong answer: _cohortId is sent
+           as entity_id on the payment calls, so preferring a started
+           cohort here would price and enrol against it however clean the
+           dropdown looked. Kept in step with loadCohorts deliberately --
+           the two must not disagree about which cohort is applicable. */
+        var active = cohorts
+          .filter(function(c) { return c.status === 'UPCOMING'; })
+          .sort(function(a, b) { return new Date(a.start_date) - new Date(b.start_date); })[0] || null;
         if (active && active.id) {
           var changed = _cohortId !== active.id;
           _cohortId = active.id;
@@ -3005,8 +3010,13 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
           _cohortsLoading = false;
           var raw     = (data && data.data) || {};
           var cohorts = Array.isArray(raw) ? raw : (raw.cohorts || raw.items || []);
+          /* Only cohorts that have not started. A cohort is UPCOMING
+             until its first day, when it is flipped to OPEN; from that
+             moment nobody should be able to apply to it, so OPEN and
+             CLOSED are both out. Applying to a cohort already running
+             is the thing this is here to prevent. */
           var visible = cohorts
-            .filter(function(c) { return c.status !== 'CLOSED'; })
+            .filter(function(c) { return c.status === 'UPCOMING'; })
             .sort(function(a, b) { return new Date(a.start_date) - new Date(b.start_date); });
 
           sel.innerHTML = '';
@@ -3020,8 +3030,9 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
             var opt     = document.createElement('option');
             opt.value   = c.id;
             var dateStr = c.start_date ? fmtDateShort(c.start_date) : '';
-            var tag     = c.status === 'OPEN' ? ' (Open)' : ' (Upcoming)';
-            opt.textContent = c.title + (dateStr ? ' · ' + dateStr : '') + tag;
+            /* The list is upcoming-only now, so a status tag on every
+               row would repeat itself and say nothing. */
+            opt.textContent = c.title + (dateStr ? ' · ' + dateStr : '');
             opt.setAttribute('data-cohort-json', JSON.stringify(c));
             sel.appendChild(opt);
           });
