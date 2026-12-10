@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI in Finance | Brixgate</title>
-  <meta name="description" content="A four-week live programme for finance professionals who want to use AI in the work they already do: financial analysis, reporting, forecasting, research and workflow automation. Enrolment is open." />
-  <link rel="canonical" href="https://brixgate.com/ai-in-finance/" />
+  <title>AI Agents, Automation &amp; Monetisation Masterclass | Brixgate</title>
+  <meta name="description" content="Three days, 21-23 December, on building AI agents, automating the work you repeat, and the practical ways people turn those skills into income. Registration is open." />
+  <link rel="canonical" href="https://brixgate.com/aimasterclass/" />
   <link rel="icon" type="image/png" href="/assets/faviii.png" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/tracking.js"></script>
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="AI in Finance | Brixgate" />
-  <meta property="og:description" content="Four weeks, live and online, for finance professionals putting AI into the work they already do." />
-  <meta property="og:url" content="https://brixgate.com/ai-in-finance/" />
+  <meta property="og:title" content="AI Agents, Automation &amp; Monetisation Masterclass | Brixgate" />
+  <meta property="og:description" content="Three days, 21-23 December. Build AI agents, automate workflows, and learn the practical ways to monetise the skill." />
+  <meta property="og:url" content="https://brixgate.com/aimasterclass/" />
   <meta property="og:image" content="https://brixgate.com/assets/og-brixgate.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AI in Finance | Brixgate" />
-  <meta name="twitter:description" content="Four weeks, live and online, for finance professionals putting AI into the work they already do." />
+  <meta name="twitter:title" content="AI Agents, Automation &amp; Monetisation Masterclass | Brixgate" />
+  <meta name="twitter:description" content="Three days, 21-23 December. Build AI agents, automate workflows, and learn the practical ways to monetise the skill." />
   <meta name="twitter:image" content="https://brixgate.com/assets/og-brixgate.jpg" />
 
 <style>
@@ -33,49 +33,49 @@
    numbers — the page is silent too.
    ============================================================ */
 .fin {
-  --fin-bg:#050C16; --fin-card:#0B1626; --fin-line:#1B2A3E;
-  --fin-ink:#F4F7FA; --fin-body:#B9C6D4; --fin-muted:#8295A8;
-  --fin-red:#FF294E;
-  background:var(--fin-bg); color:var(--fin-body);
+  --mc-bg:#050C16; --mc-card:#0B1626; --mc-line:#1B2A3E;
+  --mc-ink:#F4F7FA; --mc-body:#B9C6D4; --mc-muted:#8295A8;
+  --mc-red:#FF294E;
+  background:var(--mc-bg); color:var(--mc-body);
 }
 
 /* Chrome's selection blue on a near-black page belongs to no one. */
 .fin ::selection { background:rgba(255,41,78,.3); color:#fff; }
 
-.fin-wrap { width:min(1100px, 92vw); margin:0 auto; }
+.mc-wrap { width:min(1100px, 92vw); margin:0 auto; }
 
 /* ---- hero ---- */
-.fin-hero { padding:64px 0 60px; border-bottom:1px solid var(--fin-line); }
+.mc-hero { padding:64px 0 60px; border-bottom:1px solid var(--mc-line); }
 /* Copy leads; the picture sits beside it rather than behind it, so
    nothing has to be overlaid on an image to stay readable. */
-.fin-hero-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,46%); gap:52px; align-items:center; }
-@media (max-width:900px) { .fin-hero-in { grid-template-columns:1fr; gap:36px; } }
+.mc-hero-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,46%); gap:52px; align-items:center; }
+@media (max-width:900px) { .mc-hero-in { grid-template-columns:1fr; gap:36px; } }
 
 /* One radius, one border, no shadow: the page already separates
    sections with rules, and a glow under each photo would be the only
    decoration on it. */
-.fin-shot { margin:0; border-radius:16px; overflow:hidden; border:1px solid var(--fin-line); }
-.fin-shot img { display:block; width:100%; height:100%; object-fit:cover; }
-.fin-shot-hero img { aspect-ratio:11/9; }
-.fin-shot-wide { margin-top:52px; }
-.fin-shot-wide img { aspect-ratio:21/9; }
-@media (max-width:700px) { .fin-shot-wide img { aspect-ratio:3/2; } }
+.mc-shot { margin:0; border-radius:16px; overflow:hidden; border:1px solid var(--mc-line); }
+.mc-shot img { display:block; width:100%; height:100%; object-fit:cover; }
+.mc-shot-hero img { aspect-ratio:11/9; }
+.mc-shot-wide { margin-top:52px; }
+.mc-shot-wide img { aspect-ratio:21/9; }
+@media (max-width:700px) { .mc-shot-wide img { aspect-ratio:3/2; } }
 
 /* Picture first on a narrow screen would push the claim below the
    fold, so the text keeps its place and the image follows. */
-.fin-split-img { align-items:center; gap:48px; }
-.fin-split-img .fin-shot img { aspect-ratio:4/3; }
+.mc-split-img { align-items:center; gap:48px; }
+.mc-split-img .mc-shot img { aspect-ratio:4/3; }
 @media (max-width:860px) {
-  .fin-split-img { display:flex; flex-direction:column-reverse; gap:28px; }
+  .mc-split-img { display:flex; flex-direction:column-reverse; gap:28px; }
 }
-.fin-h1 {
+.mc-h1 {
   font-size:clamp(2.1rem, 5vw, 3.4rem); line-height:1.08; letter-spacing:-.035em;
-  font-weight:900; color:var(--fin-ink); max-width:16ch;
+  font-weight:900; color:var(--mc-ink); max-width:16ch;
 }
-.fin-h1 em { font-style:normal; color:var(--fin-red); }
-.fin-lead {
+.mc-h1 em { font-style:normal; color:var(--mc-red); }
+.mc-lead {
   margin-top:20px; font-size:clamp(1rem, 1.6vw, 1.12rem); line-height:1.72;
-  color:var(--fin-body); max-width:62ch;
+  color:var(--mc-body); max-width:62ch;
 }
 
 /* The three facts the brief actually states. Not a stats band: no
@@ -83,121 +83,151 @@
 /* Four short label-and-value pairs. Rules between them were two
    attempts at a divider that both left text flush against a line;
    space separates them perfectly well and is one less thing drawn. */
-.fin-facts { display:flex; flex-wrap:wrap; gap:14px 56px; margin-top:36px; padding-top:28px; border-top:1px solid var(--fin-line); }
-.fin-fact { flex:0 0 auto; }
-.fin-fact dt { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--fin-muted); }
-.fin-fact dd { margin-top:6px; font-size:1.02rem; font-weight:700; color:var(--fin-ink); }
-@media (max-width:620px) { .fin-facts { gap:18px 34px; } }
+.mc-facts { display:flex; flex-wrap:wrap; gap:14px 56px; margin-top:36px; padding-top:28px; border-top:1px solid var(--mc-line); }
+.mc-fact { flex:0 0 auto; }
+.mc-fact dt { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--mc-muted); }
+.mc-fact dd { margin-top:6px; font-size:1.02rem; font-weight:700; color:var(--mc-ink); }
+@media (max-width:620px) { .mc-facts { gap:18px 34px; } }
 
 /* ---- body sections ---- */
-.fin-sec { padding:64px 0; border-bottom:1px solid var(--fin-line); }
-.fin-h2 {
+.mc-sec { padding:64px 0; border-bottom:1px solid var(--mc-line); }
+.mc-h2 {
   font-size:clamp(1.4rem, 2.6vw, 1.9rem); line-height:1.22; letter-spacing:-.03em;
-  font-weight:800; color:var(--fin-ink); max-width:20ch;
+  font-weight:800; color:var(--mc-ink); max-width:20ch;
 }
-.fin-p { margin-top:16px; font-size:1rem; line-height:1.76; color:var(--fin-body); max-width:66ch; }
+.mc-p { margin-top:16px; font-size:1rem; line-height:1.76; color:var(--mc-body); max-width:66ch; }
 
 /* A plain list, because that is what the brief gives: named tools and
    named tasks. Boxing each one would invent an importance the brief
    does not assign. */
-.fin-list { margin-top:26px; display:grid; gap:0; max-width:66ch; }
-.fin-list li { list-style:none; padding:15px 0; border-top:1px solid var(--fin-line); font-size:1rem; color:var(--fin-ink); }
-.fin-list li:last-child { border-bottom:1px solid var(--fin-line); }
-.fin-list b { font-weight:700; }
-.fin-list span { display:block; margin-top:4px; font-size:.92rem; color:var(--fin-muted); line-height:1.6; }
+.mc-list { margin-top:26px; display:grid; gap:0; max-width:66ch; }
+.mc-list li { list-style:none; padding:15px 0; border-top:1px solid var(--mc-line); font-size:1rem; color:var(--mc-ink); }
+.mc-list li:last-child { border-bottom:1px solid var(--mc-line); }
+.mc-list b { font-weight:700; }
+.mc-list span { display:block; margin-top:4px; font-size:.92rem; color:var(--mc-muted); line-height:1.6; }
 
-.fin-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; }
-@media (max-width:860px) { .fin-split { grid-template-columns:1fr; gap:36px; } }
+.mc-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; }
+@media (max-width:860px) { .mc-split { grid-template-columns:1fr; gap:36px; } }
 
 /* ---- register ---- */
-.fin-reg { padding:72px 0 88px; }
-.fin-reg-in { display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:56px; align-items:start; }
-@media (max-width:940px) { .fin-reg-in { grid-template-columns:1fr; gap:36px; } }
+.mc-reg { padding:72px 0 88px; }
+.mc-reg-in { display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:56px; align-items:start; }
+@media (max-width:940px) { .mc-reg-in { grid-template-columns:1fr; gap:36px; } }
 
-.fin-card {
-  background:var(--fin-card); border:1px solid var(--fin-line); border-radius:16px;
+.mc-card {
+  background:var(--mc-card); border:1px solid var(--mc-line); border-radius:16px;
   padding:30px 28px 28px;
 }
-.fin-for { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--fin-muted); }
-.fin-prog { margin-top:8px; font-size:1.06rem; font-weight:800; color:var(--fin-ink); line-height:1.4; }
-.fin-amount { margin-top:18px; font-size:2.6rem; font-weight:900; letter-spacing:-.035em; line-height:1; color:#fff; }
-.fin-amount-sub { margin-top:9px; font-size:.8rem; color:var(--fin-muted); line-height:1.6; }
+.mc-for { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--mc-muted); }
+.mc-prog { margin-top:8px; font-size:1.06rem; font-weight:800; color:var(--mc-ink); line-height:1.4; }
+.mc-amount { margin-top:18px; font-size:2.6rem; font-weight:900; letter-spacing:-.035em; line-height:1; color:#fff; }
+.mc-amount-sub { margin-top:9px; font-size:.8rem; color:var(--mc-muted); line-height:1.6; }
 
-.fin-cur { display:flex; gap:7px; margin-top:16px; }
-.fin-cur button {
-  padding:7px 15px; border-radius:999px; border:1.5px solid var(--fin-line);
-  background:transparent; color:var(--fin-muted); font:inherit; font-size:.78rem; font-weight:800; cursor:pointer;
+.mc-cur { display:flex; gap:7px; margin-top:16px; }
+.mc-cur button {
+  padding:7px 15px; border-radius:999px; border:1.5px solid var(--mc-line);
+  background:transparent; color:var(--mc-muted); font:inherit; font-size:.78rem; font-weight:800; cursor:pointer;
 }
-/* --fin-red under white text is 3.70:1; the fill red is 5.39:1.
+/* --mc-red under white text is 3.70:1; the fill red is 5.39:1.
    The bright one stays for borders and focus, where it is not
    carrying text. */
-.fin-cur button[aria-pressed="true"] { background:var(--red-fill); border-color:var(--red-fill); color:#fff; }
+.mc-cur button[aria-pressed="true"] { background:var(--red-fill); border-color:var(--red-fill); color:#fff; }
 
-.fin-card label { display:block; font-size:.78rem; font-weight:700; color:var(--fin-ink); margin:16px 0 6px; }
-.fin-card input[type=text],
-.fin-card input[type=email],
-.fin-card input[type=tel],
-.fin-card select {
+.mc-card label { display:block; font-size:.78rem; font-weight:700; color:var(--mc-ink); margin:16px 0 6px; }
+.mc-card input[type=text],
+.mc-card input[type=email],
+.mc-card input[type=tel],
+.mc-card select {
   width:100%; padding:12px 14px; border-radius:12px;
-  border:1.5px solid var(--fin-line); background:#071020; font:inherit; color:var(--fin-ink);
+  border:1.5px solid var(--mc-line); background:#071020; font:inherit; color:var(--mc-ink);
 }
-.fin-card input::placeholder { color:#6B7F94; }
-.fin-card input:focus, .fin-card select:focus { outline:0; border-color:var(--fin-red); background:#0A1524; }
-.fin-card input.is-bad, .fin-card select.is-bad { border-color:var(--fin-red); background:rgba(255,41,78,.08); }
+.mc-card input::placeholder { color:#6B7F94; }
+.mc-card input:focus, .mc-card select:focus { outline:0; border-color:var(--mc-red); background:#0A1524; }
+.mc-card input.is-bad, .mc-card select.is-bad { border-color:var(--mc-red); background:rgba(255,41,78,.08); }
 
 /* Drawn chevron, with room kept for it so a long option never runs
    underneath. The native arrow sits against the field edge. */
-.fin-card select {
+.mc-card select {
   cursor:pointer; appearance:none; -webkit-appearance:none; -moz-appearance:none;
   padding-right:38px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238295A8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat:no-repeat; background-position:right 14px center;
 }
-.fin-row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.fin-row2 label { margin-top:16px; }
-@media (max-width:400px) { .fin-row2 { grid-template-columns:1fr; gap:0; } }
-.fin-phone { display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:start; }
-.fin-phone select { padding-left:12px; padding-right:30px; background-position:right 10px center; }
+.mc-row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.mc-row2 label { margin-top:16px; }
+@media (max-width:400px) { .mc-row2 { grid-template-columns:1fr; gap:0; } }
+.mc-phone { display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:start; }
+.mc-phone select { padding-left:12px; padding-right:30px; background-position:right 10px center; }
 
-.fin-err { display:none; color:#FF8FA3; font-size:.76rem; font-weight:600; margin-top:5px; }
-.fin-err.on { display:block; }
+.mc-err { display:none; color:#FF8FA3; font-size:.76rem; font-weight:600; margin-top:5px; }
+.mc-err.on { display:block; }
 
-.fin-agree { display:flex; gap:10px; align-items:flex-start; margin:20px 0 6px; font-size:.84rem; color:var(--fin-body); line-height:1.6; }
-.fin-agree input { margin-top:3px; flex:none; accent-color:var(--fin-red); }
+.mc-agree { display:flex; gap:10px; align-items:flex-start; margin:20px 0 6px; font-size:.84rem; color:var(--mc-body); line-height:1.6; }
+.mc-agree input { margin-top:3px; flex:none; accent-color:var(--mc-red); }
 
-.fin-btn {
+.mc-btn {
   width:100%; margin-top:18px; padding:14px 20px; border:0; border-radius:999px;
   background:var(--red-fill); color:#fff; font:inherit; font-size:.95rem; font-weight:800; cursor:pointer;
   transition:transform .15s, box-shadow .15s;
 }
-.fin-btn:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 12px 28px -14px rgba(214,0,44,.9); }
-.fin-btn:disabled { opacity:.55; cursor:not-allowed; }
+.mc-btn:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 12px 28px -14px rgba(214,0,44,.9); }
+.mc-btn:disabled { opacity:.55; cursor:not-allowed; }
 
-.fin-msg { margin-top:12px; font-size:.84rem; line-height:1.6; display:none; }
-.fin-msg.on { display:block; }
-.fin-msg.err { color:#FF8FA3; }
-.fin-msg.info { color:var(--fin-muted); }
+.mc-msg { margin-top:12px; font-size:.84rem; line-height:1.6; display:none; }
+.mc-msg.on { display:block; }
+.mc-msg.err { color:#FF8FA3; }
+.mc-msg.info { color:var(--mc-muted); }
 
-.fin-trust { display:flex; gap:16px; flex-wrap:wrap; margin-top:16px; font-size:.76rem; color:var(--fin-muted); }
-.fin-trust span { display:inline-flex; align-items:center; gap:6px; }
-.fin-trust svg { flex:none; opacity:.85; }
+.mc-trust { display:flex; gap:16px; flex-wrap:wrap; margin-top:16px; font-size:.76rem; color:var(--mc-muted); }
+.mc-trust span { display:inline-flex; align-items:center; gap:6px; }
+.mc-trust svg { flex:none; opacity:.85; }
 
 /* Loading and dead-link states live in the same box as the form, so
    the page never shows a priced card with nothing behind it. */
-.fin-state { padding:34px 26px; text-align:center; }
-.fin-state h2 { font-size:1.06rem; color:var(--fin-ink); font-weight:800; }
-.fin-state p { margin-top:10px; font-size:.9rem; color:var(--fin-muted); line-height:1.65; }
-.fin-spin {
+.mc-state { padding:34px 26px; text-align:center; }
+.mc-state h2 { font-size:1.06rem; color:var(--mc-ink); font-weight:800; }
+.mc-state p { margin-top:10px; font-size:.9rem; color:var(--mc-muted); line-height:1.65; }
+.mc-spin {
   width:26px; height:26px; margin:0 auto 16px; border-radius:50%;
-  border:2.5px solid var(--fin-line); border-top-color:var(--fin-red);
-  animation:fin-spin .8s linear infinite;
+  border:2.5px solid var(--mc-line); border-top-color:var(--mc-red);
+  animation:mc-spin .8s linear infinite;
 }
-@keyframes fin-spin { to { transform:rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .fin-spin { animation-duration:2.4s; } }
+@keyframes mc-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .mc-spin { animation-duration:2.4s; } }
+
+/* The three parts. Numbered because the brief names three things and
+   the days run in that order — the sequence is information, not
+   decoration. */
+.mc-parts { counter-reset:part; margin-top:34px; display:grid; gap:0; max-width:none; }
+.mc-parts li {
+  list-style:none; counter-increment:part;
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 22px;
+  padding:26px 0; border-top:1px solid var(--mc-line);
+}
+.mc-parts li:last-child { border-bottom:1px solid var(--mc-line); }
+.mc-parts li::before {
+  content:counter(part); grid-row:1 / span 2;
+  font-size:.82rem; font-weight:800; color:var(--mc-muted);
+  font-variant-numeric:tabular-nums; padding-top:3px;
+}
+.mc-parts h3 { font-size:1.14rem; font-weight:800; color:var(--mc-ink); letter-spacing:-.02em; }
+.mc-parts p { margin-top:7px; font-size:.97rem; line-height:1.68; color:var(--mc-body); max-width:62ch; }
+@media (max-width:560px) { .mc-parts li { grid-template-columns:1fr; gap:0; } .mc-parts li::before { grid-row:auto; margin-bottom:8px; } }
+
+/* One link out of the hero, to the thing the page is for. */
+.mc-jump {
+  display:inline-flex; align-items:center; gap:9px; margin-top:30px;
+  padding:13px 24px; border-radius:999px; background:var(--red-fill); color:#fff;
+  font-size:.92rem; font-weight:800; text-decoration:none;
+  transition:transform .15s, box-shadow .15s;
+}
+.mc-jump:hover { transform:translateY(-1px); box-shadow:0 12px 28px -14px rgba(214,0,44,.9); }
+.mc-jump svg { transition:transform .15s; }
+.mc-jump:hover svg { transform:translateX(3px); }
 </style>
 </head>
 
-<body class="fin">
+<body class="mc">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="nav">
@@ -234,115 +264,104 @@
 <main id="main">
 
   <!-- ====== HERO ====== -->
-  <header class="fin-hero">
-    <div class="fin-wrap fin-hero-in">
+  <header class="mc-hero">
+    <div class="mc-wrap mc-hero-in">
      <div>
-      <h1 class="fin-h1">AI in <em>Finance</em></h1>
-      <p class="fin-lead">
-        For finance professionals who want to integrate AI into their existing work &mdash; to improve
-        financial analysis, reporting, forecasting, decision-making and everyday finance workflows.
+      <h1 class="mc-h1">AI Agents, Automation &amp; <em>Monetisation</em></h1>
+      <p class="mc-lead">
+        Three days on building AI agents, automating the work you repeat, and the practical ways people
+        are turning those skills into income.
       </p>
 
-      <dl class="fin-facts">
-        <div class="fin-fact"><dt>Length</dt><dd>4 weeks</dd></div>
-        <div class="fin-fact"><dt>Format</dt><dd>Live, instructor-led</dd></div>
-        <div class="fin-fact"><dt>Delivery</dt><dd>Online</dd></div>
-        <div class="fin-fact"><dt>Enrolment</dt><dd>Open now</dd></div>
+      <dl class="mc-facts">
+        <div class="mc-fact"><dt>Dates</dt><dd>21&ndash;23 December</dd></div>
+        <div class="mc-fact"><dt>Length</dt><dd>Three days</dd></div>
+        <div class="mc-fact"><dt>Format</dt><dd>Live</dd></div>
+        <div class="mc-fact"><dt>Enrolment</dt><dd>Open now</dd></div>
       </dl>
+
+      <a class="mc-jump" href="#register">Register and pay
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="18" y2="12"/><polyline points="12 6 18 12 12 18"/>
+        </svg>
+      </a>
      </div>
 
-     <!-- eager: this is the largest thing in the first viewport, and
-          deferring it only makes the page slower to feel ready. -->
-     <figure class="fin-shot fin-shot-hero">
-       <img src="/assets/course/finance/present.webp"
-            alt="A finance team reviewing a performance chart together in a meeting room"
+     <!-- eager: largest thing in the first viewport, so deferring it
+          only makes the page slower to feel ready. -->
+     <figure class="mc-shot mc-shot-hero">
+       <img src="/assets/course/present.webp"
+            alt="A practitioner leading a live session for a room of people with laptops"
             width="1100" height="733" loading="eager" decoding="async" />
      </figure>
     </div>
   </header>
 
 
-  <!-- ====== WHAT YOU WORK WITH / WHAT YOU USE IT FOR ====== -->
-  <section class="fin-sec">
-    <div class="fin-wrap fin-split">
-      <div>
-        <h2 class="fin-h2">The tools you&rsquo;ll work in</h2>
-        <p class="fin-p">
-          The ones finance teams already run on, used the way AI makes possible rather than replaced by it.
-        </p>
-        <ul class="fin-list">
-          <li><b>Microsoft Excel</b></li>
-          <li><b>Power BI</b></li>
-          <li><b>Generative AI tools</b></li>
-        </ul>
-      </div>
+  <!-- ====== THE THREE PARTS ====== -->
+  <section class="mc-sec">
+    <div class="mc-wrap">
+      <h2 class="mc-h2">What the three days cover</h2>
 
-      <div>
-        <h2 class="fin-h2">What you&rsquo;ll use AI for</h2>
-        <p class="fin-p">
-          Practical ways to apply it across the work a finance role already involves.
-        </p>
-        <ul class="fin-list">
-          <li><b>Financial analysis</b></li>
-          <li><b>Reporting</b></li>
-          <li><b>Forecasting</b></li>
-          <li><b>Research</b></li>
-          <li><b>Workflow automation</b></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="fin-wrap">
-      <figure class="fin-shot fin-shot-wide">
-        <img src="/assets/course/finance/desk.webp"
-             alt="An analyst working across two screens of market and portfolio data"
-             width="1100" height="733" loading="lazy" decoding="async" />
-      </figure>
+      <ol class="mc-parts">
+        <li>
+          <h3>Build AI agents</h3>
+          <p>How agents are put together, and how to get one doing something useful rather than impressive.</p>
+        </li>
+        <li>
+          <h3>Automate workflows</h3>
+          <p>Taking the work you repeat every week and handing the repetitive part of it to something else.</p>
+        </li>
+        <li>
+          <h3>Monetise the skill</h3>
+          <p>Practical ways people are turning this into income, and what each of them actually asks of you.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
 
-  <!-- ====== HOW IT'S TAUGHT ====== -->
-  <section class="fin-sec">
-    <div class="fin-wrap">
-      <div class="fin-split fin-split-img">
-        <figure class="fin-shot">
-          <img src="/assets/course/finance/hands.webp"
-               alt="Someone marking up a printed financial report beside a calculator and laptop"
-               width="1100" height="733" loading="lazy" decoding="async" />
-        </figure>
-        <div>
-          <h2 class="fin-h2">Built around the work you already do</h2>
-          <p class="fin-p">
-            At Brixgate we focus on practical application. You work on real-world finance scenarios and
-            learn how to integrate AI into the work you already do, to improve productivity and efficiency.
-          </p>
-          <p class="fin-p">
-            Classes run live for four weeks, led by an instructor and delivered online.
-          </p>
-        </div>
+  <!-- ====== HOW IT RUNS ====== -->
+  <section class="mc-sec">
+    <div class="mc-wrap mc-split mc-split-img">
+      <figure class="mc-shot">
+        <img src="/assets/course/pair.webp"
+             alt="Two people working through code together on a laptop"
+             width="1100" height="733" loading="lazy" decoding="async" />
+      </figure>
+      <div>
+        <h2 class="mc-h2">Built around doing it, not watching it</h2>
+        <p class="mc-p">
+          Brixgate sessions are live and taught by people who do the work. You build alongside the session
+          rather than taking notes to try later.
+        </p>
+        <p class="mc-p">
+          As soon as your payment clears you get the link to the group, which is where the session links,
+          materials and everything else are shared.
+        </p>
       </div>
     </div>
   </section>
 
 
   <!-- ====== REGISTER ====== -->
-  <section class="fin-reg" id="register">
-    <div class="fin-wrap fin-reg-in">
+  <section class="mc-reg" id="register">
+    <div class="mc-wrap mc-reg-in">
       <div>
-        <h2 class="fin-h2">Register for the programme</h2>
-        <p class="fin-p">
-          Enrolment is open. Fill in your details and pay to secure your place &mdash; the fee below is the
-          price of the programme.
+        <h2 class="mc-h2">Secure your place</h2>
+        <p class="mc-p">
+          Places are paid for in advance. Fill in your details, pay, and the joining link is on the next
+          screen.
         </p>
-        <p class="fin-p" id="fin-terms"></p>
+        <p class="mc-p" id="mc-terms"></p>
       </div>
 
       <aside>
-        <div class="fin-card" id="fin-box">
-          <div class="fin-state">
-            <div class="fin-spin" aria-hidden="true"></div>
-            <h2>Loading the programme&hellip;</h2>
+        <div class="mc-card" id="mc-box">
+          <div class="mc-state">
+            <div class="mc-spin" aria-hidden="true"></div>
+            <h2>Loading the masterclass&hellip;</h2>
           </div>
         </div>
       </aside>
@@ -438,16 +457,24 @@
 (function () {
   'use strict';
 
-  /* PASTE THE PAGE KEY HERE. The admin portal shows it on the
-     programme's Access Fee tab, as the link
-     https://brixgate.com/program-access?key=<this>. Until it is
-     filled in, the card says registration is not open rather than
-     rendering a form that cannot take money. */
-  var KEY = '';
+  /* The page key: not secret — it only tells the backend which
+     programme and price this page is for.
+
+     It differs per environment, and unlike the API base it is not
+     rewritten at deploy, so the page picks. Hard-coding one of them
+     would leave the other environment showing a dead card. */
+  var KEYS = {
+    dev:  'BC4IK8pUcouJV9ebVOB5CMjc9a5YYDaa',
+    prod: 'QdgR4ljcSKaKWbSNzLsdih4AC_CKW0tZ'
+  };
+  var onDev = /(^|\.)dev\./.test(location.hostname) ||
+              location.hostname === 'localhost' ||
+              location.hostname === '127.0.0.1';
+  var KEY = onDev ? KEYS.dev : KEYS.prod;
 
   var AF = window.BxAccessFee;
-  var box = document.getElementById('fin-box');
-  var termsOut = document.getElementById('fin-terms');
+  var box = document.getElementById('mc-box');
+  var termsOut = document.getElementById('mc-terms');
 
   var PAGE = null, CURS = [], cur = 'NGN';
 
@@ -486,7 +513,7 @@
 
   function state(title, body) {
     box.innerHTML =
-      '<div class="fin-state"><h2>' + esc(title) + '</h2>' +
+      '<div class="mc-state"><h2>' + esc(title) + '</h2>' +
       (body ? '<p>' + body + '</p>' : '') + '</div>';
   }
 
@@ -494,7 +521,7 @@
 
   if (!KEY) {
     state('Registration is not open yet',
-      'We are finishing the setup for this cohort. ' +
+      'We are finishing the setup for this masterclass. ' +
       '<a href="mailto:we@brixgate.com" style="color:#FF8FA3;font-weight:600">Email us</a> ' +
       'and we will tell you the moment it opens.');
     return;
@@ -503,7 +530,7 @@
   AF.load(KEY).then(function (r) {
     if (r.status === 404) {
       return state('Registration is closed',
-        'This programme is not taking registrations right now. ' +
+        'This masterclass is not taking registrations right now. ' +
         '<a href="mailto:we@brixgate.com" style="color:#FF8FA3;font-weight:600">Email us</a> ' +
         'and we will let you know when the next cohort opens.');
     }
@@ -515,7 +542,7 @@
     CURS = AF.currencies(PAGE);
     if (!CURS.length) {
       return state('Registration is not open yet',
-        'This programme has no fee configured yet. ' +
+        'This masterclass has no fee set yet. ' +
         '<a href="mailto:we@brixgate.com" style="color:#FF8FA3;font-weight:600">Email us</a> and we will help.');
     }
     cur = CURS[0];
@@ -529,60 +556,60 @@
 
   function render() {
     box.innerHTML =
-      '<form id="fin-form" novalidate>' +
-        '<div class="fin-for">You are registering for</div>' +
-        '<div class="fin-prog">' + esc(PAGE.program_name || 'AI in Finance') + '</div>' +
+      '<form id="mc-form" novalidate>' +
+        '<div class="mc-for">You are registering for</div>' +
+        '<div class="mc-prog">' + esc(PAGE.program_name || 'AI Agents, Automation & Monetisation Masterclass') + '</div>' +
 
-        '<div class="fin-amount" id="fin-amount"></div>' +
-        '<div class="fin-amount-sub">Programme fee &middot; non-refundable</div>' +
+        '<div class="mc-amount" id="mc-amount"></div>' +
+        '<div class="mc-amount-sub">Masterclass fee &middot; non-refundable</div>' +
 
         (CURS.length > 1
-          ? '<div class="fin-cur" id="fin-cur" role="group" aria-label="Currency">' +
+          ? '<div class="mc-cur" id="mc-cur" role="group" aria-label="Currency">' +
               CURS.map(function (c) {
                 return '<button type="button" data-cur="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
               }).join('') +
             '</div>'
           : '') +
 
-        '<div class="fin-row2">' +
-          '<div><label for="fin-first">First name</label>' +
-            '<input id="fin-first" type="text" autocomplete="given-name" placeholder="Adunola" required></div>' +
-          '<div><label for="fin-last">Last name</label>' +
-            '<input id="fin-last" type="text" autocomplete="family-name" placeholder="Okafor" required></div>' +
+        '<div class="mc-row2">' +
+          '<div><label for="mc-first">First name</label>' +
+            '<input id="mc-first" type="text" autocomplete="given-name" placeholder="Adunola" required></div>' +
+          '<div><label for="mc-last">Last name</label>' +
+            '<input id="mc-last" type="text" autocomplete="family-name" placeholder="Okafor" required></div>' +
         '</div>' +
-        '<div class="fin-err" data-for="name"></div>' +
+        '<div class="mc-err" data-for="name"></div>' +
 
-        '<label for="fin-email">Email address</label>' +
-        '<input id="fin-email" type="email" autocomplete="email" placeholder="adunola.okafor@gmail.com" required>' +
-        '<div class="fin-err" data-for="email"></div>' +
+        '<label for="mc-email">Email address</label>' +
+        '<input id="mc-email" type="email" autocomplete="email" placeholder="adunola.okafor@gmail.com" required>' +
+        '<div class="mc-err" data-for="email"></div>' +
 
-        '<label for="fin-phone">WhatsApp number</label>' +
-        '<div class="fin-phone">' +
-          '<select id="fin-cc" autocomplete="tel-country-code" aria-label="Country code">' +
+        '<label for="mc-phone">WhatsApp number</label>' +
+        '<div class="mc-phone">' +
+          '<select id="mc-cc" autocomplete="tel-country-code" aria-label="Country code">' +
             CC.map(function (c) {
               return '<option value="' + esc(c[0]) + '"' + (c[0] === '+234' ? ' selected' : '') + '>' +
                        esc(c[1]) + ' ' + esc(c[0]) + '</option>';
             }).join('') +
           '</select>' +
-          '<input id="fin-phone" type="tel" autocomplete="tel-national" placeholder="801 234 5678" required>' +
+          '<input id="mc-phone" type="tel" autocomplete="tel-national" placeholder="801 234 5678" required>' +
         '</div>' +
-        '<div class="fin-err" data-for="full_phone_number"></div>' +
+        '<div class="mc-err" data-for="full_phone_number"></div>' +
 
-        '<label for="fin-role">What best describes you?</label>' +
-        '<select id="fin-role" required>' +
+        '<label for="mc-role">What best describes you?</label>' +
+        '<select id="mc-role" required>' +
           '<option value="">Select one</option>' +
           ROLES.map(function (r) { return '<option value="' + esc(r) + '">' + esc(r) + '</option>'; }).join('') +
         '</select>' +
-        '<div class="fin-err" data-for="current_role"></div>' +
+        '<div class="mc-err" data-for="current_role"></div>' +
 
-        '<label class="fin-agree"><input type="checkbox" id="fin-agree">' +
+        '<label class="mc-agree"><input type="checkbox" id="mc-agree">' +
           '<span>I understand this fee is non-refundable.</span></label>' +
-        '<div class="fin-err" data-for="agreed"></div>' +
+        '<div class="mc-err" data-for="agreed"></div>' +
 
-        '<button class="fin-btn" id="fin-pay" type="submit">Register and pay</button>' +
-        '<div class="fin-msg" id="fin-msg"></div>' +
+        '<button class="mc-btn" id="mc-pay" type="submit">Register and pay</button>' +
+        '<div class="mc-msg" id="mc-msg"></div>' +
 
-        '<div class="fin-trust">' +
+        '<div class="mc-trust">' +
           '<span>' + ICON.lock + 'Paystack</span>' +
           '<span>' + ICON.mail + 'Receipt by email</span>' +
         '</div>' +
@@ -593,39 +620,39 @@
   }
 
   function paintAmount() {
-    var el = document.getElementById('fin-amount');
+    var el = document.getElementById('mc-amount');
     if (el) el.textContent = AF.money((PAGE.amounts || {})[cur], cur);
-    var btn = document.getElementById('fin-pay');
+    var btn = document.getElementById('mc-pay');
     if (btn) btn.textContent = 'Pay ' + AF.money((PAGE.amounts || {})[cur], cur) + ' and register';
-    [].forEach.call(document.querySelectorAll('#fin-cur button'), function (b) {
+    [].forEach.call(document.querySelectorAll('#mc-cur button'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.cur === cur ? 'true' : 'false');
     });
   }
 
   function clearErrors() {
-    [].forEach.call(document.querySelectorAll('.fin-err'), function (e) { e.classList.remove('on'); e.textContent = ''; });
+    [].forEach.call(document.querySelectorAll('.mc-err'), function (e) { e.classList.remove('on'); e.textContent = ''; });
     [].forEach.call(document.querySelectorAll('.is-bad'), function (e) { e.classList.remove('is-bad'); });
-    var m = document.getElementById('fin-msg'); if (m) m.classList.remove('on');
+    var m = document.getElementById('mc-msg'); if (m) m.classList.remove('on');
   }
 
   function fail(field, message, el) {
-    var box2 = document.querySelector('.fin-err[data-for="' + field + '"]');
+    var box2 = document.querySelector('.mc-err[data-for="' + field + '"]');
     if (box2) { box2.textContent = message; box2.classList.add('on'); }
     if (el) { el.classList.add('is-bad'); el.focus(); }
   }
 
   function say(text, kind) {
-    var m = document.getElementById('fin-msg');
+    var m = document.getElementById('mc-msg');
     if (!m) return;
-    m.className = 'fin-msg on ' + (kind || 'info');
+    m.className = 'mc-msg on ' + (kind || 'info');
     m.innerHTML = text;
   }
 
   function wire() {
-    [].forEach.call(document.querySelectorAll('#fin-cur button'), function (b) {
+    [].forEach.call(document.querySelectorAll('#mc-cur button'), function (b) {
       b.addEventListener('click', function () { cur = b.dataset.cur; paintAmount(); });
     });
-    document.getElementById('fin-form').addEventListener('submit', function (e) {
+    document.getElementById('mc-form').addEventListener('submit', function (e) {
       e.preventDefault();
       submit();
     });
@@ -633,18 +660,18 @@
 
   function submit() {
     clearErrors();
-    var btn = document.getElementById('fin-pay');
+    var btn = document.getElementById('mc-pay');
     if (btn.disabled) return;          /* one click, one request */
 
-    var firstEl = document.getElementById('fin-first');
-    var lastEl  = document.getElementById('fin-last');
-    var mailEl  = document.getElementById('fin-email');
-    var phoneEl = document.getElementById('fin-phone');
-    var roleEl  = document.getElementById('fin-role');
+    var firstEl = document.getElementById('mc-first');
+    var lastEl  = document.getElementById('mc-last');
+    var mailEl  = document.getElementById('mc-email');
+    var phoneEl = document.getElementById('mc-phone');
+    var roleEl  = document.getElementById('mc-role');
 
     var name  = AF.fullName(firstEl.value.trim(), lastEl.value.trim());
     var email = mailEl.value.trim();
-    var phone = AF.e164(document.getElementById('fin-cc').value, phoneEl.value);
+    var phone = AF.e164(document.getElementById('mc-cc').value, phoneEl.value);
     var role  = roleEl.value;
 
     if (!firstEl.value.trim()) return fail('name', 'Please enter your first name.', firstEl);
@@ -655,7 +682,7 @@
     }
     if (!phone) return fail('full_phone_number', 'Please enter your WhatsApp number.', phoneEl);
     if (!role)  return fail('current_role', 'Please choose the option that best describes you.', roleEl);
-    if (!document.getElementById('fin-agree').checked) {
+    if (!document.getElementById('mc-agree').checked) {
       return fail('agreed', 'Please confirm you have read the terms above.');
     }
 
@@ -670,7 +697,7 @@
         btn.disabled = false;
         var errs = r.body.errors || {};
         Object.keys(errs).forEach(function (k) {
-          var b = document.querySelector('.fin-err[data-for="' + k + '"]');
+          var b = document.querySelector('.mc-err[data-for="' + k + '"]');
           if (b) { b.textContent = [].concat(errs[k])[0]; b.classList.add('on'); }
         });
         return say(esc(r.body.message || 'Please check the details above.'), 'err');
@@ -686,7 +713,7 @@
          is already paid, which is the right answer rather than an error. */
       if (co.payment_status === 'SUCCESS') {
         btn.style.display = 'none';
-        return say('You have already registered for this programme. Check your email for the confirmation.', 'info');
+        return say('You have already registered for this masterclass. Check your email for the confirmation.', 'info');
       }
       if (!co.authorization_url) {
         btn.disabled = false;
