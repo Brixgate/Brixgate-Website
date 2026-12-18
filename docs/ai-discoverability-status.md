@@ -1,0 +1,148 @@
+# AI Search Visibility & Discoverability — status against the assignment
+
+**Source brief:** *Brixgate AI Search Visibility & Discoverability — Technical execution assignment and deliverables*
+**Status date:** 18 December 2026
+**Audited:** production, `https://brixgate.com`
+**Evidence basis:** 43 priority URLs fetched live; `robots.txt` and `sitemap.xml` read live; six crawler user-agents tested live; the deployed `tracking.js` read; internal links crawled from the 43 pages.
+
+---
+
+## Headline
+
+The on-page fundamentals are in better shape than the brief assumes. The site is crawlable, every priority URL returns 200, canonical tags are in place, and image alt text is complete.
+
+Three things in the brief have **not been started at all**, and two of them are the ones that carry the most weight for AI search:
+
+1. **Structured data — nothing on any page.** 0 of 43 pages carry any JSON-LD. No Organization, no Course, no FAQPage.
+2. **Conversion tracking — nothing beyond page views.** There is not a single `gtag('event', …)` anywhere on the site.
+3. **Search Console evidence — not gathered.** Needs access I have not confirmed.
+
+So: the *fixes* are mostly done; the *measurement and machine-readable layer* is mostly not.
+
+---
+
+## A. Access and technical inventory
+
+| # | Item | Status | Evidence / note |
+|---|---|---|---|
+| A1 | Confirm access: CMS, hosting, DNS, Search Console, GA4 | **Partial** | Repo + deploy pipeline: yes. GA4 property `G-KXCNZMML3L` is live in `tracking.js`. **Search Console access unconfirmed** — blocking A/B evidence items. |
+| A2 | Record platform, frameworks, deployment, change approver | **Done, not written up** | Static HTML/CSS/vanilla JS, no build step. `main` → GitHub Actions → rsync → DigitalOcean `nginx/1.24.0`. `main:dev` → Vercel → `dev.brixgate.com`. Approver: project lead. Needs a one-page writeup to count as a deliverable. |
+| A3 | Inventory of key public URLs | **Done** | 43 URLs enumerated and tested. All return 200. |
+| A4 | Identify staging / duplicate / outdated URLs | **Done** | `dev.brixgate.com` is the staging host. **`www.brixgate.com` serves 200 and does not redirect** to the apex. `/index.html` also serves 200 alongside `/`. Both are covered by correct canonical tags. `dist/` and `.claude/` are gitignored and 404 in production — not a crawler risk. |
+
+---
+
+## B. Crawlability and indexability
+
+| # | Item | Status | Evidence / note |
+|---|---|---|---|
+| B1 | Inspect `robots.txt` | **Done** | Present, 200. `User-agent: *` / `Allow: /`. Disallows `/apply.html`, `/callback.html`, `/payments/`, and four certificate pages — correct, those carry payment references and certificate numbers in the URL. Sitemap declared. |
+| B2 | Locate and validate XML sitemap | **Partial** | Present, 200, valid XML, 22 URLs, declared in `robots.txt`. **But 21 live indexable pages are missing from it**, and **every `lastmod` reads `2026-10-11`** — nine weeks stale. Submission to Search Console unverified. |
+| B3 | Search Console URL Inspection on priority URLs | **Not started** | Blocked on A1. |
+| B4 | Status codes, redirect chains, 404/soft-404, canonicals, noindex, duplicates | **Done** | 43/43 → 200. `http` → `https` 301, clean, no chains. 404s are genuine 404s, not soft. Canonical present on 41/43. 4 pages carry `noindex` (see D). |
+| B5 | Content present in rendered page, no login/interaction barrier | **Done** | Homepage carries 16,210 characters of body text in the raw HTML before any JavaScript runs. Content is not JS-gated — this matters because several AI crawlers do not execute JS. |
+| B6 | Mobile usability, performance, broken internal links | **Partial** | Broken internal links: **1** (below). Mobile verified by hand on the payment pages this month. **No formal performance measurement has been run** — no Lighthouse or Core Web Vitals baseline exists. |
+
+### B — open issues
+
+| Issue | Severity | Affected | Next action | Owner |
+|---|---|---|---|---|
+| 21 live pages absent from `sitemap.xml` | **High** | `/aimasterclass/`, `/community/`, `/prompt-store/`, `/futuremakers/`, 10 × `programme-*.html`, 4 × `foundations-*.html`, `/ai-readiness.html`, `/program-access/` | Regenerate the sitemap from the live page list; exclude the `noindex` ones | Dev |
+| `lastmod` stale on all 22 entries | Medium | whole sitemap | Generate `lastmod` from git commit date at deploy time | Dev |
+| `www` host serves 200 instead of redirecting | Medium | `https://www.brixgate.com/*` | Add a 301 `www` → apex in the nginx server block. Canonicals already mitigate, so this is hardening, not a bug | Dev |
+| Broken link `/scholarships/` → 404 | Medium | `futuremakers/index.html:347` | The link ships ahead of its feature — `docs/SCHOLARSHIP-FLOW.md` records the concept as agreed with Operations but **nothing built on the backend yet**. Either hide the link until the page exists, or ship a holding page. `futuremakers/index.html:527` also prints a `brixgate.com/scholarships/...` example URL | Dev + lead |
+| No performance baseline | Medium | site-wide | Run Lighthouse on 5 priority templates, record CWV | Dev |
+| Bare nginx 404 page (162 bytes, unbranded) | Low | all 404s | Serve a branded 404 with navigation back into the site | Dev |
+
+---
+
+## C. AI search crawler accessibility
+
+| # | Item | Status | Evidence / note |
+|---|---|---|---|
+| C1 | Review server/CDN/WAF + robots for AI crawlers | **Done (technical half)** | Tested live. `OAI-SearchBot` **200**, `PerplexityBot` **200**, `GPTBot` **200**, `ClaudeBot` **200**, `Googlebot` **200**, `bingbot` **200**. `Server: nginx/1.24.0 (Ubuntu)` responds directly — **there is no CDN or WAF in front of the site**, so there is no second layer of rules to audit. |
+| C2 | Do not allow or block indiscriminately; confirm with project lead | **Not done** | Everything is currently allowed, but by *default* — `User-agent: *` with no named agents. That is an absence of a decision, not a decision. The brief explicitly asks for the lead's sign-off. |
+| C3 | Distinguish search/indexing crawlers from model-training crawlers | **Not done** | Today `GPTBot` (trains models) and `OAI-SearchBot` (powers ChatGPT search citations) have **identical access**. These are different business propositions and the brief says not to assume one grants the other. Needs a lead decision before any robots.txt change. |
+| C4 | Document what can and cannot be verified | **Started here** | Verifiable: that a crawler is served 200 and what it receives. **Not verifiable by us:** whether any platform retrieves, indexes, cites or recommends Brixgate — each controls its own retrieval and ranking. No guarantee should be given to management on this point. |
+
+---
+
+## D. On-page SEO and structured data
+
+| # | Item | Status | Evidence / note |
+|---|---|---|---|
+| D1 | Titles, meta descriptions, one H1, heading order, alt text, URLs | **Mostly done** | Titles: 43/43. Meta descriptions: 39/43. **Image alt text: 0 missing across all 43 pages.** `lang` attribute: 43/43. H1 problems on 5 pages (below). |
+| D2 | Internal links between programme / service / About / contact | **Partial** | 35 internal link targets crawled, 1 broken. No deliberate internal-linking review has been done against the brief's intent. |
+| D3 | Audit existing schema; implement accurate supported types | **Not started** | **0 of 43 pages carry any JSON-LD.** No `Organization`, no `Course`, no `FAQPage`, no `Article`. |
+| D4 | Validate structured data, resolve errors | **Blocked** | Nothing to validate until D3 exists. |
+| D5 | Name, description, contact details consistent across pages | **Not verified** | Not yet checked systematically. |
+
+### D — open issues
+
+| Issue | Severity | Affected | Next action | Owner |
+|---|---|---|---|---|
+| **No structured data anywhere** | **High** | all 43 pages | `Organization` on the homepage; `Course` on the 10 `programme-*` and 9 `foundations-*` pages — **only where visible page content supports every field**. The brief forbids adding ratings, prices or credentials not visible on the page | Dev, content from lead |
+| Missing canonical | Medium | `/foundations-software-engineering.html` (indexable), `/program-access/` (noindex, so low) | Add canonical to the foundations page | Dev |
+| Missing meta description | Medium | `/ai-readiness.html`, `/foundations-business-analysis.html`, `/foundations-project-management.html`, `/program-access/` | All four are `noindex`, so impact is limited — but confirm the `noindex` is intended first | Dev + lead |
+| 2 × H1 | Medium | `/organisations.html` | Demote one to H2 | Dev |
+| 0 × H1 | Medium | `/ai-readiness.html`, `/foundations-business-analysis.html`, `/foundations-project-management.html` | Add an H1. All three are `noindex` today | Dev |
+| 3 × H1 | Low | `/program-access/` | Payment page, `noindex` — cosmetic only | Dev |
+| Missing `og:image` | Low | 4 pages | Add the standard share image | Dev |
+| **4 pages carry `noindex`** | **Needs a decision** | `/ai-readiness.html`, `/foundations-business-analysis.html`, `/foundations-project-management.html`, `/program-access/` | `/program-access/` is correct — it is a payment page. **The other three need the lead to confirm they are meant to be invisible to search** | Lead |
+
+---
+
+## E. Analytics and measurement readiness
+
+| # | Item | Status | Evidence / note |
+|---|---|---|---|
+| E1 | GA4 installed, receiving `page_view`, no duplicate tagging | **Mostly done** | One GA4 ID, `G-KXCNZMML3L`, loaded centrally from `/tracking.js`. **No duplicate tagging** — exactly one ID site-wide. Also present: Meta Pixel `951051781163603`. LinkedIn Insight is scaffolded but its partner ID is blank, so it does not fire. **`tracking.js` is missing from 3 pages** (below). |
+| E2 | Referral reporting; identify traffic from AI platforms | **Not started** | No referral review has been done. |
+| E3 | Verify conversion events — enquiry, application start/submit | **Not started** | **There is no `gtag('event', …)` anywhere in the codebase.** The only events firing are GA4's automatic `page_view` and Meta's `PageView`. Application starts, application submissions, enquiry submissions and completed payments are all invisible in GA4 today. |
+| E4 | CRM source fields and UTM conventions with the lead | **Not started** | Requires the lead; no change should be made to CRM workflows without approval. |
+| E5 | Document attribution limitations | **Started here** | AI-assisted visits frequently arrive with no referrer and land in GA4 as **direct traffic**. Some platforms pass a referrer, some do not, and none of this is under our control. Any report to management must carry this caveat — the brief is explicit that no AI citation or ranking may be promised. |
+
+### E — open issues
+
+| Issue | Severity | Affected | Next action | Owner |
+|---|---|---|---|---|
+| **No conversion events at all** | **High** | site-wide | Define the event list with the lead, then implement: application start, application submit, access-fee payment success, enquiry submit | Dev + lead |
+| **Payment pages have no analytics** | **High** | `program-access/index.html`, `program-access/callback/index.html`, `payments/cancel/index.html` | Add `tracking.js`. The callback page is the point where a payment succeeds — the single most valuable event on the site is currently unmeasured | Dev |
+| Search Console ↔ GA4 evidence not gathered | High | — | Blocked on A1 access | Lead to grant |
+| LinkedIn Insight scaffolded, never enabled | Low | `tracking.js` | Supply the partner ID or delete the block | Lead |
+
+---
+
+## Acceptance criteria (brief §7)
+
+| Criterion | Met? |
+|---|---|
+| Technical audit delivered with evidence and prioritised fixes | **This document is v1** |
+| Sitemap and robots.txt checked, corrections documented or implemented | **Checked and documented; corrections not yet implemented** |
+| All priority URLs tested for accessibility, crawlability, indexability, canonical status | **Yes — 43 URLs** |
+| AI crawler access reviewed and documented without unsupported guarantees | **Technically reviewed; business decision outstanding (C2, C3)** |
+| Approved metadata, internal-linking and structured-data changes implemented and validated | **No — structured data not started** |
+| GA4 and agreed conversion events tested, attribution limitations documented | **No — conversion events do not exist** |
+| All unresolved issues have owner, priority, next action, estimated completion | **Yes — see tables above** |
+
+---
+
+## What to do first
+
+Ordered by value for the stated goal, not by effort.
+
+1. **Structured data** (D3). The assignment is about machine readability. This is the single largest gap and the thing most directly tied to AI search systems understanding what Brixgate sells.
+2. **Conversion events + analytics on the payment pages** (E2, E3). Without these there is no way to show management that any of this worked.
+3. **Regenerate the sitemap** (B2). 21 missing pages is the cheapest high-value fix on this list.
+4. **Search Console access** (A1). Four evidence items in the brief are blocked behind it, and only the lead can unblock it.
+5. **AI crawler policy decision** (C2, C3). Needs a conversation, not code — specifically whether model-training crawlers should keep the access that search crawlers have.
+
+---
+
+## Decisions needed from the project lead
+
+1. Are `/ai-readiness.html`, `/foundations-business-analysis.html` and `/foundations-project-management.html` meant to be `noindex`?
+2. Should `GPTBot` (model training) keep the same access as `OAI-SearchBot` (search citations)?
+3. `/scholarships/` is linked from FutureMakers but does not exist, and the backend for it is not built. Hide the link, or ship a holding page?
+4. Which conversions matter for reporting, and in what order?
+5. Search Console access — who grants it?
