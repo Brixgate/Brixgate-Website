@@ -78,16 +78,11 @@ main { flex:1; }
 .pa-h1 em { font-style:normal; color:var(--pa-red); }
 .pa-lead { margin-top:16px; font-size:1.02rem; line-height:1.7; color:var(--pa-body); max-width:46ch; }
 
-/* ---------- what this is, and is not ---------- */
-.pa-note {
-  margin-top:28px; border:1px solid var(--pa-line); border-left:3px solid var(--pa-red);
-  border-radius:var(--pa-r); background:var(--pa-surface); padding:22px 24px;
-}
-.pa-note h2 { font-size:.98rem; font-weight:700; color:var(--pa-ink); margin-bottom:10px; }
-.pa-note p { font-size:.92rem; line-height:1.72; color:var(--pa-body); }
-.pa-note p b { color:var(--pa-ink); }
-.pa-note p + p { margin-top:10px; }
-.pa-terms-text { font-size:.86rem; line-height:1.7; color:var(--pa-muted); padding-top:10px; border-top:1px solid var(--pa-line2); }
+/* Terms, when the admin has set some. The page used to carry a
+   "Read this before you pay" panel above the form as well; it was
+   removed \u2014 the same terms are on the card and in the consent
+   line the person ticks, and three statements of it read as a scold. */
+.pa-terms-text { margin-top:24px; font-size:.86rem; line-height:1.7; color:var(--pa-muted); max-width:46ch; }
 
 /* ---------- the form card ---------- */
 .pa-card {
@@ -499,23 +494,12 @@ body.pa .footer { margin-top:auto; }
             ? '<p class="pa-lead">Pay to secure your place. As soon as the payment clears you ' +
                 'will get the joining link on the next screen.</p>' +
 
-              '<div class="pa-note">' +
-                '<h2>Read this before you pay</h2>' +
-                '<p><b>This is the full price</b> \u2014 there is nothing further to pay.</p>' +
-                '<p>It is non-refundable.</p>' +
-                (PAGE.terms ? '<p class="pa-terms-text">' + esc(PAGE.terms) + '</p>' : '') +
-              '</div>'
+              (PAGE.terms ? '<p class="pa-terms-text">' + esc(PAGE.terms) + '</p>' : '')
 
             : '<p class="pa-lead">Pay the registration fee to put your name down for this programme. ' +
                 'Our team will then be in touch about dates, the full tuition and the next steps.</p>' +
 
-              '<div class="pa-note">' +
-                '<h2>Read this before you pay</h2>' +
-                '<p><b>This is a registration fee, not course payment.</b> It does not enrol you, ' +
-                  'it does not give you access to the course, and it is <b>not deducted from your tuition</b>.</p>' +
-                '<p>It is non-refundable.</p>' +
-                (PAGE.terms ? '<p class="pa-terms-text">' + esc(PAGE.terms) + '</p>' : '') +
-              '</div>') +
+              (PAGE.terms ? '<p class="pa-terms-text">' + esc(PAGE.terms) + '</p>' : '')) +
         '</div>' +
 
         '<aside>' + card(name) + '</aside>' +
@@ -530,7 +514,11 @@ body.pa .footer { margin-top:auto; }
              '<div class="pa-prog">' + esc(name) + '</div>' +
 
              '<div class="pa-amount" id="pa-amount"></div>' +
-             '<div class="pa-amount-sub">Registration fee &middot; non-refundable &middot; not part of tuition</div>' +
+             '<div class="pa-amount-sub">' +
+               (HAS_RESOURCE
+                 ? 'Full price &middot; non-refundable'
+                 : 'Registration fee &middot; non-refundable &middot; not part of tuition') +
+             '</div>' +
 
              (CURS.length > 1
                ? '<div class="pa-cur" id="pa-cur" role="group" aria-label="Currency">' +
