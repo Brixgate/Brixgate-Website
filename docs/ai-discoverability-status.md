@@ -61,10 +61,10 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | Broken link `/scholarships/` → 404 | Medium | `futuremakers/index.html:347` | The link ships ahead of its feature — `docs/SCHOLARSHIP-FLOW.md` records the concept as agreed with Operations but **nothing built on the backend yet**. Either hide the link until the page exists, or ship a holding page. `futuremakers/index.html:527` also prints a `brixgate.com/scholarships/...` example URL | Dev + lead |
 | No performance baseline | Medium | site-wide | Run Lighthouse on 5 priority templates, record CWV | Dev |
 | Bare nginx 404 page (162 bytes, unbranded) | Low | all 404s | Serve a branded 404 with navigation back into the site | Dev |
-| `/prompt-store/pack/` is a soft 404 | **High** | `prompt-store/pack/index.html` | Serves 200 and renders "We could not find that pack" with no `?pack=`. Excluded from the sitemap; it should also carry `noindex` unless the shell is given real content | Dev |
+| `/prompt-store/pack/` is a soft 404 | **Done 18 Dec** | `prompt-store/pack/index.html` | Excluded from the sitemap, and the not-found path now sets `noindex` itself. Set there rather than in the head because the real pack pages are this same file with `?pack=`, and a static `noindex` would have hidden them too | Dev |
 | Canonical points at a redirecting URL | Medium | `/aiquiz/` → `/aiquiz` (301), `/prompt-store/` → `/prompt-store` | Either make nginx serve the no-slash form directly, or move the canonicals onto the slashed form | Dev |
 | Redirect stubs use `meta refresh`, not 301 | Low | `ai-readiness.html`, `foundations-business-analysis.html`, `foundations-project-management.html` | A 301 passes signals more reliably. Works as-is, so this is hardening | Dev |
-| `<h1>AI in<br><span>…</span></h1>` | Low | 11 × `programme-*.html` | `innerText` is correct (`"AI in\nFinancial Modelling"`), so Googlebot is fine; only non-rendering extractors read `"AI inFinancial Modelling"` via `textContent`. Add a space before the `<br>` | Dev |
+| `<h1>AI in<br><span>…</span></h1>` | **Done 18 Dec** | 11 × `programme-*.html` | A space before the `<br>`. `textContent` now reads `"AI in Financial Modelling"`; `innerText` and the rendering are byte-identical, still two lines | Dev |
 
 ---
 
@@ -83,23 +83,20 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 
 | # | Item | Status | Evidence / note |
 |---|---|---|---|
-| D1 | Titles, meta descriptions, one H1, heading order, alt text, URLs | **Mostly done** | Titles: 43/43. Meta descriptions: 39/43. **Image alt text: 0 missing across all 43 pages.** `lang` attribute: 43/43. H1 problems on 5 pages (below). |
+| D1 | Titles, meta descriptions, one H1, heading order, alt text, URLs | **Done** | Titles: 43/43. Meta descriptions: 39/43 (the 4 without are `noindex`). **Image alt text: 0 missing across all 43 pages.** `lang`: 43/43. **Correction:** the first draft reported H1 faults on 5 pages. It was measuring raw HTML with a regex, which counted `<h1>` written inside JavaScript strings and CSS comments. Re-measured in the rendered DOM, **every page has exactly one H1.** No fault existed. |
 | D2 | Internal links between programme / service / About / contact | **Partial** | 35 internal link targets crawled, 1 broken. No deliberate internal-linking review has been done against the brief's intent. |
-| D3 | Audit existing schema; implement accurate supported types | **Not started** | **0 of 43 pages carry any JSON-LD.** No `Organization`, no `Course`, no `FAQPage`, no `Article`. |
-| D4 | Validate structured data, resolve errors | **Blocked** | Nothing to validate until D3 exists. |
+| D3 | Audit existing schema; implement accurate supported types | **Started 18 Dec** | `EducationalOrganization` now on the homepage: legal name, registration number, address, phone, email and social profiles, every one of them taken from text visible in the page footer. No price, rating, review or founding date — none of those appear on the page. `Course` on the programme pages is still outstanding, with a constraint (below). |
+| D4 | Validate structured data, resolve errors | **Ready** | The homepage block parses and carries no unsupported claims. Needs a run through Google's Rich Results Test, which wants the page publicly reachable — do it once this deploy lands. |
 | D5 | Name, description, contact details consistent across pages | **Not verified** | Not yet checked systematically. |
 
 ### D — open issues
 
 | Issue | Severity | Affected | Next action | Owner |
 |---|---|---|---|---|
-| **No structured data anywhere** | **High** | all 43 pages | `Organization` on the homepage; `Course` on the 10 `programme-*` and 9 `foundations-*` pages — **only where visible page content supports every field**. The brief forbids adding ratings, prices or credentials not visible on the page | Dev, content from lead |
-| Missing canonical | Medium | `/foundations-software-engineering.html` (indexable), `/program-access/` (noindex, so low) | Add canonical to the foundations page | Dev |
+| ~~No structured data anywhere~~ `Organization` done, `Course` outstanding | **High** | 10 `programme-*` and 9 `foundations-*` pages | **Constraint found:** programme pages carry no price and no cohort dates in their HTML — both are fetched from the API at runtime. Honest `Course` markup can therefore carry `name`, `description` and `provider` but not `offers` or `hasCourseInstance`. That is valid and accurate but may fall short of Google's Course rich result until pricing renders server-side. A decision for the lead, not something to fudge | Dev + lead |
+| Missing canonical | **Done 18 Dec** | `/foundations-software-engineering.html` | Canonical and `og:image` both added. `/program-access/` is `noindex` and intentionally bare | Dev |
 | Missing meta description | Medium | `/ai-readiness.html`, `/foundations-business-analysis.html`, `/foundations-project-management.html`, `/program-access/` | All four are `noindex`, so impact is limited — but confirm the `noindex` is intended first | Dev + lead |
-| 2 × H1 | Medium | `/organisations.html` | Demote one to H2 | Dev |
-| 0 × H1 | Medium | `/ai-readiness.html`, `/foundations-business-analysis.html`, `/foundations-project-management.html` | Add an H1. All three are `noindex` today | Dev |
-| 3 × H1 | Low | `/program-access/` | Payment page, `noindex` — cosmetic only | Dev |
-| Missing `og:image` | Low | 4 pages | Add the standard share image | Dev |
+| Missing `og:image` | **Done 18 Dec** | 1 of 4 | Added to `foundations-software-engineering.html`. The other three are `noindex` redirect stubs and a private payment page — a share card would be meaningless on all of them | Dev |
 | 4 pages carry `noindex` | **Not an issue — correction** | `/ai-readiness.html`, `/foundations-business-analysis.html`, `/foundations-project-management.html`, `/program-access/` | All four are deliberate. The first three are `meta refresh` stubs pointing at `/aiquiz` and `/foundations-bapm.html`; `/program-access/` is a payment page. The first draft of this document asked the lead to confirm these. It should not have — `tools/gen-sitemap.py` already documented them | — |
 
 ---
@@ -143,11 +140,29 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 
 Ordered by value for the stated goal, not by effort.
 
-1. **Structured data** (D3). The assignment is about machine readability. This is the single largest gap and the thing most directly tied to AI search systems understanding what Brixgate sells.
+1. **`Course` structured data** (D3). `Organization` is live on the homepage; the programme pages are the remaining half, and the one that tells an AI search system what Brixgate actually sells. Blocked only on the lead deciding whether to expose price and dates server-side (see D).
 2. **Conversion events** (E2, E3). Analytics now reaches the payment pages; what is still missing is any `gtag('event')` at all, so no conversion can be reported. Without these there is no way to show management that any of this worked.
 3. ~~Regenerate the sitemap~~ — **done 18 Dec.** 7 pages added, and it is generated in CI now so it cannot drift again.
 4. **Search Console access** (A1). Four evidence items in the brief are blocked behind it, and only the lead can unblock it.
 5. **AI crawler policy decision** (C2, C3). Needs a conversation, not code — specifically whether model-training crawlers should keep the access that search crawlers have.
+
+---
+
+## What Search Console is needed for
+
+Five things in the brief cannot be evidenced without it, and all five are a
+few clicks rather than a project:
+
+| Needed | Where in Search Console | Answers |
+|---|---|---|
+| Property type — domain, or URL-prefix | Settings → the property name | Whether `www` and `http` variants are already covered, which decides how urgent the `www` 301 is |
+| Submit `https://brixgate.com/sitemap.xml` | Sitemaps | B2. Do this **after** the current deploy lands, so the 29-URL version is what gets read |
+| "Why pages aren't indexed" table | Indexing → Pages | B3 and B4, with Google's own reasons rather than my inference |
+| URL Inspection on 4 pages: `/`, `/programme-finance.html`, `/community/`, `/aimasterclass/` | top search bar | B3. The last two have never been in a sitemap before |
+| Core Web Vitals | Experience → Core Web Vitals | **B6 — the performance baseline I listed as never measured.** Google already has this from real visitors; it is better than a synthetic Lighthouse run |
+| Manual actions and Security issues | Security & Manual Actions | Confirms nothing is actively suppressing the site |
+
+Screenshots or CSV exports of those panels are enough.
 
 ---
 

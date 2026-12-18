@@ -157,6 +157,10 @@
 
   function notFound() {
     document.body.classList.remove('ps-pdp');
+    /* This path answers 200 with an error, which is a soft 404. A static
+       noindex in the head would also hide every real pack page, since
+       they are this same file with ?pack=, so it is set only here. */
+    noindex();
     main.innerHTML =
       '<div class="ps-state"><div class="ps-state-card">' +
         '<div class="ps-state-ico ps-err">!</div>' +
@@ -466,6 +470,12 @@
     var el = document.querySelector('meta[property="' + prop + '"]');
     if (el) el.setAttribute('content', content);
   }
+  function noindex() {
+    var el = document.querySelector('meta[name="robots"]');
+    if (!el) { el = document.createElement('meta'); el.name = 'robots'; document.head.appendChild(el); }
+    el.content = 'noindex, follow';
+  }
+
   function canonical(href) {
     var el = document.querySelector('link[rel="canonical"]');
     if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el); }
