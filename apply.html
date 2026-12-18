@@ -1737,6 +1737,24 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
           <p class="form-subtitle">Takes under 2 minutes. No CV needed.</p>
 
           <form id="apply-form" novalidate>
+          <script>
+            /* Fires once, on the first real interaction with the form.
+               Deliberately not on page load: page_view already counts
+               arrivals, and starting every visitor would make the
+               start-to-submit rate meaningless. */
+            (function () {
+              var fired = false;
+              document.addEventListener('DOMContentLoaded', function () {
+                var f = document.getElementById('apply-form');
+                if (!f) return;
+                f.addEventListener('input', function () {
+                  if (fired) return;
+                  fired = true;
+                  if (window.bxTrack) bxTrack('application_start');
+                }, { once: false });
+              });
+            }());
+          </script>
 
             <!-- ── Enrollment type — first choice in the form ── -->
             <div class="ap-fieldset">
@@ -3816,6 +3834,13 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
           setSubmitState(submitBtn, false, 'Continue to Enroll');
           renderPaymentOptions();
           showPanel('review');
+          /* The applicant record exists and the person is on review. This
+             is the application, not the payment. The id, never the
+             applicant's name or email - GA4's terms forbid those and
+             counting a conversion does not need them. */
+          if (window.bxTrack) bxTrack('application_submit', {
+            programme_id: (_session && _session.programId) || undefined
+          }, 'Lead');
         }
 
         /* If coupon already applied, or no code typed — go straight through */
@@ -3949,6 +3974,15 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
         }
 
         if (!authorizationUrl) throw new Error('Payment URL missing. Please try again.');
+
+        /* Last thing this page can report: after the redirect it is gone.
+           The purchase itself is reported by the callback page, which is
+           the only place a payment is confirmed rather than attempted. */
+        var _bd = getPlanBreakdown(isTeamPay ? 'TEAM' : 'INDIVIDUAL', cur);
+        if (window.bxTrack) bxTrack('begin_checkout', {
+          value:    (_bd && typeof _bd.final_price === 'number') ? _bd.final_price : undefined,
+          currency: initiatePayload.currency || undefined
+        }, 'InitiateCheckout');
 
         /* Full redirect to Paystack hosted checkout */
         window.location.href = authorizationUrl;

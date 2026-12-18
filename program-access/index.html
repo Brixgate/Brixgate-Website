@@ -748,6 +748,10 @@ body.pa .footer { margin-top:auto; }
           else sessionStorage.removeItem('bx_access_fee_label');
           sessionStorage.setItem('bx_access_fee_expects_resource', HAS_RESOURCE ? '1' : '0');
         } catch (err) {}
+        /* Pixels are suppressed on this page (the access key is in the
+           URL), so this reaches GA4 only. The purchase itself is
+           reported by the callback, which does carry the pixel. */
+        if (window.bxTrack) bxTrack('access_fee_register', { currency: cur || undefined });
         window.location.assign(co.authorization_url);
       })
       .catch(function () {

@@ -1673,6 +1673,9 @@ html.og-anim .og-fade{ opacity:0; }
         if (!data.success) throw new Error(data.message || 'Submission failed. Please try again.');
         document.getElementById('demo-form').style.display = 'none';
         document.getElementById('demo-success').style.display = 'flex';
+        /* The demo request reached the API and the person is on the
+           success panel. No fields from the form travel with it. */
+        if (window.bxTrack) bxTrack('enquiry_submit', { form: 'request_a_demo' }, 'Lead');
       })
       .catch(function(err) {
         btn.disabled = false;

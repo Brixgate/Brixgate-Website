@@ -318,7 +318,20 @@ body.pa .footer { margin-top:auto; }
            below still needs it, and so does a reload if the claim has
            to be retried. CANCELLED keeps forgetting it: nothing more
            will ever be done with that one. */
-        if (st === 'SUCCESS' && d.access_granted === true) { return received(p); }
+        if (st === 'SUCCESS' && d.access_granted === true) {
+          /* The only point on the site where a payment is confirmed
+             rather than attempted. The amount is read from the payment
+             the API verified, never a figure written in here, so it stays
+             true when pricing changes. transaction_id is the payment
+             reference: an order id, and what Meta and GA4 need to avoid
+             double-counting a reload. */
+          if (window.bxTrack) bxTrack('access_fee_payment_success', {
+            transaction_id: p.brixgate_reference || undefined,
+            value:    (typeof p.payable_amount === 'number') ? p.payable_amount : undefined,
+            currency: p.payable_currency || undefined
+          }, 'Purchase');
+          return received(p);
+        }
         if (st === 'CANCELLED')                            { forget(); return cancelled(p); }
 
         return again(attempt, p);

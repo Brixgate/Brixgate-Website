@@ -114,6 +114,49 @@ if (LINKEDIN_PARTNER_ID && !window.BX_TRACK_NO_PIXEL) {
 }
 
 
+/* ─── 4. CONVERSION EVENTS ──────────────────────────────────────────────────
+
+   Until 18 Dec 2026 the site reported page views and nothing else. An
+   application, an enquiry and a completed payment were all invisible,
+   which made it impossible to show that any marketing worked.
+
+   One helper so events are written the same way everywhere, and so a
+   page that suppresses the pixels does not throw when it fires one.
+
+     bxTrack('application_submit', { programme: 'Data Analytics' })
+     bxTrack('purchase', { value: 10000, currency: 'NGN' }, 'Purchase')
+
+   `meta` is the Meta standard-event name, when one genuinely matches.
+   Leave it out and only GA4 is told.
+
+   Two rules about what goes in `params`, both of which matter:
+
+     Never a name, an email, a phone number or an access key. GA4's
+     terms prohibit it and it is not needed to count a conversion.
+
+     Amounts are the real charged amount and currency, read from the
+     payment, never a figure typed in here. A hardcoded value silently
+     becomes a lie the first time pricing changes.
+   ───────────────────────────────────────────────────────────────────── */
+
+window.bxTrack = function (name, params, meta) {
+  params = params || {};
+  try {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+  } catch (e) {}
+  try {
+    /* fbq is absent wherever BX_TRACK_NO_PIXEL is set, which is the
+       point - the call still has to be harmless there. */
+    if (meta && typeof window.fbq === 'function') {
+      var mp = {};
+      if (params.value != null)    mp.value    = params.value;
+      if (params.currency != null) mp.currency = params.currency;
+      window.fbq('track', meta, mp);
+    }
+  } catch (e) {}
+};
+
+
 /* ─── 4. ZOHO THRIVE (affiliate / loyalty) ──────────────────────────────────
    Thrive attributes a referral to an affiliate, so what it records decides
    who gets paid. That shapes two decisions here.

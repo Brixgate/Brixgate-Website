@@ -760,6 +760,7 @@
       }
 
       AF.remember(co.reference, PAGE);
+      if (window.bxTrack) bxTrack('access_fee_register', {}, 'InitiateCheckout');
       window.location.assign(co.authorization_url);
     }).catch(function () {
       btn.disabled = false;
