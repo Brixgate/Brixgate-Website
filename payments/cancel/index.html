@@ -8,6 +8,11 @@
   <link rel="icon" type="image/png" href="/assets/faviii.png" />
   <link rel="stylesheet" href="/styles.css" />
 
+  <!-- Paystack may append a transaction reference even though this page
+       does not read one. Kept out of GA4's URL on the same principle. -->
+  <script>window.BX_TRACK_STRIP_QUERY = true;</script>
+  <script src="/tracking.js"></script>
+
 <style>
 /* ============================================================
    CHECKOUT CANCELLED

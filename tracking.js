@@ -6,7 +6,32 @@
  * set the ID constant at the top. No need to touch individual HTML pages.
  *
  * Loaded from: <script src="/tracking.js"></script> in every page <head>.
+ *
+ * ── Two opt-outs, for pages whose URL is not safe to hand to a vendor ──
+ *
+ * Some pages carry a secret in the query string. /program-access/ is
+ * reached with ?key=<access key>, and its <head> sets referrer
+ * no-referrer precisely so that key does not leak to anything the page
+ * loads. GA4 reports document.location as page_location by default,
+ * which would hand that key straight to Google and quietly undo it.
+ *
+ *   window.BX_TRACK_STRIP_QUERY = true
+ *     GA4 reports origin + pathname only. No query, no hash. Set this on
+ *     any page whose URL carries a key, a payment reference or anything
+ *     else that identifies a person or authorises an action.
+ *
+ *   window.BX_TRACK_NO_PIXEL = true
+ *     Skips Meta and LinkedIn entirely. They read document.location
+ *     themselves and offer no supported way to override it, so a page
+ *     with a secret in its URL cannot safely run them at all.
+ *
+ * Both must be set BEFORE this file loads, in an inline script above it.
  */
+
+/* Resolved once, before anything reads it. */
+var BX_PAGE_LOCATION = window.BX_TRACK_STRIP_QUERY
+  ? (location.origin + location.pathname)
+  : location.href;
 
 /* ─── 1. GOOGLE ANALYTICS 4 ─────────────────────────────────────────────── */
 var GA_ID = 'G-KXCNZMML3L';
@@ -22,11 +47,23 @@ window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 window.gtag = gtag;
 gtag('js', new Date());
-gtag('config', GA_ID);
+
+/* page_location is set explicitly rather than left to GA4's default of
+   document.location, so BX_TRACK_STRIP_QUERY actually takes effect.
+   page_referrer gets the same treatment: on a page reached from another
+   page of ours that also carried a key, the referrer would leak it. */
+gtag('config', GA_ID, {
+  page_location: BX_PAGE_LOCATION,
+  page_referrer: window.BX_TRACK_STRIP_QUERY ? undefined : document.referrer
+});
 
 
 /* ─── 2. META PIXEL ─────────────────────────────────────────────────────── */
 var META_PIXEL_ID = '951051781163603';
+
+if (window.BX_TRACK_NO_PIXEL) META_PIXEL_ID = '';
+
+if (META_PIXEL_ID) {
 
 !function(f,b,e,v,n,t,s) {
   if(f.fbq) return; n=f.fbq=function() { n.callMethod ?
@@ -51,11 +88,13 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
+}
+
 /* ─── 3. LINKEDIN INSIGHT TAG ───────────────────────────────────────────── */
 /* Paste your LinkedIn Partner ID here (numeric) */
 var LINKEDIN_PARTNER_ID = ''; /* ← add ID when received */
 
-if (LINKEDIN_PARTNER_ID) {
+if (LINKEDIN_PARTNER_ID && !window.BX_TRACK_NO_PIXEL) {
   window._linkedin_partner_id = LINKEDIN_PARTNER_ID;
   window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
   window._linkedin_data_partner_ids.push(LINKEDIN_PARTNER_ID);

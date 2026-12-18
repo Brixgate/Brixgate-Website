@@ -29,6 +29,21 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          # The generator reads each file's last commit date for <lastmod>,
+          # and a shallow clone would give every page the same one.
+          fetch-depth: 0
+
+      # sitemap.xml was hand-written until 18 Dec 2026, by which point it
+      # listed 22 URLs against 43 live pages and every lastmod was nine
+      # weeks old. Generating it here means production cannot drift again
+      # regardless of whether anyone remembered to update it. The committed
+      # copy stays as the reviewable baseline; this is what actually ships.
+      - name: Generate sitemap.xml
+        run: |
+          python3 tools/gen-sitemap.py
+          echo "--- shipping ---"
+          grep -c '<loc>' sitemap.xml
 
       # Production must talk to the production API. Every page ships with
       # the dev host hardcoded so local work needs no setup, and this is

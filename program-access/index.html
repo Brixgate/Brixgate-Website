@@ -13,6 +13,16 @@
   <link rel="icon" type="image/png" href="/assets/faviii.png" />
   <link rel="stylesheet" href="/styles.css" />
 
+  <!-- Analytics, with the same care as the no-referrer above. The access
+       key lives in this page's query string, so GA4 is given a URL with
+       the query stripped and the pixels - which read location themselves
+       and cannot be overridden - are not loaded here at all. -->
+  <script>
+    window.BX_TRACK_STRIP_QUERY = true;
+    window.BX_TRACK_NO_PIXEL    = true;
+  </script>
+  <script src="/tracking.js"></script>
+
 <style>
 /* ============================================================
    PROGRAM ACCESS  ·  the paid registration page
@@ -148,8 +158,14 @@ main { flex:1; }
 .pa-err { display:none; color:#FF8FA3; font-size:.76rem; font-weight:600; margin-top:5px; }
 .pa-err.on { display:block; }
 
-.pa-agree { display:flex; gap:10px; align-items:flex-start; margin:20px 0 6px; font-size:.84rem; color:var(--pa-body); line-height:1.6; }
-.pa-agree input { margin-top:3px; flex:none; accent-color:var(--pa-red); }
+/* Scoped past `.pa-card label` above, which is (0,1,1) and was winning:
+   display:block beat display:flex and the gap never applied, so the box
+   sat flush against the words. This is the consent the person actually
+   ticks before paying - it is the disclosure now, so it gets a real
+   target: 18px box plus padding clears the 24px minimum. */
+.pa-card label.pa-agree { display:flex; gap:10px; align-items:flex-start; margin:20px 0 6px;
+  padding:3px 0; cursor:pointer; font-size:.84rem; color:var(--pa-body); line-height:1.6; font-weight:400; }
+.pa-card label.pa-agree input { width:18px; height:18px; margin:1px 0 0; flex:none; accent-color:var(--pa-red); }
 
 .pa-btn {
   width:100%; margin-top:18px; padding:15px 20px; border:0; border-radius:999px;

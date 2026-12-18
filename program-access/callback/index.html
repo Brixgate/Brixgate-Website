@@ -8,6 +8,12 @@
   <link rel="icon" type="image/png" href="/assets/faviii.png" />
   <link rel="stylesheet" href="/styles.css" />
 
+  <!-- The payment reference arrives in the query string. It is an order
+       identifier rather than a credential, so the pixels run, but it is
+       kept out of the URL GA4 records. -->
+  <script>window.BX_TRACK_STRIP_QUERY = true;</script>
+  <script src="/tracking.js"></script>
+
 <style>
 /* ============================================================
    ACCESS FEE CALLBACK

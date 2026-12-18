@@ -19,6 +19,14 @@ Three things in the brief have **not been started at all**, and two of them are 
 
 So: the *fixes* are mostly done; the *measurement and machine-readable layer* is mostly not.
 
+> **Revision, 18 December.** This document was corrected after its first
+> draft. It claimed 21 pages were missing from the sitemap and asked the
+> lead to confirm four `noindex` pages. Both were wrong:
+> `tools/gen-sitemap.py` already excluded 10 unlaunched programme pages and
+> 4 redirect stubs on purpose, and I had counted those deliberate
+> exclusions as omissions. The real gap was 7 pages. Rows affected are
+> marked below.
+
 ---
 
 ## A. Access and technical inventory
@@ -37,7 +45,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | # | Item | Status | Evidence / note |
 |---|---|---|---|
 | B1 | Inspect `robots.txt` | **Done** | Present, 200. `User-agent: *` / `Allow: /`. Disallows `/apply.html`, `/callback.html`, `/payments/`, and four certificate pages — correct, those carry payment references and certificate numbers in the URL. Sitemap declared. |
-| B2 | Locate and validate XML sitemap | **Partial** | Present, 200, valid XML, 22 URLs, declared in `robots.txt`. **But 21 live indexable pages are missing from it**, and **every `lastmod` reads `2026-10-11`** — nine weeks stale. Submission to Search Console unverified. |
+| B2 | Locate and validate XML sitemap | **Fixed 18 Dec** | Was 22 URLs with every `lastmod` reading `2026-10-11`. Now generated at deploy time: 29 URLs, real dates. **Correction to the first draft of this document:** I reported 21 missing pages. The true number was **7**. `tools/gen-sitemap.py` deliberately excludes 10 unlaunched programme pages and 4 redirect stubs, which I had counted as omissions. Submission to Search Console still unverified. |
 | B3 | Search Console URL Inspection on priority URLs | **Not started** | Blocked on A1. |
 | B4 | Status codes, redirect chains, 404/soft-404, canonicals, noindex, duplicates | **Done** | 43/43 → 200. `http` → `https` 301, clean, no chains. 404s are genuine 404s, not soft. Canonical present on 41/43. 4 pages carry `noindex` (see D). |
 | B5 | Content present in rendered page, no login/interaction barrier | **Done** | Homepage carries 16,210 characters of body text in the raw HTML before any JavaScript runs. Content is not JS-gated — this matters because several AI crawlers do not execute JS. |
@@ -47,12 +55,16 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 
 | Issue | Severity | Affected | Next action | Owner |
 |---|---|---|---|---|
-| 21 live pages absent from `sitemap.xml` | **High** | `/aimasterclass/`, `/community/`, `/prompt-store/`, `/futuremakers/`, 10 × `programme-*.html`, 4 × `foundations-*.html`, `/ai-readiness.html`, `/program-access/` | Regenerate the sitemap from the live page list; exclude the `noindex` ones | Dev |
-| `lastmod` stale on all 22 entries | Medium | whole sitemap | Generate `lastmod` from git commit date at deploy time | Dev |
+| ~~21~~ **7** live pages absent from `sitemap.xml` | ~~High~~ **Done** | `/aimasterclass/`, `/community/`, `/prompt-store/`, `/futuremakers/` (invisible to a `*.html` glob) and `foundations-backend/frontend/fullstack.html` (added 3 Dec, generator never re-run) | Generator now discovers directory pages and runs in CI before rsync | Dev |
+| `lastmod` stale on all 22 entries | **Done** | whole sitemap | Workflow checks out with `fetch-depth: 0` and stamps each entry from its file's last commit | Dev |
 | `www` host serves 200 instead of redirecting | Medium | `https://www.brixgate.com/*` | Add a 301 `www` → apex in the nginx server block. Canonicals already mitigate, so this is hardening, not a bug | Dev |
 | Broken link `/scholarships/` → 404 | Medium | `futuremakers/index.html:347` | The link ships ahead of its feature — `docs/SCHOLARSHIP-FLOW.md` records the concept as agreed with Operations but **nothing built on the backend yet**. Either hide the link until the page exists, or ship a holding page. `futuremakers/index.html:527` also prints a `brixgate.com/scholarships/...` example URL | Dev + lead |
 | No performance baseline | Medium | site-wide | Run Lighthouse on 5 priority templates, record CWV | Dev |
 | Bare nginx 404 page (162 bytes, unbranded) | Low | all 404s | Serve a branded 404 with navigation back into the site | Dev |
+| `/prompt-store/pack/` is a soft 404 | **High** | `prompt-store/pack/index.html` | Serves 200 and renders "We could not find that pack" with no `?pack=`. Excluded from the sitemap; it should also carry `noindex` unless the shell is given real content | Dev |
+| Canonical points at a redirecting URL | Medium | `/aiquiz/` → `/aiquiz` (301), `/prompt-store/` → `/prompt-store` | Either make nginx serve the no-slash form directly, or move the canonicals onto the slashed form | Dev |
+| Redirect stubs use `meta refresh`, not 301 | Low | `ai-readiness.html`, `foundations-business-analysis.html`, `foundations-project-management.html` | A 301 passes signals more reliably. Works as-is, so this is hardening | Dev |
+| `<h1>AI in<br><span>…</span></h1>` | Low | 11 × `programme-*.html` | `innerText` is correct (`"AI in\nFinancial Modelling"`), so Googlebot is fine; only non-rendering extractors read `"AI inFinancial Modelling"` via `textContent`. Add a space before the `<br>` | Dev |
 
 ---
 
@@ -88,7 +100,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | 0 × H1 | Medium | `/ai-readiness.html`, `/foundations-business-analysis.html`, `/foundations-project-management.html` | Add an H1. All three are `noindex` today | Dev |
 | 3 × H1 | Low | `/program-access/` | Payment page, `noindex` — cosmetic only | Dev |
 | Missing `og:image` | Low | 4 pages | Add the standard share image | Dev |
-| **4 pages carry `noindex`** | **Needs a decision** | `/ai-readiness.html`, `/foundations-business-analysis.html`, `/foundations-project-management.html`, `/program-access/` | `/program-access/` is correct — it is a payment page. **The other three need the lead to confirm they are meant to be invisible to search** | Lead |
+| 4 pages carry `noindex` | **Not an issue — correction** | `/ai-readiness.html`, `/foundations-business-analysis.html`, `/foundations-project-management.html`, `/program-access/` | All four are deliberate. The first three are `meta refresh` stubs pointing at `/aiquiz` and `/foundations-bapm.html`; `/program-access/` is a payment page. The first draft of this document asked the lead to confirm these. It should not have — `tools/gen-sitemap.py` already documented them | — |
 
 ---
 
@@ -96,7 +108,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 
 | # | Item | Status | Evidence / note |
 |---|---|---|---|
-| E1 | GA4 installed, receiving `page_view`, no duplicate tagging | **Mostly done** | One GA4 ID, `G-KXCNZMML3L`, loaded centrally from `/tracking.js`. **No duplicate tagging** — exactly one ID site-wide. Also present: Meta Pixel `951051781163603`. LinkedIn Insight is scaffolded but its partner ID is blank, so it does not fire. **`tracking.js` is missing from 3 pages** (below). |
+| E1 | GA4 installed, receiving `page_view`, no duplicate tagging | **Done 18 Dec** | One GA4 ID, `G-KXCNZMML3L`, loaded centrally from `/tracking.js`. **No duplicate tagging** — exactly one ID site-wide. Also present: Meta Pixel `951051781163603`. LinkedIn Insight is scaffolded but its partner ID is blank, so it does not fire. `tracking.js` now loads on **56/56 pages**. |
 | E2 | Referral reporting; identify traffic from AI platforms | **Not started** | No referral review has been done. |
 | E3 | Verify conversion events — enquiry, application start/submit | **Not started** | **There is no `gtag('event', …)` anywhere in the codebase.** The only events firing are GA4's automatic `page_view` and Meta's `PageView`. Application starts, application submissions, enquiry submissions and completed payments are all invisible in GA4 today. |
 | E4 | CRM source fields and UTM conventions with the lead | **Not started** | Requires the lead; no change should be made to CRM workflows without approval. |
@@ -107,7 +119,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | Issue | Severity | Affected | Next action | Owner |
 |---|---|---|---|---|
 | **No conversion events at all** | **High** | site-wide | Define the event list with the lead, then implement: application start, application submit, access-fee payment success, enquiry submit | Dev + lead |
-| **Payment pages have no analytics** | **High** | `program-access/index.html`, `program-access/callback/index.html`, `payments/cancel/index.html` | Add `tracking.js`. The callback page is the point where a payment succeeds — the single most valuable event on the site is currently unmeasured | Dev |
+| **Payment pages have no analytics** | **Done 18 Dec** | `program-access/index.html`, `program-access/callback/index.html`, `payments/cancel/index.html` | Added, but not naively. `/program-access/` carries the access key in its query string and sets `referrer: no-referrer` precisely to stop it leaking; GA4 reports `document.location` by default, which would have handed that key to Google. `tracking.js` gained two opt-outs: `BX_TRACK_STRIP_QUERY` (GA4 sees origin + pathname only) and `BX_TRACK_NO_PIXEL` (Meta and LinkedIn read `location` themselves and cannot be overridden, so they do not load there at all). Verified: `page_location` reads `/program-access/` while the real URL carries the key | Dev |
 | Search Console ↔ GA4 evidence not gathered | High | — | Blocked on A1 access | Lead to grant |
 | LinkedIn Insight scaffolded, never enabled | Low | `tracking.js` | Supply the partner ID or delete the block | Lead |
 
@@ -132,8 +144,8 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 Ordered by value for the stated goal, not by effort.
 
 1. **Structured data** (D3). The assignment is about machine readability. This is the single largest gap and the thing most directly tied to AI search systems understanding what Brixgate sells.
-2. **Conversion events + analytics on the payment pages** (E2, E3). Without these there is no way to show management that any of this worked.
-3. **Regenerate the sitemap** (B2). 21 missing pages is the cheapest high-value fix on this list.
+2. **Conversion events** (E2, E3). Analytics now reaches the payment pages; what is still missing is any `gtag('event')` at all, so no conversion can be reported. Without these there is no way to show management that any of this worked.
+3. ~~Regenerate the sitemap~~ — **done 18 Dec.** 7 pages added, and it is generated in CI now so it cannot drift again.
 4. **Search Console access** (A1). Four evidence items in the brief are blocked behind it, and only the lead can unblock it.
 5. **AI crawler policy decision** (C2, C3). Needs a conversation, not code — specifically whether model-training crawlers should keep the access that search crawlers have.
 
@@ -141,7 +153,7 @@ Ordered by value for the stated goal, not by effort.
 
 ## Decisions needed from the project lead
 
-1. Are `/ai-readiness.html`, `/foundations-business-analysis.html` and `/foundations-project-management.html` meant to be `noindex`?
+1. `tools/gen-sitemap.py` excludes 10 `programme-*.html` pages as *"placeholder programme pages with no backend record behind them"*. They all carry Apply buttons, so the markup alone looks launched. Are any of them live now and due to be advertised?
 2. Should `GPTBot` (model training) keep the same access as `OAI-SearchBot` (search citations)?
 3. `/scholarships/` is linked from FutureMakers but does not exist, and the backend for it is not built. Hide the link, or ship a holding page?
 4. Which conversions matter for reporting, and in what order?
