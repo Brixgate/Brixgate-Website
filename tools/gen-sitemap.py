@@ -49,8 +49,17 @@ SKIP = {
 # markup alone. Do not add them back on that evidence - the question is
 # whether a cohort exists behind them, which only the backend knows.
 # Confirm with the project lead before changing this list.
+# programme-data.html was in this set until 18 Dec 2026. Removed on
+# evidence, not on appearance: its Apply buttons carry
+# ?program_id=35, id 35 is "AI in Data" and PUBLISHED in the
+# production backend, and the page is linked from index.html,
+# programme.html and professionals.html. A live programme that the
+# homepage links to does not belong in a list of pages kept out of
+# the sitemap. The other nine carry no program_id at all - their
+# Apply buttons bind to nothing - and nothing on the site links to
+# them, which is exactly why they stay here.
 PLACEHOLDER = {
-    'programme-data.html', 'programme-devops.html', 'programme-education.html',
+    'programme-devops.html', 'programme-education.html',
     'programme-healthcare.html', 'programme-hr.html', 'programme-legal.html',
     'programme-manufacturing.html', 'programme-operations.html',
     'programme-pm.html', 'programme-product.html',

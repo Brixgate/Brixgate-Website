@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://brixgate.com/aimasterclass/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://brixgate.com/organisations.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -107,7 +107,7 @@
   </url>
   <url>
     <loc>https://brixgate.com/foundations-software-engineering.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -117,22 +117,27 @@
   </url>
   <url>
     <loc>https://brixgate.com/programme-cybersecurity.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://brixgate.com/programme-data.html</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://brixgate.com/programme-engineering.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://brixgate.com/programme-finance.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://brixgate.com/programme-marketing.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
   </url>
   <url>

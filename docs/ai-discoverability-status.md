@@ -148,6 +148,59 @@ Ordered by value for the stated goal, not by effort.
 
 ---
 
+## What Search Console showed (18 Dec, after access)
+
+The property is a **domain property**, so `www` and `http` variants are
+already covered. That settles one open item: the `www` -> apex 301 is
+housekeeping, not an indexing problem, and the "Alternate page with
+proper canonical" bucket below is the canonicals doing their job.
+
+**A correction worth stating plainly.** The figure 45 is not pages
+blocked by robots.txt. It is the total of all nine not-indexed reasons.
+robots.txt accounts for exactly 7 - and robots.txt contains exactly 7
+`Disallow` lines, every one deliberate (application flows, payment
+pages, certificate documents). Nothing there needs fixing.
+
+| Reason | Pages | Verdict |
+|---|---|---|
+| Blocked by robots.txt | 7 | **Correct.** Matches the 7 `Disallow` lines exactly |
+| Alternate page with proper canonical | 7 | **Correct.** Canonicals resolving `www`/variant duplicates |
+| Page with redirect | 5 | **Expected.** The `meta refresh` stubs |
+| Excluded by 'noindex' | 1 | **Correct.** The private payment page |
+| Duplicate without user-selected canonical | 1 | `/prompt-store/pack/` - its canonical is set by JavaScript only |
+| Discovered - currently not indexed | 18 | **The real finding.** See below |
+| Crawled - currently not indexed | 6 | Same cause |
+| Not found (404) / 401 | 0 | Clean |
+
+### What the 24 unindexed pages actually were
+
+Checking each `programme-*` page's Apply button against the production
+programmes API, rather than against how finished the page looks:
+
+- **`programme-data.html` was being hidden from Google by mistake.** Its
+  Apply buttons carry `?program_id=35`; id 35 is "AI in Data" and is
+  PUBLISHED in production; and the page is linked from the homepage,
+  `programme.html` and `professionals.html`. It was nonetheless in the
+  sitemap generator's exclusion list. **Released - the sitemap is now 30
+  URLs.** This is a live, applyable programme that search engines were
+  never told about.
+
+- **Nine pages carry no `program_id` at all.** Their Apply buttons bind
+  to nothing, no programme exists behind them in the backend, and
+  nothing on the site links to them. They answer 200 and read as
+  finished programmes, around 2,000 words each with Apply buttons, which
+  is why Google found them and then declined to index them. They are now
+  `noindex, follow`. Advertising a programme nobody can apply to is the
+  one thing the brief rules out. Each page still renders normally for
+  anyone holding a direct link, and launching one is four steps written
+  into the file itself.
+
+So the 24 were not a quality problem to be fixed with better content.
+One was a live page wrongly suppressed, and most of the rest were pages
+that should never have been candidates.
+
+---
+
 ## What Search Console is needed for
 
 Five things in the brief cannot be evidenced without it, and all five are a
