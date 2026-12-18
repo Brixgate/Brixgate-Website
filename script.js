@@ -14,7 +14,6 @@
     initScrollAnimations();
     initBackToTop();
     initMobileMenu();
-    initCurrencyToggle();
     initCounters();
     setActiveNavLink();
   }
@@ -147,64 +146,12 @@
     });
   }
 
-  /* ---------- Currency Toggle — manual NGN / USD ----------
-   *
-   *  Users pick their currency via toggle buttons/labels.
-   *  Choice is saved to localStorage (bxCurrencyV2) and
-   *  restored on every page. Defaults to NGN.
-   *
-   * --------------------------------------------------------- */
-  function initCurrencyToggle() {
-    var usdLabels = document.querySelectorAll('.label-usd');
-    var ngnLabels = document.querySelectorAll('.label-ngn');
-    var curBtns   = document.querySelectorAll('.cur-btn[data-cur]');
-
-    if (!usdLabels.length && !ngnLabels.length && !curBtns.length) return;
-
-    var activeCur = 'ngn';
-
-    function applyState() {
-      var isUSD = activeCur === 'usd';
-      document.body.classList.toggle('show-usd', isUSD);
-      window.bxActiveCurrency = activeCur;
-
-      usdLabels.forEach(function(l) { l.classList.toggle('active', isUSD); });
-      ngnLabels.forEach(function(l) { l.classList.toggle('active', !isUSD); });
-      curBtns.forEach(function(btn) {
-        btn.classList.toggle('active', btn.dataset.cur === activeCur);
-      });
-
-      try { localStorage.setItem('bxCurrencyV2', activeCur); } catch(e) {}
-    }
-
-    /* restore saved preference */
-    try {
-      var saved = localStorage.getItem('bxCurrencyV2');
-      if (saved === 'ngn' || saved === 'usd') activeCur = saved;
-    } catch(e) {}
-
-    applyState();
-
-    /* wire up clicks */
-    usdLabels.forEach(function(l) {
-      l.addEventListener('click', function() { activeCur = 'usd'; applyState(); });
-    });
-    ngnLabels.forEach(function(l) {
-      l.addEventListener('click', function() { activeCur = 'ngn'; applyState(); });
-    });
-    document.querySelectorAll('.toggle-switch').forEach(function(t) {
-      t.addEventListener('click', function() {
-        activeCur = activeCur === 'usd' ? 'ngn' : 'usd';
-        applyState();
-      });
-    });
-    curBtns.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        activeCur = btn.dataset.cur;
-        applyState();
-      });
-    });
-  }
+  /* The manual NGN/USD toggle that used to live here is gone. The site
+     decides the currency from where the visitor is - see currency.js,
+     which owns window.bxActiveCurrency and the bx:currency event. This
+     function had outlived its markup and matched nothing, but it read a
+     saved localStorage choice and overwrote bxActiveCurrency with it, so
+     re-adding any .cur-btn would have silently beaten the geo lookup. */
 
   /* ---------- Animated Counters ---------- */
   function initCounters() {

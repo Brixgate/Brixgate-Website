@@ -56,10 +56,6 @@
 
     W.bxActiveCurrency = cur;
 
-    /* script.js's initCurrencyToggle restores this on load. Writing it
-       keeps that function in agreement rather than fighting it. */
-    try { localStorage.setItem('bxCurrencyV2', cur); } catch (e) {}
-
     document.dispatchEvent(new CustomEvent('bx:currency', { detail: { currency: cur } }));
   }
 

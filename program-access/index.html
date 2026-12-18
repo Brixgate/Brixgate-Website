@@ -107,14 +107,6 @@ main { flex:1; }
 }
 .pa-amount-sub { font-size:.8rem; color:var(--pa-muted); margin-top:9px; line-height:1.6; }
 
-.pa-cur { display:flex; gap:8px; margin:18px 0 22px; flex-wrap:wrap; }
-.pa-cur button {
-  border:1.5px solid var(--pa-line); background:transparent; border-radius:999px;
-  padding:8px 16px; font:inherit; font-size:.85rem; font-weight:700;
-  color:var(--pa-body); cursor:pointer; transition:.2s;
-}
-.pa-cur button:hover { border-color:var(--pa-red); color:var(--pa-ink); }
-.pa-cur button[aria-pressed="true"] { background:var(--pa-red); border-color:var(--pa-red); color:#fff; }
 
 .pa-card label { display:block; font-size:.78rem; font-weight:700; color:var(--pa-ink2); margin:14px 0 6px; }
 .pa-card input[type=text],
@@ -520,13 +512,7 @@ body.pa .footer { margin-top:auto; }
                  : 'Registration fee &middot; non-refundable &middot; not part of tuition') +
              '</div>' +
 
-             (CURS.length > 1
-               ? '<div class="pa-cur" id="pa-cur" role="group" aria-label="Currency">' +
-                   CURS.map(function (c) {
-                     return '<button type="button" data-cur="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
-                   }).join('') +
-                 '</div>'
-               : '<div style="height:18px"></div>') +
+             '<div style="height:18px"></div>' +
 
              /* Two inputs, one API field. The API takes a single `name`
                 (max 150), so these are joined on submit — but people
@@ -594,32 +580,17 @@ body.pa .footer { margin-top:auto; }
     document.getElementById('pa-amount').innerHTML = money(cur, (PAGE.amounts || {})[cur]);
     var pay = document.getElementById('pa-pay');
     if (pay) pay.textContent = 'Pay ' + document.getElementById('pa-amount').textContent + ' and register';
-    var box = document.getElementById('pa-cur');
-    if (!box) return;
-    [].forEach.call(box.querySelectorAll('button'), function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-cur') === cur));
-    });
   }
 
   function wire() {
     paintAmount();
 
-    var box = document.getElementById('pa-cur');
-    if (box) box.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-cur]');
-      if (!b) return;
-      cur = b.getAttribute('data-cur');
-      paintAmount();
-    });
-
-    /* the geo lookup can land after paint; follow it only if the
-       programme is configured in that currency and nobody has chosen */
-    var touched = false;
-    if (box) box.addEventListener('click', function () { touched = true; });
+    /* The geo lookup can land after the first paint. There is no toggle
+       to contradict, so we always follow it - but only into a currency
+       this programme is actually priced in. */
     document.addEventListener('bx:currency', function (e) {
-      if (touched) return;
       var c = String((e.detail || {}).currency || '').toUpperCase();
-      if (CURS.indexOf(c) > -1) { cur = c; paintAmount(); }
+      if (CURS.indexOf(c) > -1 && c !== cur) { cur = c; paintAmount(); }
     });
 
     document.getElementById('pa-form').addEventListener('submit', submit);

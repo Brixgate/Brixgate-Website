@@ -906,15 +906,6 @@ body.ap .enroll-toggle-btn.is-on .ap-choice-radio::after { transform:translate(-
 .ap-trust div { display:flex; align-items:center; gap:9px; font-size:.79rem; color:var(--ap-muted); }
 .ap-trust svg { flex-shrink:0; color:var(--ap-green); }
 
-/* currency toggle */
-body.ap .currency-toggle-5, .ap-cur { display:inline-flex; padding:3px; border-radius:999px; background:var(--ap-surface); border:1px solid var(--ap-line); }
-body.ap .cur-btn {
-  height:28px; padding:0 13px; border-radius:999px; border:0; background:transparent;
-  font-family:inherit; font-size:.75rem; font-weight:700; color:var(--ap-muted); cursor:pointer;
-  transition:background .2s, color .2s;
-}
-body.ap .cur-btn.active { background:var(--ap-ink); color:#fff; }
-
 /* ---------- buttons ---------- */
 body.ap .apply-form-card .btn,
 body.ap #pay-btn, body.ap #back-to-form {
@@ -4381,7 +4372,6 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   ['field', 'cohort-select', 'enrollment-type', 'team-size'].forEach(function (id) {
     var e = document.getElementById(id); if (e) e.addEventListener('change', function () { setTimeout(sync, 80); });
   });
-  document.querySelectorAll('.cur-btn').forEach(function (b) { b.addEventListener('click', function () { setTimeout(sync, 80); }); });
   setInterval(sync, 900);
 })();
 </script>
