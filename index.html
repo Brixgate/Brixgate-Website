@@ -1053,7 +1053,20 @@
       transition: transform .35s var(--lp-ease), box-shadow .35s var(--lp-ease);
     }
     .lp .lp-video:hover { transform: translateY(-4px); box-shadow: var(--lp-shadow-md); }
-    .lp .lp-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* The three cards used to each hold a <video> as their own thumbnail.
+       A browser cannot paint a frame without fetching video data, so
+       three MP4s totalling 13.29 MB - 88% of this page's weight - were
+       pulled just to show three still images. LCP sat at 3.1s and the
+       mobile run failed outright.
+
+       They are posters now: 84 KB for all three. The card still carries
+       data-src and the click still opens the modal, which loads the
+       real video then - script.js reads data-src from the card, never
+       from this element, so the behaviour is unchanged. Explicit width
+       and height are here because PageSpeed asked for them and because
+       they reserve the space before the image arrives. */
+    .lp .lp-video video,
+    .lp .lp-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .lp .lp-video::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,16,36,0) 55%, rgba(2,16,36,.55)); pointer-events: none; }
     .lp .lp-video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; z-index: 1; transition: transform .3s var(--lp-ease), background .2s; box-shadow: 0 8px 24px rgba(2,16,36,.3); }
     .lp .lp-video:hover .lp-video-play { transform: translate(-50%, -50%) scale(1.08); background: #fff; }
@@ -2847,15 +2860,18 @@
 
     <div class="lp-videos stagger">
       <div class="lp-video ig-video-card fade-up" data-src="assets/613e33708baf44b09faf7a3914e0225c (1).mp4">
-        <video src="assets/613e33708baf44b09faf7a3914e0225c (1).mp4" preload="metadata" muted playsinline></video>
+        <img src="assets/video-posters/clip-1.webp" alt="A Brixgate team member in a branded white t-shirt speaking to camera in front of a Brixgate backdrop"
+             width="640" height="1138" loading="lazy" decoding="async">
         <div class="lp-video-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#021024"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
       </div>
       <div class="lp-video ig-video-card fade-up" data-src="assets/Female Video.mp4">
-        <video src="assets/Female Video.mp4" preload="metadata" muted playsinline></video>
+        <img src="assets/video-posters/clip-2.webp" alt="A Brixgate team member in a branded navy t-shirt speaking to camera, captioned "An average entry level""
+             width="640" height="1138" loading="lazy" decoding="async">
         <div class="lp-video-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#021024"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
       </div>
       <div class="lp-video ig-video-card fade-up" data-src="assets/male Video.mp4">
-        <video src="assets/male Video.mp4" preload="metadata" muted playsinline></video>
+        <img src="assets/video-posters/clip-3.webp" alt="A Brixgate team member in a branded navy t-shirt and striped head wrap speaking to camera, captioned "version of you""
+             width="640" height="1138" loading="lazy" decoding="async">
         <div class="lp-video-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#021024"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
       </div>
     </div>
