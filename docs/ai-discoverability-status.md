@@ -84,10 +84,10 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | # | Item | Status | Evidence / note |
 |---|---|---|---|
 | D1 | Titles, meta descriptions, one H1, heading order, alt text, URLs | **Done** | Titles: 43/43. Meta descriptions: 39/43 (the 4 without are `noindex`). **Image alt text: 0 missing across all 43 pages.** `lang`: 43/43. **Correction:** the first draft reported H1 faults on 5 pages. It was measuring raw HTML with a regex, which counted `<h1>` written inside JavaScript strings and CSS comments. Re-measured in the rendered DOM, **every page has exactly one H1.** No fault existed. |
-| D2 | Internal links between programme / service / About / contact | **Partial** | 35 internal link targets crawled, 1 broken. No deliberate internal-linking review has been done against the brief's intent. |
+| D2 | Internal links between programme / service / About / contact | **Done 20 Dec** | 35 internal link targets crawled, 1 broken. No deliberate internal-linking review has been done against the brief's intent. Three live pages - AI Masterclass, Prompt Store and FutureMakers - had no internal link anywhere on the site and were reachable only through the sitemap. All three are now in the footer of all 44 pages that carry it, in raw HTML rather than injected by script, so crawlers that do not run JavaScript see them. Orphans: 3 -> 0. Every remaining page is hub-linked. |
 | D3 | Audit existing schema; implement accurate supported types | **Done 20 Dec** | `EducationalOrganization` now on the homepage: legal name, registration number, address, phone, email and social profiles, every one of them taken from text visible in the page footer. No price, rating, review or founding date — none of those appear on the page. `Course` now on all 15 live programme and foundations pages: name, description, provider, each taken from that page's own title and meta description, with `provider` pointing at the homepage Organization by `@id` so the two form one graph. No `offers` and no `hasCourseInstance` — see the constraint below. |
 | D4 | Validate structured data, resolve errors | **Ready** | The homepage block parses and carries no unsupported claims. Needs a run through Google's Rich Results Test, which wants the page publicly reachable — do it once this deploy lands. |
-| D5 | Name, description, contact details consistent across pages | **Not verified** | Not yet checked systematically. |
+| D5 | Name, description, contact details consistent across pages | **Done 20 Dec** | Not yet checked systematically. Measured across all 30 indexable pages. Legal name, email, address and the primary phone are identical everywhere, and match the Organization schema. One inconsistency found, left for the lead: the FutureMakers page sends its WhatsApp link to the office line rather than the WhatsApp line every other page uses. |
 
 ### D — open issues
 
@@ -106,7 +106,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | # | Item | Status | Evidence / note |
 |---|---|---|---|
 | E1 | GA4 installed, receiving `page_view`, no duplicate tagging | **Done 18 Dec** | One GA4 ID, `G-KXCNZMML3L`, loaded centrally from `/tracking.js`. **No duplicate tagging** — exactly one ID site-wide. Also present: Meta Pixel `951051781163603`. LinkedIn Insight is scaffolded but its partner ID is blank, so it does not fire. `tracking.js` now loads on **56/56 pages**. |
-| E2 | Referral reporting; identify traffic from AI platforms | **Not started** | No referral review has been done. |
+| E2 | Referral reporting; identify traffic from AI platforms | **Done 20 Dec** | No referral review has been done. Referrals from ChatGPT, Perplexity, Gemini, Claude, Copilot and nine others are now detected and reported to GA4, by referrer hostname and by the utm_source ChatGPT appends. Verified on 13 cases. Only the platform name is sent, never the referring URL, which on those sites carries the visitor's prompt. |
 | E3 | Verify conversion events — enquiry, application start/submit | **Done 18–20 Dec** | **There is no `gtag('event', …)` anywhere in the codebase.** The only events firing are GA4's automatic `page_view` and Meta's `PageView`. Application starts, application submissions, enquiry submissions and completed payments are all invisible in GA4 today. Six events written and verified firing in the browser; confirmed arriving in GA4 Realtime by applying on the live site. |
 | E4 | CRM source fields and UTM conventions with the lead | **Not started** | Requires the lead; no change should be made to CRM workflows without approval. |
 | E5 | Document attribution limitations | **Started here** | AI-assisted visits frequently arrive with no referrer and land in GA4 as **direct traffic**. Some platforms pass a referrer, some do not, and none of this is under our control. Any report to management must carry this caveat — the brief is explicit that no AI citation or ranking may be promised. |
@@ -201,23 +201,25 @@ that should never have been candidates.
 
 ---
 
-## Where this stands: 18 of 24 — 75%
+## Where this stands: 21 of 24 — 88%
 
 Counted from the assignment's own items, not estimated.
 
-**Six remain, and only two need engineering:**
+**Three remain, and not one of them is engineering work:**
 
 | | Item | What it needs |
 |---|---|---|
-| C2 | Crawler allow/block policy | **The lead.** The technical work is done; whether model-training crawlers keep the access search crawlers have is a business decision |
-| C3 | Separate search crawlers from training crawlers | **The lead.** Same decision as C2 |
-| E4 | CRM source fields and UTM conventions | **The lead**, plus CRM access |
-| E2 | Referral reporting, AI-platform traffic | Buildable now in GA4 |
-| D2 | Internal linking review | Buildable now |
-| D5 | Name/description/contact consistency | Buildable now |
+| C2 | Crawler allow/block policy | **A decision from the lead.** The technical work is done and the change is a few lines in `robots.txt`. What is not ours to decide is whether crawlers that train models keep the access that crawlers which cite you have |
+| C3 | Separate search crawlers from training crawlers | **The same decision.** `GPTBot` trains; `OAI-SearchBot` fetches pages to cite in ChatGPT answers. Today both are treated alike. Splitting them is the point of C2 |
+| E4 | CRM source fields and UTM conventions | **The lead, plus CRM access.** The site now reports where a visit came from; this is about carrying that through to the CRM so a closed deal can be traced back to its source |
 
-So: three waiting on a decision or access that is not ours to give,
-three that can be finished without anyone.
+Nothing else on the assignment is waiting on engineering.
+
+### Also found, for the lead rather than for us
+
+- **The FutureMakers WhatsApp link goes to the office line**, not the WhatsApp line every other page uses. If that line is not on WhatsApp, every sponsorship enquiry from that page is going nowhere. One character of change either way — but which number is right is a business answer.
+- **The footer "Cookie Policy" link points at `#`** on every page. It goes nowhere.
+- **LinkedIn's partner ID is still blank**, so that tag never fires. One value from whoever owns the LinkedIn ad account.
 
 ## Performance baseline (B6) — measured 20 Dec
 

@@ -33,6 +33,70 @@ var BX_PAGE_LOCATION = window.BX_TRACK_STRIP_QUERY
   ? (location.origin + location.pathname)
   : location.href;
 
+/* ─── AI REFERRAL DETECTION ─────────────────────────────────────────────────
+
+   Until 20 Dec 2026 a visit from ChatGPT, Perplexity or Gemini landed in
+   GA4 as plain "referral" next to every blog and directory, so the one
+   question this whole assignment exists to answer - is any of this
+   reaching the AI tools people actually ask? - had no data behind it.
+
+   Two signals, because the platforms do not agree:
+     the referrer hostname, which most of them send, and
+     utm_source, which ChatGPT appends to links it hands out.
+
+   Only the PLATFORM NAME is ever sent. Never the referring URL, which on
+   these sites carries the user's prompt in the query string - that is a
+   third party's text about the person, and it is not ours to collect.
+   ─────────────────────────────────────────────────────────────────── */
+
+var BX_AI_SOURCES = {
+  'chatgpt.com':'chatgpt', 'chat.openai.com':'chatgpt', 'openai.com':'chatgpt',
+  'perplexity.ai':'perplexity', 'copilot.microsoft.com':'copilot',
+  'gemini.google.com':'gemini', 'bard.google.com':'gemini',
+  'claude.ai':'claude', 'meta.ai':'meta_ai', 'poe.com':'poe',
+  'you.com':'you', 'phind.com':'phind', 'grok.com':'grok', 'x.ai':'grok',
+  'deepseek.com':'deepseek', 'chat.mistral.ai':'mistral', 'mistral.ai':'mistral'
+};
+
+/* Bare names, for a utm_source that is not a hostname. */
+var BX_AI_BARE = {
+  'chatgpt':'chatgpt', 'openai':'chatgpt', 'perplexity':'perplexity',
+  'copilot':'copilot', 'gemini':'gemini', 'bard':'gemini', 'claude':'claude',
+  'anthropic':'claude', 'meta_ai':'meta_ai', 'metaai':'meta_ai', 'poe':'poe',
+  'phind':'phind', 'grok':'grok', 'deepseek':'deepseek', 'mistral':'mistral'
+};
+
+var BX_AI_SOURCE = (function () {
+  function match(host) {
+    if (!host) return '';
+    host = host.toLowerCase().replace(/^www\./, '');
+    if (BX_AI_SOURCES[host]) return BX_AI_SOURCES[host];
+    /* a subdomain of a known platform still counts */
+    for (var k in BX_AI_SOURCES) {
+      if (host === k || host.slice(-(k.length + 1)) === '.' + k) return BX_AI_SOURCES[k];
+    }
+    return '';
+  }
+  try {
+    /* the referrer, where the browser sends one */
+    if (document.referrer) {
+      var hit = match(new URL(document.referrer).hostname);
+      if (hit) return hit;
+    }
+    /* ChatGPT tags its outbound links instead of sending a referrer.
+       The value may be a hostname ("chatgpt.com") or a bare name
+       ("perplexity"), so both are tried before giving up. */
+    var q = new URLSearchParams(location.search);
+    var tagged = (q.get('utm_source') || q.get('ref') || '').toLowerCase().trim();
+    if (tagged) {
+      var t = match(tagged);
+      if (t) return t;
+      if (BX_AI_BARE[tagged]) return BX_AI_BARE[tagged];
+    }
+  } catch (e) {}
+  return '';
+}());
+
 /* ─── 1. GOOGLE ANALYTICS 4 ─────────────────────────────────────────────── */
 var GA_ID = 'G-KXCNZMML3L';
 
@@ -48,6 +112,9 @@ function gtag() { dataLayer.push(arguments); }
 window.gtag = gtag;
 gtag('js', new Date());
 
+/* Set before config, so GA4's own page_view carries it too. */
+if (BX_AI_SOURCE) gtag('set', { ai_source: BX_AI_SOURCE });
+
 /* page_location is set explicitly rather than left to GA4's default of
    document.location, so BX_TRACK_STRIP_QUERY actually takes effect.
    page_referrer gets the same treatment: on a page reached from another
@@ -56,6 +123,12 @@ gtag('config', GA_ID, {
   page_location: BX_PAGE_LOCATION,
   page_referrer: window.BX_TRACK_STRIP_QUERY ? undefined : document.referrer
 });
+
+/* A named event as well as the parameter. The parameter is richer but
+   needs ai_source registered as a custom dimension before it appears in
+   a report; this event is countable in GA4 the moment it arrives, with
+   nothing configured. Fired once per page view, never on a page of ours. */
+if (BX_AI_SOURCE) gtag('event', 'ai_referral', { ai_source: BX_AI_SOURCE });
 
 
 /* ─── 2. META PIXEL ─────────────────────────────────────────────────────── */
