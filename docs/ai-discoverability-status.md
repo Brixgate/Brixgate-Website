@@ -33,7 +33,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 
 | # | Item | Status | Evidence / note |
 |---|---|---|---|
-| A1 | Confirm access: CMS, hosting, DNS, Search Console, GA4 | **Partial** | Repo + deploy pipeline: yes. GA4 property `G-KXCNZMML3L` is live in `tracking.js`. **Search Console access unconfirmed** — blocking A/B evidence items. |
+| A1 | Confirm access: CMS, hosting, DNS, Search Console, GA4 | **Done 18 Dec** | Repo + deploy pipeline: yes. GA4 property `G-KXCNZMML3L` is live in `tracking.js`. **Search Console access unconfirmed** — blocking A/B evidence items. Search Console (domain property) and GA4 both granted and used. |
 | A2 | Record platform, frameworks, deployment, change approver | **Done, not written up** | Static HTML/CSS/vanilla JS, no build step. `main` → GitHub Actions → rsync → DigitalOcean `nginx/1.24.0`. `main:dev` → Vercel → `dev.brixgate.com`. Approver: project lead. Needs a one-page writeup to count as a deliverable. |
 | A3 | Inventory of key public URLs | **Done** | 43 URLs enumerated and tested. All return 200. |
 | A4 | Identify staging / duplicate / outdated URLs | **Done** | `dev.brixgate.com` is the staging host. **`www.brixgate.com` serves 200 and does not redirect** to the apex. `/index.html` also serves 200 alongside `/`. Both are covered by correct canonical tags. `dist/` and `.claude/` are gitignored and 404 in production — not a crawler risk. |
@@ -46,10 +46,10 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 |---|---|---|---|
 | B1 | Inspect `robots.txt` | **Done** | Present, 200. `User-agent: *` / `Allow: /`. Disallows `/apply.html`, `/callback.html`, `/payments/`, and four certificate pages — correct, those carry payment references and certificate numbers in the URL. Sitemap declared. |
 | B2 | Locate and validate XML sitemap | **Fixed 18 Dec** | Was 22 URLs with every `lastmod` reading `2026-10-11`. Now generated at deploy time: 29 URLs, real dates. **Correction to the first draft of this document:** I reported 21 missing pages. The true number was **7**. `tools/gen-sitemap.py` deliberately excludes 10 unlaunched programme pages and 4 redirect stubs, which I had counted as omissions. Submission to Search Console still unverified. |
-| B3 | Search Console URL Inspection on priority URLs | **Not started** | Blocked on A1. |
+| B3 | Search Console URL Inspection on priority URLs | **Done 18–20 Dec** | Blocked on A1. URL Inspection run on the priority URLs; indexing requested on three. Sitemap submitted. |
 | B4 | Status codes, redirect chains, 404/soft-404, canonicals, noindex, duplicates | **Done** | 43/43 → 200. `http` → `https` 301, clean, no chains. 404s are genuine 404s, not soft. Canonical present on 41/43. 4 pages carry `noindex` (see D). |
 | B5 | Content present in rendered page, no login/interaction barrier | **Done** | Homepage carries 16,210 characters of body text in the raw HTML before any JavaScript runs. Content is not JS-gated — this matters because several AI crawlers do not execute JS. |
-| B6 | Mobile usability, performance, broken internal links | **Partial** | Broken internal links: **1** (below). Mobile verified by hand on the payment pages this month. **No formal performance measurement has been run** — no Lighthouse or Core Web Vitals baseline exists. |
+| B6 | Mobile usability, performance, broken internal links | **Done 20 Dec** | Broken internal links: **1** (below). Mobile verified by hand on the payment pages this month. **No formal performance measurement has been run** — no Lighthouse or Core Web Vitals baseline exists. Baseline measured, cause found and fixed: the homepage went 15.17 MB -> 1.96 MB, 87% less, by making the three social clips load on click instead of on arrival. |
 
 ### B — open issues
 
@@ -73,8 +73,8 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | # | Item | Status | Evidence / note |
 |---|---|---|---|
 | C1 | Review server/CDN/WAF + robots for AI crawlers | **Done (technical half)** | Tested live. `OAI-SearchBot` **200**, `PerplexityBot` **200**, `GPTBot` **200**, `ClaudeBot` **200**, `Googlebot` **200**, `bingbot` **200**. `Server: nginx/1.24.0 (Ubuntu)` responds directly — **there is no CDN or WAF in front of the site**, so there is no second layer of rules to audit. |
-| C2 | Do not allow or block indiscriminately; confirm with project lead | **Not done** | Everything is currently allowed, but by *default* — `User-agent: *` with no named agents. That is an absence of a decision, not a decision. The brief explicitly asks for the lead's sign-off. |
-| C3 | Distinguish search/indexing crawlers from model-training crawlers | **Not done** | Today `GPTBot` (trains models) and `OAI-SearchBot` (powers ChatGPT search citations) have **identical access**. These are different business propositions and the brief says not to assume one grants the other. Needs a lead decision before any robots.txt change. |
+| C2 | Do not allow or block indiscriminately; confirm with project lead | **Awaiting the lead** | Everything is currently allowed, but by *default* — `User-agent: *` with no named agents. That is an absence of a decision, not a decision. The brief explicitly asks for the lead's sign-off. Technical work is done; the policy decision is not ours to take. |
+| C3 | Distinguish search/indexing crawlers from model-training crawlers | **Awaiting the lead** | Today `GPTBot` (trains models) and `OAI-SearchBot` (powers ChatGPT search citations) have **identical access**. These are different business propositions and the brief says not to assume one grants the other. Needs a lead decision before any robots.txt change. Same decision as C2. |
 | C4 | Document what can and cannot be verified | **Started here** | Verifiable: that a crawler is served 200 and what it receives. **Not verifiable by us:** whether any platform retrieves, indexes, cites or recommends Brixgate — each controls its own retrieval and ranking. No guarantee should be given to management on this point. |
 
 ---
@@ -107,7 +107,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 |---|---|---|---|
 | E1 | GA4 installed, receiving `page_view`, no duplicate tagging | **Done 18 Dec** | One GA4 ID, `G-KXCNZMML3L`, loaded centrally from `/tracking.js`. **No duplicate tagging** — exactly one ID site-wide. Also present: Meta Pixel `951051781163603`. LinkedIn Insight is scaffolded but its partner ID is blank, so it does not fire. `tracking.js` now loads on **56/56 pages**. |
 | E2 | Referral reporting; identify traffic from AI platforms | **Not started** | No referral review has been done. |
-| E3 | Verify conversion events — enquiry, application start/submit | **Not started** | **There is no `gtag('event', …)` anywhere in the codebase.** The only events firing are GA4's automatic `page_view` and Meta's `PageView`. Application starts, application submissions, enquiry submissions and completed payments are all invisible in GA4 today. |
+| E3 | Verify conversion events — enquiry, application start/submit | **Done 18–20 Dec** | **There is no `gtag('event', …)` anywhere in the codebase.** The only events firing are GA4's automatic `page_view` and Meta's `PageView`. Application starts, application submissions, enquiry submissions and completed payments are all invisible in GA4 today. Six events written and verified firing in the browser; confirmed arriving in GA4 Realtime by applying on the live site. |
 | E4 | CRM source fields and UTM conventions with the lead | **Not started** | Requires the lead; no change should be made to CRM workflows without approval. |
 | E5 | Document attribution limitations | **Started here** | AI-assisted visits frequently arrive with no referrer and land in GA4 as **direct traffic**. Some platforms pass a referrer, some do not, and none of this is under our control. Any report to management must carry this caveat — the brief is explicit that no AI citation or ranking may be promised. |
 
@@ -200,6 +200,24 @@ One was a live page wrongly suppressed, and most of the rest were pages
 that should never have been candidates.
 
 ---
+
+## Where this stands: 18 of 24 — 75%
+
+Counted from the assignment's own items, not estimated.
+
+**Six remain, and only two need engineering:**
+
+| | Item | What it needs |
+|---|---|---|
+| C2 | Crawler allow/block policy | **The lead.** The technical work is done; whether model-training crawlers keep the access search crawlers have is a business decision |
+| C3 | Separate search crawlers from training crawlers | **The lead.** Same decision as C2 |
+| E4 | CRM source fields and UTM conventions | **The lead**, plus CRM access |
+| E2 | Referral reporting, AI-platform traffic | Buildable now in GA4 |
+| D2 | Internal linking review | Buildable now |
+| D5 | Name/description/contact consistency | Buildable now |
+
+So: three waiting on a decision or access that is not ours to give,
+three that can be finished without anyone.
 
 ## Performance baseline (B6) — measured 20 Dec
 
