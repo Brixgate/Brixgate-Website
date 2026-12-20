@@ -1137,6 +1137,36 @@ body.f-market .cp-glass-3 { top:212px; right:0; left:auto; bottom:auto; width:24
   <meta name="twitter:title" content="AI in Product Marketing | Brixgate" />
   <meta name="twitter:description" content="Become an AI native marketer. Four weeks, live, covering campaign and content workflows, sales intelligence and shipping an AI marketing workflow with the numbers to back it." />
   <meta name="twitter:image" content="https://brixgate.com/assets/og-brixgate.jpg" />
+
+  <!-- Course markup. name, description and provider only.
+
+       No offers and no hasCourseInstance, deliberately. Price and
+       cohort dates are not in this page's HTML - both are fetched
+       from the API after load - so stating them here would be
+       marking up a claim the page does not make, which is what the
+       brief rules out and what gets structured data ignored.
+
+       The cost of that honesty: Google wants hasCourseInstance for
+       the Course rich result, so this is valid, accurate markup
+       that may not earn the rich card until pricing and dates
+       render server-side. provider points at the Organization
+       block on the homepage by @id, so the two are one graph. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "AI in Product Marketing",
+    "description": "Become an AI native marketer. Four weeks, live, covering campaign and content workflows, sales intelligence and shipping an AI marketing workflow with the numbers to back it.",
+    "url": "https://brixgate.com/programme-marketing.html",
+    "provider": {
+      "@type": "EducationalOrganization",
+      "name": "Brixgate",
+      "@id": "https://brixgate.com/#organization",
+      "url": "https://brixgate.com/"
+    },
+    "inLanguage": "en"
+  }
+  </script>
 </head>
 <body class="cp f-market">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -2199,7 +2229,12 @@ body.f-market .cp-glass-3 { top:212px; right:0; left:auto; bottom:auto; width:24
   }
 })();
 // ====== Pricing — fetch from API ======
-var PROGRAM_ID = 0;
+var PROGRAM_ID = 4;  /* "AI in Product Marketing And Digital Marketing".
+                          Was 0 until 20 Dec 2026, which made every Apply
+                          button on this page point at ?program_id=0 and
+                          sent the cohort lookup to /programs/0/cohorts,
+                          which the API does not answer at all. The page is
+                          in the sitemap, so this was live and broken. */
 
 /* ====== Dynamic Cohort Cards ====== */
 (function() {

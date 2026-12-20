@@ -127,6 +127,36 @@
   <meta name="twitter:description" content="Sixteen weeks from no security background to reading an incident and saying what you would do next. Live teaching, small cohort, real attack patterns." />
   <meta name="twitter:image" content="https://brixgate.com/assets/og-brixgate.jpg" />
 <script src="tracking.js"></script>
+
+  <!-- Course markup. name, description and provider only.
+
+       No offers and no hasCourseInstance, deliberately. Price and
+       cohort dates are not in this page's HTML - both are fetched
+       from the API after load - so stating them here would be
+       marking up a claim the page does not make, which is what the
+       brief rules out and what gets structured data ignored.
+
+       The cost of that honesty: Google wants hasCourseInstance for
+       the Course rich result, so this is valid, accurate markup
+       that may not earn the rich card until pricing and dates
+       render server-side. provider points at the Organization
+       block on the homepage by @id, so the two are one graph. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Cyber Security",
+    "description": "Sixteen weeks from no security background to reading an incident and saying what you would do next. Live teaching, small cohort, real attack patterns.",
+    "url": "https://brixgate.com/foundations-cyber-security.html",
+    "provider": {
+      "@type": "EducationalOrganization",
+      "name": "Brixgate",
+      "@id": "https://brixgate.com/#organization",
+      "url": "https://brixgate.com/"
+    },
+    "inLanguage": "en"
+  }
+  </script>
 </head>
 <body class="fc" data-course="cyber-security">
 <a class="skip-link" href="#main">Skip to content</a>

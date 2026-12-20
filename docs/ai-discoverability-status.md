@@ -85,7 +85,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 |---|---|---|---|
 | D1 | Titles, meta descriptions, one H1, heading order, alt text, URLs | **Done** | Titles: 43/43. Meta descriptions: 39/43 (the 4 without are `noindex`). **Image alt text: 0 missing across all 43 pages.** `lang`: 43/43. **Correction:** the first draft reported H1 faults on 5 pages. It was measuring raw HTML with a regex, which counted `<h1>` written inside JavaScript strings and CSS comments. Re-measured in the rendered DOM, **every page has exactly one H1.** No fault existed. |
 | D2 | Internal links between programme / service / About / contact | **Partial** | 35 internal link targets crawled, 1 broken. No deliberate internal-linking review has been done against the brief's intent. |
-| D3 | Audit existing schema; implement accurate supported types | **Started 18 Dec** | `EducationalOrganization` now on the homepage: legal name, registration number, address, phone, email and social profiles, every one of them taken from text visible in the page footer. No price, rating, review or founding date — none of those appear on the page. `Course` on the programme pages is still outstanding, with a constraint (below). |
+| D3 | Audit existing schema; implement accurate supported types | **Done 20 Dec** | `EducationalOrganization` now on the homepage: legal name, registration number, address, phone, email and social profiles, every one of them taken from text visible in the page footer. No price, rating, review or founding date — none of those appear on the page. `Course` now on all 15 live programme and foundations pages: name, description, provider, each taken from that page's own title and meta description, with `provider` pointing at the homepage Organization by `@id` so the two form one graph. No `offers` and no `hasCourseInstance` — see the constraint below. |
 | D4 | Validate structured data, resolve errors | **Ready** | The homepage block parses and carries no unsupported claims. Needs a run through Google's Rich Results Test, which wants the page publicly reachable — do it once this deploy lands. |
 | D5 | Name, description, contact details consistent across pages | **Not verified** | Not yet checked systematically. |
 
@@ -198,6 +198,49 @@ programmes API, rather than against how finished the page looks:
 So the 24 were not a quality problem to be fixed with better content.
 One was a live page wrongly suppressed, and most of the rest were pages
 that should never have been candidates.
+
+---
+
+## Performance baseline (B6) — measured 20 Dec
+
+The item recorded as never measured. From PageSpeed Insights, confirmed
+against the files the homepage actually references:
+
+| | Desktop | Mobile |
+|---|---|---|
+| Performance | **72** | did not complete |
+| First Contentful Paint | 0.6 s | 2.6 s |
+| Largest Contentful Paint | **3.1 s** (poor) | no LCP recorded |
+| Total Blocking Time | 220 ms | — |
+| Cumulative Layout Shift | 0.088 | 0.005 |
+| Accessibility | | **97** |
+| Best Practices | | **96** |
+| **SEO** | | **100** |
+
+**The cause is one thing, and it is measurable.** The homepage
+references 15.17 MB across 36 files, which matches the 15,561 KiB
+PageSpeed reported. **Three MP4 files are 13.29 MB of that — 88%:**
+
+| File | Size |
+|---|---|
+| `assets/male Video.mp4` | 6.37 MB |
+| `assets/Female Video.mp4` | 3.81 MB |
+| `assets/613e337…(1).mp4` | 3.11 MB |
+
+Every image on the page is already 0.18 MB or smaller — those were
+optimised well and are not the problem. The `assets/_originals/`
+folder (110 MB of source files) is correctly excluded from production
+and returns 404 there, so it is not reaching anyone.
+
+The videos already carry `preload="metadata"`. The payload figure
+indicates they are being fetched in full regardless, which is where
+the 3.1 s LCP and the failed mobile run come from. Worth noting that
+SEO scores 100 and accessibility 97 — the discoverability work is
+sound; this is a delivery-weight problem, not a markup one.
+
+Not fixed here, because the options are a product decision: compress
+and re-encode, replace with a poster image that loads the video on
+click, lazy-load below the fold, or serve from a CDN.
 
 ---
 
