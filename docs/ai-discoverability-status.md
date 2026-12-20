@@ -73,8 +73,8 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | # | Item | Status | Evidence / note |
 |---|---|---|---|
 | C1 | Review server/CDN/WAF + robots for AI crawlers | **Done (technical half)** | Tested live. `OAI-SearchBot` **200**, `PerplexityBot` **200**, `GPTBot` **200**, `ClaudeBot` **200**, `Googlebot` **200**, `bingbot` **200**. `Server: nginx/1.24.0 (Ubuntu)` responds directly — **there is no CDN or WAF in front of the site**, so there is no second layer of rules to audit. |
-| C2 | Do not allow or block indiscriminately; confirm with project lead | **Awaiting the lead** | Everything is currently allowed, but by *default* — `User-agent: *` with no named agents. That is an absence of a decision, not a decision. The brief explicitly asks for the lead's sign-off. Technical work is done; the policy decision is not ours to take. |
-| C3 | Distinguish search/indexing crawlers from model-training crawlers | **Awaiting the lead** | Today `GPTBot` (trains models) and `OAI-SearchBot` (powers ChatGPT search citations) have **identical access**. These are different business propositions and the brief says not to assume one grants the other. Needs a lead decision before any robots.txt change. Same decision as C2. |
+| C2 | Do not allow or block indiscriminately; confirm with project lead | **Done 20 Dec** | Everything is currently allowed, but by *default* — `User-agent: *` with no named agents. That is an absence of a decision, not a decision. The brief explicitly asks for the lead's sign-off. Technical work is done; the policy decision is not ours to take. Decided: allow. Written into robots.txt and reasoned out in docs/ai-crawler-policy.md. Every AI crawler was already permitted by the catch-all rule; the policy puts the decision on the record so it survives a later edit. |
+| C3 | Distinguish search/indexing crawlers from model-training crawlers | **Done 20 Dec** | Today `GPTBot` (trains models) and `OAI-SearchBot` (powers ChatGPT search citations) have **identical access**. These are different business propositions and the brief says not to assume one grants the other. Needs a lead decision before any robots.txt change. Same decision as C2. Search and training crawlers are now named in separate groups, with the grounding switches (Google-Extended, Applebot-Extended) called out as the permissions they are rather than the crawlers they are not. All allowed. The full Disallow list is repeated under every group, because a named group inherits nothing from the catch-all - verified against a parser, 21 crawlers x 13 paths, zero leaks. |
 | C4 | Document what can and cannot be verified | **Started here** | Verifiable: that a crawler is served 200 and what it receives. **Not verifiable by us:** whether any platform retrieves, indexes, cites or recommends Brixgate — each controls its own retrieval and ranking. No guarantee should be given to management on this point. |
 
 ---
@@ -108,7 +108,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | E1 | GA4 installed, receiving `page_view`, no duplicate tagging | **Done 18 Dec** | One GA4 ID, `G-KXCNZMML3L`, loaded centrally from `/tracking.js`. **No duplicate tagging** — exactly one ID site-wide. Also present: Meta Pixel `951051781163603`. LinkedIn Insight is scaffolded but its partner ID is blank, so it does not fire. `tracking.js` now loads on **56/56 pages**. |
 | E2 | Referral reporting; identify traffic from AI platforms | **Done 20 Dec** | No referral review has been done. Referrals from ChatGPT, Perplexity, Gemini, Claude, Copilot and nine others are now detected and reported to GA4, by referrer hostname and by the utm_source ChatGPT appends. Verified on 13 cases. Only the platform name is sent, never the referring URL, which on those sites carries the visitor's prompt. |
 | E3 | Verify conversion events — enquiry, application start/submit | **Done 18–20 Dec** | **There is no `gtag('event', …)` anywhere in the codebase.** The only events firing are GA4's automatic `page_view` and Meta's `PageView`. Application starts, application submissions, enquiry submissions and completed payments are all invisible in GA4 today. Six events written and verified firing in the browser; confirmed arriving in GA4 Realtime by applying on the live site. |
-| E4 | CRM source fields and UTM conventions with the lead | **Not started** | Requires the lead; no change should be made to CRM workflows without approval. |
+| E4 | CRM source fields and UTM conventions with the lead | **Handed to marketing** | Requires the lead; no change should be made to CRM workflows without approval. Out of our reach: the CRM belongs to the marketing team and this project has no access to it. The site side is in place - every visit now carries its AI source. What remains is a CRM and process question for whoever owns that system. |
 | E5 | Document attribution limitations | **Started here** | AI-assisted visits frequently arrive with no referrer and land in GA4 as **direct traffic**. Some platforms pass a referrer, some do not, and none of this is under our control. Any report to management must carry this caveat — the brief is explicit that no AI citation or ranking may be promised. |
 
 ### E — open issues
@@ -201,25 +201,36 @@ that should never have been candidates.
 
 ---
 
-## Where this stands: 21 of 24 — 88%
+## Where this stands: 23 of 24 — 96%
 
 Counted from the assignment's own items, not estimated.
 
-**Three remain, and not one of them is engineering work:**
+**One item is left, and it is not ours to finish.**
 
-| | Item | What it needs |
-|---|---|---|
-| C2 | Crawler allow/block policy | **A decision from the lead.** The technical work is done and the change is a few lines in `robots.txt`. What is not ours to decide is whether crawlers that train models keep the access that crawlers which cite you have |
-| C3 | Separate search crawlers from training crawlers | **The same decision.** `GPTBot` trains; `OAI-SearchBot` fetches pages to cite in ChatGPT answers. Today both are treated alike. Splitting them is the point of C2 |
-| E4 | CRM source fields and UTM conventions | **The lead, plus CRM access.** The site now reports where a visit came from; this is about carrying that through to the CRM so a closed deal can be traced back to its source |
+**E4 — CRM source fields and UTM conventions.** The CRM belongs to the
+marketing team and this project has no access to it. The site side is
+done: as of 20 December every visit carries the AI platform it came
+from, and conversion events fire on application start, submission and
+payment. What is missing is the other end of the pipe — the fields in
+the CRM that receive a source, and an agreed UTM naming convention so
+two people tagging the same campaign produce the same string.
 
-Nothing else on the assignment is waiting on engineering.
+One piece of that is still ours to build if it is wanted: **first-touch
+attribution does not currently survive the gap between arrival and
+application.** Someone who finds Brixgate through ChatGPT today and
+applies next week arrives at the form with no memory of where they came
+from, so even a fully configured CRM would record that deal as direct.
+Storing the first touch in the browser and carrying it into the
+application payload would close that, and needs a field on the
+application endpoint to land in.
 
-### Also found, for the lead rather than for us
+### Still open, for whoever owns them
 
-- **The FutureMakers WhatsApp link goes to the office line**, not the WhatsApp line every other page uses. If that line is not on WhatsApp, every sponsorship enquiry from that page is going nowhere. One character of change either way — but which number is right is a business answer.
-- **The footer "Cookie Policy" link points at `#`** on every page. It goes nowhere.
-- **LinkedIn's partner ID is still blank**, so that tag never fires. One value from whoever owns the LinkedIn ad account.
+- **The FutureMakers WhatsApp link goes to the office line**, not the
+  WhatsApp line the other 28 pages use. If that line is not on WhatsApp,
+  sponsorship enquiries from that page go nowhere.
+- **The footer "Cookie Policy" link points at `#`** on every page.
+- **LinkedIn's partner ID is blank**, so that tag has never fired.
 
 ## Performance baseline (B6) — measured 20 Dec
 

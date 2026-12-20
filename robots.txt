@@ -3,6 +3,28 @@
 # Crawling is open. The disallowed paths are application flows and
 # one-off documents: they are useless as search results, and some carry
 # a payment reference or a certificate number in the URL.
+#
+#
+# AI CRAWLER POLICY — decided 20 Dec 2026
+# ───────────────────────────────────────
+# Brixgate wants to be cited in AI answers, so every crawler that
+# fetches pages in order to answer a question is allowed: ChatGPT,
+# Perplexity, Claude, Gemini, Copilot and the rest. The crawlers that
+# train on pages are allowed too. For a company whose problem is being
+# found at all, being in the answer is worth more than withholding
+# marketing copy that was written to be spread.
+#
+# Nothing below is a new permission. "User-agent: *" already allowed
+# all of them. They are named so the decision is on the record and
+# survives the day someone edits the group above.
+#
+# WHY THE DISALLOW LIST IS REPEATED UNDER EVERY GROUP
+# A crawler obeys only the most specific User-agent group that matches
+# it. It does NOT inherit anything from "*". A named group with a bare
+# "Allow: /" would therefore hand that crawler the application and
+# certificate URLs that the first group is protecting. Verified, not
+# assumed. Any group added here later must repeat the list as well.
+
 
 User-agent: *
 Allow: /
@@ -14,5 +36,56 @@ Disallow: /certificate.html
 Disallow: /brixer-certificate.html
 Disallow: /certificate-template.html
 Disallow: /verify.html
+
+
+# ─── Answer engines: these fetch a page to cite it ────────────────────
+# This group is the point of the policy. Blocking any of these removes
+# Brixgate from that assistant's answers.
+
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: Meta-ExternalFetcher
+User-agent: Amazonbot
+User-agent: Applebot
+Allow: /
+
+Disallow: /apply.html
+Disallow: /callback.html
+Disallow: /payments/
+Disallow: /certificate.html
+Disallow: /brixer-certificate.html
+Disallow: /certificate-template.html
+Disallow: /verify.html
+
+
+# ─── Training and grounding ───────────────────────────────────────────
+# Google-Extended and Applebot-Extended are not crawlers and fetch
+# nothing. They are permission switches over pages already crawled:
+# Google-Extended covers Gemini and AI Overviews, Applebot-Extended
+# covers Apple Intelligence. Neither affects Google Search ranking.
+# Allowed, so Brixgate can appear in an AI Overview.
+
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
+Allow: /
+
+Disallow: /apply.html
+Disallow: /callback.html
+Disallow: /payments/
+Disallow: /certificate.html
+Disallow: /brixer-certificate.html
+Disallow: /certificate-template.html
+Disallow: /verify.html
+
 
 Sitemap: https://brixgate.com/sitemap.xml
