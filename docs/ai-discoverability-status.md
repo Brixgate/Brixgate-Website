@@ -108,7 +108,7 @@ So: the *fixes* are mostly done; the *measurement and machine-readable layer* is
 | E1 | GA4 installed, receiving `page_view`, no duplicate tagging | **Done 18 Dec** | One GA4 ID, `G-KXCNZMML3L`, loaded centrally from `/tracking.js`. **No duplicate tagging** — exactly one ID site-wide. Also present: Meta Pixel `951051781163603`. LinkedIn Insight is scaffolded but its partner ID is blank, so it does not fire. `tracking.js` now loads on **56/56 pages**. |
 | E2 | Referral reporting; identify traffic from AI platforms | **Done 20 Dec** | No referral review has been done. Referrals from ChatGPT, Perplexity, Gemini, Claude, Copilot and nine others are now detected and reported to GA4, by referrer hostname and by the utm_source ChatGPT appends. Verified on 13 cases. Only the platform name is sent, never the referring URL, which on those sites carries the visitor's prompt. |
 | E3 | Verify conversion events — enquiry, application start/submit | **Done 18–20 Dec** | **There is no `gtag('event', …)` anywhere in the codebase.** The only events firing are GA4's automatic `page_view` and Meta's `PageView`. Application starts, application submissions, enquiry submissions and completed payments are all invisible in GA4 today. Six events written and verified firing in the browser; confirmed arriving in GA4 Realtime by applying on the live site. |
-| E4 | CRM source fields and UTM conventions with the lead | **Handed to marketing** | Requires the lead; no change should be made to CRM workflows without approval. Out of our reach: the CRM belongs to the marketing team and this project has no access to it. The site side is in place - every visit now carries its AI source. What remains is a CRM and process question for whoever owns that system. |
+| E4 | CRM source fields and UTM conventions with the lead | **Site half done 20 Dec — CRM half with marketing** | Requires the lead; no change should be made to CRM workflows without approval. Out of our reach: the CRM belongs to the marketing team and this project has no access to it. The site side is in place - every visit now carries its AI source. What remains is a CRM and process question for whoever owns that system. First-touch attribution is captured and carried: a visit from ChatGPT is remembered for 90 days and travels with the application however many days later it is made. It reaches GA4 on every conversion today. It is also on the applicant payload, inert until the backend adds the columns and landing by itself the day it does. What is left is the CRM end and a UTM naming convention, both of which belong to marketing. |
 | E5 | Document attribution limitations | **Started here** | AI-assisted visits frequently arrive with no referrer and land in GA4 as **direct traffic**. Some platforms pass a referrer, some do not, and none of this is under our control. Any report to management must carry this caveat — the brief is explicit that no AI citation or ranking may be promised. |
 
 ### E — open issues
@@ -207,22 +207,24 @@ Counted from the assignment's own items, not estimated.
 
 **One item is left, and it is not ours to finish.**
 
-**E4 — CRM source fields and UTM conventions.** The CRM belongs to the
-marketing team and this project has no access to it. The site side is
-done: as of 20 December every visit carries the AI platform it came
-from, and conversion events fire on application start, submission and
-payment. What is missing is the other end of the pipe — the fields in
-the CRM that receive a source, and an agreed UTM naming convention so
-two people tagging the same campaign produce the same string.
+**E4 — CRM source fields and UTM conventions.** The site half is done.
+As of 20 December first-touch attribution is captured on arrival, kept
+for 90 days, and carried into the application whenever it is eventually
+made — so a person who finds Brixgate through ChatGPT today and applies
+next week no longer books as "direct". It reports to GA4 on every
+conversion event now, and rides on the applicant payload ready for the
+backend columns.
 
-One piece of that is still ours to build if it is wanted: **first-touch
-attribution does not currently survive the gap between arrival and
-application.** Someone who finds Brixgate through ChatGPT today and
-applies next week arrives at the form with no memory of where they came
-from, so even a fully configured CRM would record that deal as direct.
-Storing the first touch in the browser and carrying it into the
-application payload would close that, and needs a field on the
-application endpoint to land in.
+Two things remain, and both belong to marketing rather than to this
+project: the fields in the CRM that receive a source, and an agreed UTM
+naming convention so two people tagging the same campaign produce the
+same string rather than `dec_launch`, `Dec-Launch` and `december`.
+
+One small backend task sits between the two: adding the columns to the
+applicant record. The values are already being sent and are being
+discarded on arrival, which was checked against the API rather than
+assumed — it ignores fields it does not recognise instead of rejecting
+them, so nothing breaks in the meantime.
 
 ### Still open, for whoever owns them
 

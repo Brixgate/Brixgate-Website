@@ -3748,6 +3748,21 @@ body.ap.ap-dark #back-to-form:hover { background:#132133 !important; border-colo
       applicantBody.program_level = API_LEVEL[applicantLevel] || 'intermediate';
     }
 
+    /* Where this person came from, captured on their first visit and
+       carried here however many days later they actually applied.
+
+       The API ignores fields it does not know, which was checked
+       against it rather than assumed, so this is inert until the
+       backend adds the columns - and lands by itself the day it does.
+       Until then the same values reach GA4 on the conversion events,
+       so nothing is lost in the meantime. */
+    try {
+      if (window.BXAttr) {
+        var _attr = BXAttr.payload();
+        for (var _k in _attr) if (_attr[_k] != null) applicantBody[_k] = _attr[_k];
+      }
+    } catch (e) {}
+
     apiPost('/auth/applicants', applicantBody)
       .then(function(data) {
         console.log('[Brixgate] /auth/applicants response:', JSON.stringify(data));

@@ -187,6 +187,125 @@ if (LINKEDIN_PARTNER_ID && !window.BX_TRACK_NO_PIXEL) {
 }
 
 
+/* ─── FIRST-TOUCH ATTRIBUTION ───────────────────────────────────────────────
+
+   The gap this closes: someone finds Brixgate through ChatGPT on a
+   Tuesday and applies the following week. By then the referrer is long
+   gone, so the application looks like it came from nowhere and the
+   source that actually produced it gets no credit. Marketing cannot fix
+   that from the CRM end - by the time a record exists the evidence has
+   already been thrown away. It has to be kept here, at the moment of
+   arrival.
+
+   So: the FIRST visit is written down and never overwritten, and the
+   most recent visit is kept alongside it. First touch answers "what
+   found this person", last touch answers "what brought them back".
+
+   The window is 90 days, the usual attribution period. After that a
+   returning stranger starts a new first touch, because a referral from
+   four months ago did not produce today's application.
+
+   WHAT IS DELIBERATELY NOT STORED
+   Never the query string. /program-access/ carries an access key in it
+   and the prompt-store pack pages carry a pack id; the path alone is
+   enough to know where someone landed. Never the full referring URL,
+   which on an AI platform contains the person's prompt. Never a name,
+   an email or a phone number - this records where a visit came from,
+   not who it was.
+
+   Degrades to nothing if localStorage is unavailable (private mode, or
+   a browser with storage disabled). Attribution is worth having, not
+   worth an exception on page load.
+   ─────────────────────────────────────────────────────────────────── */
+
+window.BXAttr = (function () {
+  'use strict';
+
+  var KEY  = 'bx_attr_v1';
+  var DAYS = 90;
+
+  function store(read, val) {
+    try {
+      var ls = window.localStorage;
+      if (!ls) return null;
+      if (read) return ls.getItem(KEY);
+      ls.setItem(KEY, val);
+      return val;
+    } catch (e) { return null; }   /* private mode, quota, disabled */
+  }
+
+  /* What this visit looks like. Path only, never the query. */
+  function visit() {
+    var q = {};
+    try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return null; } }; }
+    var host = '';
+    try { if (document.referrer) host = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+
+    /* Our own pages are not a source. A visit that arrives from
+       brixgate.com is the same visit continuing. */
+    var internal = host && host.replace(/^www\./, '') === location.hostname.replace(/^www\./, '');
+    if (internal) host = '';
+
+    var utmS = q.get('utm_source') || '';
+    var src  = BX_AI_SOURCE || utmS || host || 'direct';
+    var med  = q.get('utm_medium') ||
+               (BX_AI_SOURCE ? 'ai_assistant' : (host ? 'referral' : (utmS ? 'unknown' : 'direct')));
+
+    var v = { src: src, med: med, ts: new Date().toISOString().slice(0, 10), lp: location.pathname };
+    if (BX_AI_SOURCE)         v.ai  = BX_AI_SOURCE;
+    if (q.get('utm_campaign')) v.cmp = q.get('utm_campaign');
+    if (q.get('utm_content'))  v.cnt = q.get('utm_content');
+    if (q.get('utm_term'))     v.trm = q.get('utm_term');
+    return v;
+  }
+
+  var now  = visit();
+  var data = null;
+  try { data = JSON.parse(store(true) || 'null'); } catch (e) { data = null; }
+
+  var expired = false;
+  if (data && data.first && data.first.ts) {
+    var age = (Date.now() - new Date(data.first.ts).getTime()) / 86400000;
+    if (!(age >= 0) || age > DAYS) expired = true;
+  }
+  if (!data || !data.first || expired) data = { first: now };
+
+  /* A direct hit should not erase the source that is already recorded:
+     someone who returns by typing the address still came from wherever
+     found them the first time. */
+  if (!(now.src === 'direct' && data.last && data.last.src !== 'direct')) data.last = now;
+
+  store(false, JSON.stringify(data));
+
+  /* Flattened for GA4, which takes no nested objects. */
+  function params() {
+    var f = data.first || {}, l = data.last || {}, o = {};
+    if (f.src) o.first_source   = f.src;
+    if (f.med) o.first_medium   = f.med;
+    if (f.cmp) o.first_campaign = f.cmp;
+    if (f.ts)  o.first_seen     = f.ts;
+    if (l.src) o.last_source    = l.src;
+    if (l.med) o.last_medium    = l.med;
+    return o;
+  }
+
+  /* snake_case, because the API reads snake_case whatever swagger says. */
+  function payload() {
+    var f = data.first || {}, l = data.last || {};
+    return {
+      first_touch_source:   f.src || null,
+      first_touch_medium:   f.med || null,
+      first_touch_campaign: f.cmp || null,
+      first_touch_at:       f.ts  || null,
+      first_touch_landing:  f.lp  || null,
+      last_touch_source:    l.src || null,
+      last_touch_medium:    l.med || null
+    };
+  }
+
+  return { first: data.first, last: data.last, params: params, payload: payload };
+}());
+
 /* ─── 4. CONVERSION EVENTS ──────────────────────────────────────────────────
 
    Until 18 Dec 2026 the site reported page views and nothing else. An
@@ -214,6 +333,14 @@ if (LINKEDIN_PARTNER_ID && !window.BX_TRACK_NO_PIXEL) {
 
 window.bxTrack = function (name, params, meta) {
   params = params || {};
+  /* Every conversion carries what found the person. Set explicitly by a
+     caller wins, so this can always be overridden at the call site. */
+  try {
+    if (window.BXAttr) {
+      var a = BXAttr.params();
+      for (var k in a) if (params[k] === undefined) params[k] = a[k];
+    }
+  } catch (e) {}
   try {
     if (typeof window.gtag === 'function') window.gtag('event', name, params);
   } catch (e) {}
