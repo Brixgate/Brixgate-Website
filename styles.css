@@ -246,6 +246,14 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The nav is fixed, so an element jumped to by #hash would otherwise land
+   underneath it. Keep the heading clear of the nav plus a little breathing
+   room — matches the offset the smooth-scroll handler in script.js uses for
+   same-page anchor clicks. */
+:target {
+  scroll-margin-top: calc(var(--nav-height, 69px) + 20px);
+}
+
 body {
   font-family: var(--font-main);
   background: var(--bg-dark);
