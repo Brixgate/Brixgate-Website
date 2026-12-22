@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI in Human Resources | Brixgate</title>
-  <meta name="description" content="A free three-day practical masterclass in January on using AI across recruitment, HR operations and people analytics. Open to working HR professionals." />
+  <meta name="description" content="Apply for Brixgate's free three-day AI in Human Resources practical masterclass. Exclusive to HR professionals. Professional verification required." />
   <link rel="canonical" href="https://brixgate.com/ai-in-hr/" />
   <link rel="icon" type="image/png" href="/assets/faviii.png" />
   <link rel="stylesheet" href="/styles.css" />
@@ -12,7 +12,7 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AI in Human Resources | Brixgate" />
-  <meta property="og:description" content="A free three-day practical masterclass on AI across recruitment, HR operations and people analytics. For working HR professionals." />
+  <meta property="og:description" content="A free three-day practical masterclass on AI across recruitment, HR operations and people analytics. Exclusive to HR professionals." />
   <meta property="og:url" content="https://brixgate.com/ai-in-hr/" />
   <meta property="og:image" content="https://brixgate.com/assets/og-brixgate.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,241 +22,285 @@
 
 <style>
 /* ============================================================
-   AI IN HUMAN RESOURCES · one programme, read and apply in one page
+   AI IN HUMAN RESOURCES
 
-   Same dark navy shell as /aimasterclass, because arriving here from
-   the community page and arriving there should feel like one product.
-   The difference between them is the money: that one takes a payment,
-   this one takes an application. So the card at the foot of the page
-   is a form, not a price, and nothing here borrows the language of
-   checkout.
+   A port of the team's template, not a rewrite of it. The copy is
+   theirs word for word and the composition is theirs — the arch
+   portrait, the admission pill, the angled tag, the numbered proof
+   band, the light day cards.
 
-   Everything on this page comes from the programme brief. Where the
-   brief is silent -- the dates, the instructors, how many places --
-   the page is silent too.
+   What changed is everything around the content: the site's nav and
+   footer instead of its own, the site's type, and the site's reds.
+   That last one is not taste. #f32658 under white text is 3.7:1 and
+   fails AA, so every red carrying white text here is --red-fill
+   (#D6002C) and every red used as an accent on the dark ground is
+   --red. The page it came from had the same colour doing both jobs.
    ============================================================ */
 .hr {
   --hr-bg:#050C16; --hr-card:#0B1626; --hr-line:#1B2A3E;
   --hr-ink:#F4F7FA; --hr-body:#B9C6D4; --hr-muted:#8295A8;
-  --hr-red:#FF294E;
+  --hr-red:#FF294E; --hr-pink:#F7A0B6;
+  --hr-serif:Georgia, 'Times New Roman', serif;
   background:var(--hr-bg); color:var(--hr-body);
 }
 .hr ::selection { background:rgba(255,41,78,.3); color:#fff; }
-.hr-wrap { width:min(1100px, 92vw); margin:0 auto; }
+.hr-wrap { width:min(1160px, 92vw); margin:0 auto; }
 
 /* ---- hero ---- */
-.hr-hero { padding:64px 0 60px; border-bottom:1px solid var(--hr-line); }
-.hr-hero-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,46%); gap:52px; align-items:center; }
-@media (max-width:900px) { .hr-hero-in { grid-template-columns:1fr; gap:36px; } }
+.hr-hero {
+  position:relative; overflow:hidden; padding:72px 0 64px;
+  background:
+    radial-gradient(ellipse at 82% 15%, rgba(255,41,78,.16), transparent 34%),
+    radial-gradient(ellipse at 12% 88%, rgba(74,81,111,.17), transparent 36%),
+    var(--hr-bg);
+}
+/* The ring from the template. Decorative only, and it sits behind
+   everything, so it is hidden from assistive tech and never takes a
+   click. */
+.hr-hero::after {
+  content:''; position:absolute; width:520px; height:520px; right:-240px; top:40px;
+  border:1px solid rgba(255,41,78,.16); border-radius:50%;
+  box-shadow:0 0 0 45px rgba(255,41,78,.025), 0 0 0 90px rgba(255,41,78,.02);
+  pointer-events:none;
+}
+.hr-hero-in { position:relative; z-index:1; display:grid; grid-template-columns:1.12fr .88fr; gap:58px; align-items:center; }
+@media (max-width:900px) { .hr-hero-in { grid-template-columns:1fr; gap:34px; } .hr-hero { padding:54px 0 48px; } }
 
 .hr-eyebrow {
-  display:inline-flex; align-items:center; gap:10px; margin-bottom:18px;
-  font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--hr-muted);
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:20px;
+  font-size:.74rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--hr-pink);
 }
-.hr-eyebrow::before { content:''; width:26px; height:2px; background:var(--hr-red); flex:none; }
+.hr-eyebrow::before { content:''; width:28px; height:2px; background:var(--hr-red); flex:none; }
 
 .hr-h1 {
-  font-size:clamp(2.1rem, 5vw, 3.4rem); line-height:1.08; letter-spacing:-.035em;
-  font-weight:900; color:var(--hr-ink); max-width:14ch;
+  font-size:clamp(2.6rem, 6.2vw, 4.6rem); line-height:.96; letter-spacing:-.05em;
+  font-weight:900; color:#fff; text-transform:uppercase; max-width:12ch;
 }
 .hr-h1 em { font-style:normal; color:var(--hr-red); }
-.hr-lead { margin-top:20px; font-size:clamp(1rem, 1.6vw, 1.12rem); line-height:1.72; color:var(--hr-body); max-width:62ch; }
-
-/* Four short pairs. 56px between them (the gap /aimasterclass uses for
-   its three) wrapped the fourth onto a line of its own, which reads as
-   an afterthought rather than a fact. */
-.hr-facts {
-  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px 34px; max-width:440px;
-  margin-top:36px; padding-top:28px; border-top:1px solid var(--hr-line);
+.hr-sub {
+  margin-top:20px; font-family:var(--hr-serif);
+  font-size:clamp(1.35rem, 2.5vw, 1.95rem); line-height:1.14; color:#F1DFE5; max-width:22ch;
 }
-.hr-fact { min-width:0; }
-.hr-fact dt { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--hr-muted); }
-.hr-fact dd { margin-top:6px; font-size:1.02rem; font-weight:700; color:var(--hr-ink); }
-@media (max-width:620px) { .hr-facts { gap:18px 34px; } }
+.hr-intro { margin-top:20px; font-size:1rem; line-height:1.7; color:var(--hr-body); max-width:58ch; }
 
-/* Two buttons, one weighted. The group is where the masterclass runs,
-   so it leads; applying is the quieter second step. A ghost button
-   rather than a bare link keeps the pair on one baseline. */
-.hr-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:30px; }
+.hr-actions { display:flex; align-items:center; flex-wrap:wrap; gap:17px; margin-top:30px; }
 .hr-btn {
-  display:inline-flex; align-items:center; gap:9px; padding:13px 24px; border-radius:999px;
-  background:var(--red-fill); color:#fff; font-size:.92rem; font-weight:800; text-decoration:none;
-  transition:transform .15s, box-shadow .15s;
+  display:inline-flex; align-items:center; justify-content:center; gap:11px;
+  padding:16px 24px; border-radius:8px; background:var(--red-fill); color:#fff;
+  font-size:.96rem; font-weight:800; text-decoration:none;
+  box-shadow:0 12px 34px -16px rgba(214,0,44,.9); transition:transform .18s, box-shadow .18s;
 }
-.hr-btn:hover { transform:translateY(-1px); box-shadow:0 12px 28px -14px rgba(214,0,44,.9); }
-.hr-btn svg { transition:transform .15s; flex:none; }
+.hr-btn:hover { transform:translateY(-2px); box-shadow:0 16px 36px -16px rgba(214,0,44,.95); }
+.hr-btn svg { flex:none; transition:transform .18s; }
 .hr-btn:hover svg { transform:translateX(3px); }
-.hr-btn-ghost {
-  background:transparent; color:var(--hr-ink); border:1.5px solid var(--hr-line);
-}
-.hr-btn-ghost:hover { border-color:var(--hr-red); box-shadow:none; }
-.hr-note { font-size:.8rem; color:var(--hr-muted); line-height:1.6; }
+.hr-micro { font-size:.8rem; color:var(--hr-muted); }
 
-/* One radius, one border, no shadow: the page separates its sections
-   with rules, and a glow under the single photo would be the only
-   decoration on it. */
-.hr-shot { margin:0; border-radius:16px; overflow:hidden; border:1px solid var(--hr-line); }
-.hr-shot img { display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:11/9; }
-
-/* ---- body sections ---- */
-.hr-sec { padding:64px 0; border-bottom:1px solid var(--hr-line); }
-.hr-h2 { font-size:clamp(1.4rem, 2.6vw, 1.9rem); line-height:1.22; letter-spacing:-.03em; font-weight:800; color:var(--hr-ink); max-width:20ch; }
-.hr-p { margin-top:16px; font-size:1rem; line-height:1.76; color:var(--hr-body); max-width:66ch; }
-.hr-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; }
-@media (max-width:860px) { .hr-split { grid-template-columns:1fr; gap:36px; } }
-
-/* A pulled-out line of the argument, not a quote from anyone: it is
-   set as a statement so it is never mistaken for a testimonial. */
-.hr-pull {
-  background:var(--hr-card); border:1px solid var(--hr-line); border-radius:16px; padding:28px;
-  font-size:1.26rem; line-height:1.34; font-weight:800; letter-spacing:-.02em; color:var(--hr-ink);
+/* The arch. The template drew an empty frame with a giant "HR"
+   watermark behind it; with a real portrait in it the watermark would
+   only show through the gaps, so the frame holds the photo and the
+   glow stays behind. */
+.hr-side { position:relative; min-height:455px; display:flex; align-items:center; justify-content:center; }
+.hr-glow {
+  position:absolute; width:270px; height:270px; border-radius:50%;
+  background:rgba(255,41,78,.22); filter:blur(70px); top:60px; right:20px; pointer-events:none;
 }
-.hr-pull em { font-style:normal; color:var(--hr-red); }
-
-/* The three days. Numbered because they run in order. */
-.hr-days { counter-reset:day; margin-top:34px; display:grid; gap:0; }
-.hr-days > li {
-  list-style:none; counter-increment:day;
-  display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 22px;
-  padding:26px 0; border-top:1px solid var(--hr-line);
+.hr-frame {
+  position:relative; margin:0; width:min(100%, 430px); height:455px;
+  border-radius:190px 190px 18px 18px; overflow:hidden;
+  background:linear-gradient(145deg, #1A2740, #0B1626 65%);
+  border:1px solid rgba(255,255,255,.16);
 }
-.hr-days > li:last-child { border-bottom:1px solid var(--hr-line); }
-.hr-days > li::before {
-  content:'Day ' counter(day); grid-row:1 / span 3;
-  font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--hr-muted); padding-top:5px; white-space:nowrap;
+.hr-frame img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
+.hr-side-note {
+  position:absolute; right:-8px; top:45px; z-index:2;
+  border:1px solid rgba(255,41,78,.6); background:rgba(5,12,22,.86);
+  padding:13px 18px; border-radius:50px;
+  font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:#FFDCE5; line-height:1.5;
 }
-.hr-days h3 { font-size:1.14rem; font-weight:800; color:var(--hr-ink); letter-spacing:-.02em; }
-.hr-days p { margin-top:7px; font-size:.97rem; line-height:1.68; color:var(--hr-body); max-width:62ch; }
-.hr-days ul { margin:12px 0 0; padding:0; display:grid; gap:7px; }
-.hr-days ul li {
-  display:list-item; list-style:none; padding:0; border:0; margin:0;
-  font-size:.92rem; line-height:1.6; color:var(--hr-muted); padding-left:16px; position:relative;
+.hr-side-note strong { display:block; font-size:.94rem; letter-spacing:0; color:var(--hr-red); }
+.hr-tag {
+  position:absolute; left:-26px; bottom:35px; z-index:2;
+  background:var(--red-fill); color:#fff; padding:14px 20px; border-radius:6px;
+  transform:rotate(-4deg); box-shadow:0 12px 35px rgba(0,0,0,.4);
+  font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
 }
-.hr-days ul li::before {
-  content:''; position:absolute; left:0; top:.6em; width:5px; height:5px; border-radius:50%;
-  background:var(--hr-red); opacity:.75;
+@media (max-width:900px) {
+  .hr-side { min-height:390px; }
+  .hr-frame { height:390px; width:min(100%, 360px); }
+  .hr-side-note { right:0; }
+  .hr-tag { left:0; }
 }
 @media (max-width:560px) {
-  .hr-days > li { grid-template-columns:1fr; gap:0; }
-  .hr-days > li::before { grid-row:auto; margin-bottom:10px; }
+  .hr-side { min-height:340px; }
+  .hr-frame { height:340px; width:82%; margin-left:auto; }
+  .hr-side-note { top:16px; font-size:.62rem; padding:10px 14px; }
+  .hr-tag { font-size:.66rem; bottom:20px; padding:11px 15px; }
 }
 
-/* What you leave with. Two columns of plain rows: boxing each one
-   would give six equal claims six separate frames. */
-.hr-take { margin-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:0 48px; }
-.hr-take li {
-  list-style:none; padding:15px 0; border-top:1px solid var(--hr-line);
-  font-size:.97rem; line-height:1.64; color:var(--hr-ink);
-}
-@media (max-width:760px) { .hr-take { grid-template-columns:1fr; } }
+/* ---- proof band ---- */
+.hr-proof { background:#0B1626; border-top:1px solid var(--hr-line); border-bottom:1px solid var(--hr-line); padding:26px 0; }
+.hr-proof-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+.hr-proof-item { display:flex; align-items:center; gap:13px; padding:4px 10px; }
+.hr-proof-num { font-family:var(--hr-serif); font-size:1.9rem; line-height:1; color:var(--hr-red); flex:none; }
+.hr-proof-item p { font-size:.86rem; line-height:1.4; color:var(--hr-body); }
+.hr-proof-item b { display:block; color:var(--hr-ink); font-weight:700; font-size:.92rem; }
+@media (max-width:820px) { .hr-proof-grid { grid-template-columns:1fr; gap:12px; } }
 
-/* Who it is for. Chips, because these are labels rather than claims. */
-.hr-chips { margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.hr-chips span {
-  border:1px solid var(--hr-line); background:rgba(255,255,255,.025); border-radius:10px;
-  padding:14px 16px; font-size:.92rem; color:var(--hr-ink);
+/* ---- generic sections ---- */
+.hr-sec { padding:76px 0; }
+.hr-kicker { font-size:.7rem; letter-spacing:.17em; text-transform:uppercase; color:var(--hr-red); font-weight:800; margin-bottom:12px; }
+.hr-h2 { font-size:clamp(1.8rem, 4vw, 2.8rem); line-height:1.06; letter-spacing:-.04em; font-weight:800; color:var(--hr-ink); }
+.hr-lead { margin-top:14px; font-size:1rem; line-height:1.7; color:var(--hr-body); max-width:66ch; }
+.hr-head { max-width:46ch; margin-bottom:34px; }
+
+.hr-meaning { display:grid; grid-template-columns:.8fr 1.2fr; gap:60px; align-items:start; }
+@media (max-width:860px) { .hr-meaning { grid-template-columns:1fr; gap:28px; } }
+.hr-card-big { background:linear-gradient(145deg, #15223A, #0B1626); border:1px solid var(--hr-line); border-radius:14px; padding:28px; }
+.hr-card-big p { margin-top:4px; font-family:var(--hr-serif); font-size:1.7rem; line-height:1.14; color:#fff; }
+.hr-card-big em { font-style:normal; color:var(--hr-red); }
+.hr-copy p { margin-top:15px; font-size:1rem; line-height:1.74; color:var(--hr-body); }
+.hr-copy p:first-of-type { margin-top:16px; }
+.hr-copy strong { color:#fff; }
+
+/* ---- the three days (light, as in the template) ---- */
+.hr-days-sec { background:#F4F4F6; color:#171820; }
+.hr-days-sec .hr-h2 { color:#171820; }
+.hr-days-sec .hr-lead { color:#5C5E68; }
+.hr-day-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:34px; }
+@media (max-width:860px) { .hr-day-grid { grid-template-columns:1fr; } }
+.hr-day {
+  position:relative; overflow:hidden; background:#fff; border:1px solid #E4E4E8;
+  border-radius:12px; padding:26px;
 }
+/* The numeral is scenery: the "Day one" label above the title is what
+   actually says which day this is. */
+.hr-day::after {
+  content:attr(data-day); position:absolute; right:14px; top:0;
+  font-family:var(--hr-serif); font-size:5.4rem; line-height:1; color:rgba(214,0,44,.08);
+}
+.hr-day-tag { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--red-ink); font-weight:800; }
+.hr-day h3 { margin:14px 0 11px; font-size:1.3rem; line-height:1.14; letter-spacing:-.03em; color:#171820; max-width:17ch; }
+.hr-day > p { color:#62636D; font-size:.92rem; line-height:1.6; margin-bottom:14px; }
+.hr-day ul { margin:0; padding-left:17px; }
+.hr-day li { margin:7px 0; color:#42434C; font-size:.86rem; line-height:1.5; }
+
+/* ---- outcomes ---- */
+.hr-outcomes { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; margin-top:28px; }
+.hr-outcome { display:flex; gap:13px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--hr-line); color:var(--hr-body); font-size:.95rem; line-height:1.6; }
+.hr-tick { color:var(--hr-red); font-weight:900; font-size:1.05rem; line-height:1.4; flex:none; }
+@media (max-width:760px) { .hr-outcomes { grid-template-columns:1fr; } }
+
+/* ---- audience ---- */
+.hr-audience { background:#0A1322; }
+.hr-aud-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+@media (max-width:860px) { .hr-aud-grid { grid-template-columns:1fr; gap:32px; } }
+.hr-chips { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:24px; }
+.hr-chips span { border:1px solid var(--hr-line); background:rgba(255,255,255,.025); border-radius:8px; padding:15px; font-size:.86rem; color:var(--hr-ink); }
 @media (max-width:560px) { .hr-chips { grid-template-columns:1fr; } }
+.hr-verify { background:linear-gradient(120deg, rgba(255,41,78,.13), rgba(255,41,78,.035)); border:1px solid rgba(255,41,78,.48); border-radius:14px; padding:28px; }
+.hr-verify .hr-label { font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--hr-pink); font-weight:800; }
+.hr-verify h3 { margin:12px 0; font-size:1.5rem; line-height:1.08; letter-spacing:-.03em; color:var(--hr-ink); }
+.hr-verify > p { color:var(--hr-body); font-size:.92rem; line-height:1.65; }
+.hr-steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:15px; margin-top:28px; }
+@media (max-width:620px) { .hr-steps { grid-template-columns:1fr; } }
+.hr-step { border-top:2px solid var(--hr-red); padding:14px 2px 0; }
+.hr-step b { display:block; font-size:.86rem; color:var(--hr-ink); margin-bottom:5px; }
+.hr-step span { font-size:.84rem; color:var(--hr-muted); line-height:1.55; }
 
-.hr-verify { background:var(--hr-card); border:1px solid var(--hr-line); border-radius:16px; padding:28px; }
-.hr-verify .hr-label { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--hr-red); }
-.hr-verify h3 { margin-top:12px; font-size:1.24rem; font-weight:800; color:var(--hr-ink); letter-spacing:-.02em; line-height:1.24; }
-.hr-verify p { margin-top:12px; font-size:.94rem; line-height:1.7; color:var(--hr-body); }
-.hr-steps { margin-top:24px; display:grid; gap:14px; }
-.hr-step { border-top:2px solid var(--hr-red); padding-top:12px; }
-.hr-step b { display:block; font-size:.88rem; color:var(--hr-ink); }
-.hr-step span { display:block; margin-top:4px; font-size:.88rem; color:var(--hr-muted); line-height:1.6; }
+/* ---- apply (light, as in the template) ---- */
+.hr-apply { background:#F5F5F7; color:#171820; }
+.hr-apply .hr-h2 { color:#171820; }
+.hr-apply .hr-lead { color:#5C5E68; }
+.hr-apply-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:48px; align-items:start; }
+@media (max-width:940px) { .hr-apply-grid { grid-template-columns:1fr; gap:32px; } }
+.hr-aside { background:#0B1626; color:#fff; border-radius:14px; padding:28px; position:sticky; top:20px; }
+@media (max-width:940px) { .hr-aside { position:static; } }
+.hr-aside .hr-small-red { color:var(--hr-pink); font-weight:800; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; }
+.hr-aside h3 { margin:14px 0; font-family:var(--hr-serif); font-size:1.75rem; line-height:1.12; color:#fff; }
+.hr-aside p { font-size:.92rem; line-height:1.65; color:#C6C7CF; margin-top:12px; }
+.hr-aside strong { color:#fff; }
 
-/* ---- apply ---- */
-.hr-apply { padding:72px 0 88px; }
-.hr-apply-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:56px; align-items:start; }
-@media (max-width:940px) {
-  .hr-apply-in { grid-template-columns:1fr; gap:36px; }
-  .hr-apply-in > aside { max-width:560px; }
+.hr-form { background:#fff; border:1px solid #E1E1E6; border-radius:14px; padding:30px; box-shadow:0 18px 55px rgba(15,16,20,.06); }
+.hr-form h3 { font-size:1.4rem; letter-spacing:-.03em; color:#171820; }
+.hr-form > p { margin:6px 0 22px; font-size:.86rem; color:#696B75; }
+.hr-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:560px) { .hr-grid { grid-template-columns:1fr; } }
+.hr-field { display:flex; flex-direction:column; gap:7px; min-width:0; }
+.hr-field.full { grid-column:1 / -1; }
+@media (max-width:560px) { .hr-field.full { grid-column:auto; } }
+.hr-field label { font-size:.76rem; font-weight:800; color:#343640; }
+.hr-field input, .hr-field select {
+  width:100%; padding:13px 12px; border:1.5px solid #D9DAE0; border-radius:7px;
+  font:inherit; font-size:.9rem; color:#171820; background:#fff; outline:none;
 }
-.hr-recap { margin:30px 0 0; max-width:46ch; }
-.hr-recap > div { display:grid; grid-template-columns:104px minmax(0,1fr); gap:18px; padding:16px 0; border-top:1px solid var(--hr-line); }
-.hr-recap > div:last-child { border-bottom:1px solid var(--hr-line); }
-.hr-recap dt { font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--hr-muted); padding-top:3px; }
-.hr-recap dd { margin:0; font-size:.94rem; color:var(--hr-ink); line-height:1.6; }
-@media (max-width:620px) { .hr-recap > div { grid-template-columns:1fr; gap:5px; } }
-
-.hr-card { background:var(--hr-card); border:1px solid var(--hr-line); border-radius:16px; padding:30px 28px 28px; }
-.hr-for { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--hr-muted); }
-.hr-prog { margin-top:8px; font-size:1.06rem; font-weight:800; color:var(--hr-ink); line-height:1.4; }
-.hr-free { margin-top:16px; font-size:1.9rem; font-weight:900; letter-spacing:-.03em; line-height:1; color:#fff; }
-.hr-free-sub { margin-top:9px; font-size:.8rem; color:var(--hr-muted); line-height:1.6; }
-
-.hr-card label { display:block; font-size:.78rem; font-weight:700; color:var(--hr-ink); margin:16px 0 6px; }
-.hr-card input[type=text],
-.hr-card input[type=email],
-.hr-card input[type=tel],
-.hr-card select {
-  width:100%; padding:12px 14px; border-radius:12px;
-  border:1.5px solid var(--hr-line); background:#071020; font:inherit; color:var(--hr-ink);
-}
-.hr-card input::placeholder { color:#6B7F94; }
-.hr-card input:focus, .hr-card select:focus { outline:0; border-color:var(--hr-red); background:#0A1524; }
-.hr-card input.is-bad, .hr-card select.is-bad { border-color:var(--hr-red); background:rgba(255,41,78,.08); }
+.hr-field input:focus, .hr-field select:focus { border-color:var(--red-ink); box-shadow:0 0 0 3px rgba(214,0,44,.1); }
+.hr-field input.is-bad, .hr-field select.is-bad { border-color:var(--red-ink); background:rgba(214,0,44,.05); }
+.hr-field small { font-size:.72rem; color:#777984; line-height:1.45; }
 /* Drawn chevron with room kept for it: the native arrow sits hard
    against the field edge. */
-.hr-card select {
-  cursor:pointer; appearance:none; -webkit-appearance:none; -moz-appearance:none;
-  padding-right:38px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238295A8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+.hr-field select {
+  cursor:pointer; appearance:none; -webkit-appearance:none; -moz-appearance:none; padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23696B75' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat:no-repeat; background-position:right 14px center;
 }
-.hr-row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.hr-row2 label { margin-top:16px; }
-@media (max-width:400px) { .hr-row2 { grid-template-columns:1fr; gap:0; } }
-.hr-phone { display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:start; }
-.hr-phone select { padding-left:12px; padding-right:30px; background-position:right 10px center; }
-.hr-hint { margin-top:6px; font-size:.76rem; color:var(--hr-muted); line-height:1.55; }
-/* The same hint inside a recap row is a <span>, which is inline: without
-   this it runs on from the end of the line above it. */
-.hr-recap .hr-hint { display:block; }
-
-.hr-err { display:none; color:#FF8FA3; font-size:.76rem; font-weight:600; margin-top:5px; }
-.hr-err.on { display:block; }
-
-.hr-card label.hr-agree {
-  display:flex; gap:10px; align-items:flex-start; margin:18px 0 4px;
-  padding:3px 0; cursor:pointer; font-size:.84rem; color:var(--hr-body); line-height:1.6;
-}
-.hr-card label.hr-agree input { flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:var(--red-fill); }
-
+.hr-consent { display:flex; gap:11px; align-items:flex-start; margin:18px 0 4px; padding:3px 0; cursor:pointer; color:#5B5D67; font-size:.8rem; line-height:1.55; }
+.hr-consent input { flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:var(--red-fill); }
 .hr-submit {
-  width:100%; margin-top:18px; padding:14px 20px; border:0; border-radius:999px;
+  width:100%; margin-top:16px; padding:15px 20px; border:0; border-radius:8px;
   background:var(--red-fill); color:#fff; font:inherit; font-size:.95rem; font-weight:800; cursor:pointer;
-  transition:transform .15s, box-shadow .15s;
+  box-shadow:0 12px 34px -16px rgba(214,0,44,.9); transition:transform .18s, box-shadow .18s;
 }
-.hr-submit:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 12px 28px -14px rgba(214,0,44,.9); }
-.hr-submit:disabled { opacity:.55; cursor:not-allowed; }
-
+.hr-submit:hover:not(:disabled) { transform:translateY(-2px); }
+.hr-submit:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+.hr-form-note { margin-top:12px; font-size:.72rem; color:#777984; text-align:center; line-height:1.5; }
+.hr-err { display:none; color:var(--red-ink); font-size:.74rem; font-weight:700; }
+.hr-err.on { display:block; }
 .hr-msg { margin-top:12px; font-size:.84rem; line-height:1.6; display:none; }
 .hr-msg.on { display:block; }
-.hr-msg.err { color:#FF8FA3; }
-.hr-msg.info { color:var(--hr-muted); }
+.hr-msg.err { color:var(--red-ink); }
+.hr-msg.info { color:#696B75; }
 
-.hr-state { padding:34px 26px; text-align:center; }
-.hr-state h2 { font-size:1.06rem; color:var(--hr-ink); font-weight:800; line-height:1.4; }
-.hr-state p { margin-top:10px; font-size:.9rem; color:var(--hr-muted); line-height:1.65; }
-.hr-state .hr-btn { margin-top:18px; }
-.hr-state a:not(.hr-btn) { color:#FF8FA3; font-weight:600; }
+/* The holding and thank-you states live in the same card as the form,
+   so the page never shows an application box with nothing behind it. */
+.hr-state { text-align:center; padding:16px 6px 10px; }
+.hr-state h3 { font-size:1.3rem; line-height:1.25; color:#171820; }
+.hr-state p { margin-top:11px; font-size:.9rem; color:#62636D; line-height:1.65; }
+.hr-state .hr-btn { margin-top:20px; }
 
 /* ---- faq ---- */
-.hr-faq { margin-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:26px 48px; }
-.hr-faq > div { border-top:1px solid var(--hr-line); padding-top:16px; }
-.hr-faq h3 { font-size:.98rem; font-weight:800; color:var(--hr-ink); line-height:1.4; }
-.hr-faq p { margin-top:7px; font-size:.92rem; line-height:1.68; color:var(--hr-body); }
+.hr-faq { display:grid; grid-template-columns:1fr 1fr; gap:26px 48px; margin-top:30px; }
 @media (max-width:760px) { .hr-faq { grid-template-columns:1fr; gap:22px; } }
+.hr-faq > div { border-top:1px solid var(--hr-line); padding-top:17px; }
+.hr-faq h3 { font-size:.98rem; font-weight:800; color:var(--hr-ink); line-height:1.4; }
+.hr-faq p { margin-top:7px; font-size:.9rem; line-height:1.65; color:var(--hr-body); }
 
 /* ---- closing ---- */
-.hr-end { padding:72px 0 80px; text-align:center; }
-.hr-end .hr-h2 { margin:0 auto; max-width:24ch; }
-.hr-end .hr-p { margin:16px auto 0; max-width:54ch; }
-.hr-end .hr-actions { justify-content:center; }
+.hr-end {
+  text-align:center; padding:76px 0;
+  background:radial-gradient(ellipse at center, rgba(255,41,78,.15), transparent 55%), #081120;
+}
+.hr-end h2 { font-family:var(--hr-serif); font-size:clamp(2rem, 5vw, 3.2rem); line-height:1.06; color:#fff; margin:0 auto; max-width:19ch; font-weight:400; }
+.hr-end p { margin:16px auto 0; max-width:56ch; color:var(--hr-body); font-size:1rem; line-height:1.7; }
+.hr-end .hr-actions { justify-content:center; margin-top:26px; }
+/* Their footer carried this line. Ours is shared across 45 pages, so it
+   lives here instead, where it is still the last thing read. */
+.hr-disclaimer { margin:34px auto 0; max-width:62ch; font-size:.76rem; line-height:1.6; color:var(--hr-muted); }
+
+/* Their sticky apply bar. It hides itself once the form is on screen —
+   a bar urging you to apply, over the form you are filling in, is just
+   something in the way. */
+.hr-bar {
+  position:fixed; left:0; right:0; bottom:0; z-index:40; display:none;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(5,12,22,.94); border-top:1px solid var(--hr-line);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transform:translateY(0); transition:transform .22s ease;
+}
+.hr-bar[hidden] { display:none; }
+.hr-bar.is-down { transform:translateY(110%); }
+.hr-bar .hr-btn { width:100%; }
+@media (max-width:760px) { .hr-bar { display:block; } .hr .footer { padding-bottom:84px; } }
+@media (prefers-reduced-motion:reduce) { .hr-bar { transition:none; } }
 </style>
 </head>
 <body class="hr">
@@ -300,168 +344,173 @@
     <div class="hr-wrap hr-hero-in">
      <div>
       <div class="hr-eyebrow">A practical masterclass for HR professionals</div>
-      <h1 class="hr-h1">AI in <em>Human</em> Resources</h1>
-      <p class="hr-lead">
-        Three days on using AI across recruitment, the HR work you repeat every week, and the
-        people data you already hold &mdash; so there is more room for the part of the job that
-        is actually about people.
-      </p>
-
-      <dl class="hr-facts">
-        <!-- DATES: set in two places on this page, here and in the recap
-             beside the form, plus the card in community-sessions.json. -->
-        <div class="hr-fact"><dt>Dates</dt><dd data-dates>January</dd></div>
-        <div class="hr-fact"><dt>Length</dt><dd>Three days</dd></div>
-        <div class="hr-fact"><dt>Format</dt><dd>Live</dd></div>
-        <div class="hr-fact"><dt>Cost</dt><dd>Free</dd></div>
-      </dl>
-
+      <h1 class="hr-h1">AI IN <em>HUMAN</em><br />RESOURCES</h1>
+      <p class="hr-sub">From traditional HR to intelligent people operations.</p>
+      <p class="hr-intro">Discover practical ways to use artificial intelligence across recruitment, everyday HR
+        operations and people analytics, and make more room for the work that matters most: people.</p>
       <div class="hr-actions">
-        <a class="hr-btn" data-group href="https://chat.whatsapp.com/CMDsYKEaErP18CcbS1u5Hi?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
-          Join the group
+        <a class="hr-btn" href="#apply">Apply for a place
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="18" y2="12"/><polyline points="12 6 18 12 12 18"/>
           </svg>
         </a>
-        <a class="hr-btn hr-btn-ghost" href="#apply">Apply for a place</a>
+        <span class="hr-micro">Free &middot; Three days &middot; Limited places</span>
       </div>
-      <p class="hr-note" style="margin-top:14px">Free to attend. The sessions run in the group.</p>
      </div>
 
-     <!-- eager: largest thing in the first viewport, so deferring it
-          only makes the page slower to feel ready. -->
-     <figure class="hr-shot">
-       <img src="/assets/course/present.webp"
-            alt="A practitioner leading a live session for a room of people with laptops"
-            width="1100" height="733" loading="eager" decoding="async" />
-     </figure>
+     <div class="hr-side">
+       <div class="hr-glow" aria-hidden="true"></div>
+       <!-- eager: largest thing in the first viewport, so deferring it only
+            makes the page slower to feel ready. -->
+       <figure class="hr-frame">
+         <img src="/assets/course/hr-hero.webp"
+              alt="An HR professional in a light blue blazer, arms folded, facing the camera"
+              width="445" height="770" loading="eager" decoding="async" />
+       </figure>
+       <div class="hr-side-note"><strong>HR professionals</strong>Application-led admission</div>
+       <div class="hr-tag">Work smarter. Lead better.</div>
+     </div>
     </div>
   </header>
 
 
-  <!-- ====== WHAT IT IS ====== -->
+  <!-- ====== PROOF ====== -->
+  <section class="hr-proof">
+    <div class="hr-wrap hr-proof-grid">
+      <div class="hr-proof-item"><span class="hr-proof-num">01</span>
+        <p><b>Free to attend</b>Three-day practical masterclass</p></div>
+      <div class="hr-proof-item"><span class="hr-proof-num">02</span>
+        <p><b>Exclusive to HR professionals</b>Professional verification required</p></div>
+      <div class="hr-proof-item"><span class="hr-proof-num">03</span>
+        <p><b>Application-based</b>Participation is subject to approval</p></div>
+    </div>
+  </section>
+
+
+  <!-- ====== WHY THIS MATTERS ====== -->
   <section class="hr-sec">
-    <div class="hr-wrap hr-split">
-      <div class="hr-pull">
-        AI should make HR work <em>smarter</em>. It should not make the human part of HR disappear.
+    <div class="hr-wrap hr-meaning">
+      <div class="hr-card-big">
+        <div class="hr-kicker">Why this matters</div>
+        <p>AI should make HR work <em>smarter</em>, not make the human side of HR disappear.</p>
       </div>
-      <div>
-        <h2 class="hr-h2">A more intelligent way to get HR work done</h2>
-        <p class="hr-p">
-          AI in Human Resources means using AI to support the work HR teams already do: recruitment,
-          onboarding, documentation, employee insight and workforce planning.
-        </p>
-        <p class="hr-p">
-          It can cut down repetitive work, organise information, and surface patterns in what you
-          already hold. That leaves more time for judgement, for employee experience, and for the
-          decisions nobody should be automating.
-        </p>
-        <p class="hr-p">
-          This masterclass is about applying it. Where AI helps, how to use it responsibly, and how
-          to get a workflow out of it that survives contact with a real week.
-        </p>
+      <div class="hr-copy">
+        <div class="hr-kicker">What is AI in Human Resources?</div>
+        <h2 class="hr-h2">A more intelligent way to get HR work done.</h2>
+        <p>AI in Human Resources means using artificial intelligence to support and improve the work HR teams
+          already do, from recruitment and onboarding to documentation, employee insights and workforce planning.</p>
+        <p>It can help reduce repetitive tasks, organise information, speed up routine work and surface useful
+          patterns. That gives HR professionals more time to focus on sound judgement, employee experience and
+          organisational priorities.</p>
+        <p><strong>This masterclass is about practical application.</strong> You will explore where AI can help,
+          how to use it responsibly and how to bring useful workflows into your day-to-day work.</p>
       </div>
     </div>
   </section>
 
 
   <!-- ====== THE THREE DAYS ====== -->
-  <section class="hr-sec">
+  <section class="hr-sec hr-days-sec">
     <div class="hr-wrap">
-      <h2 class="hr-h2">Three days, three parts of the job</h2>
-      <p class="hr-p">
-        A practical run through the employee lifecycle, from finding people to deciding things about them.
-      </p>
+      <div class="hr-head">
+        <div class="hr-kicker">The three-day learning experience</div>
+        <h2 class="hr-h2">Three days. Three essential areas of modern HR.</h2>
+        <p class="hr-lead">A focused, practical introduction to applying AI across the employee lifecycle, from
+          finding talent to supporting better people decisions.</p>
+      </div>
 
-      <ol class="hr-days">
-        <li>
-          <h3>Recruitment and talent acquisition</h3>
-          <p>Running a more organised hiring process without handing the judgement over.</p>
+      <div class="hr-day-grid">
+        <article class="hr-day" data-day="01">
+          <div class="hr-day-tag">Day one</div>
+          <h3>AI-powered recruitment &amp; talent acquisition</h3>
+          <p>Explore how AI can support a more organised, efficient recruitment process.</p>
           <ul>
             <li>Job descriptions and role requirements</li>
-            <li>Organising and screening applications</li>
+            <li>Candidate application organisation and screening support</li>
             <li>Interview questions and assessment frameworks</li>
-            <li>Candidate communication and coordination</li>
-            <li>Bias-aware, responsible AI-assisted hiring</li>
+            <li>Candidate communication and recruitment coordination</li>
+            <li>Bias-aware and responsible AI-assisted hiring</li>
           </ul>
-        </li>
-        <li>
-          <h3>HR automation and everyday operations</h3>
-          <p>Taking the administration you repeat every week and handing the repetitive part of it to something else.</p>
+        </article>
+        <article class="hr-day" data-day="02">
+          <div class="hr-day-tag">Day two</div>
+          <h3>HR automation &amp; intelligent operations</h3>
+          <p>Discover ways to reduce repetitive administration and streamline everyday HR work.</p>
           <ul>
-            <li>Onboarding and documentation</li>
-            <li>Policies, handbooks and internal communication</li>
+            <li>Employee onboarding and documentation</li>
+            <li>HR policies, handbooks and internal communication</li>
             <li>AI assistants for recurring HR tasks</li>
-            <li>Handling employee requests and enquiries</li>
-            <li>Reports, summaries and prompts you can reuse</li>
+            <li>Workflow ideas for employee requests and enquiries</li>
+            <li>Reports, summaries and reusable prompts</li>
           </ul>
-        </li>
-        <li>
-          <h3>People analytics and strategic HR</h3>
-          <p>Turning the workforce information you already hold into something a leadership team can act on.</p>
+        </article>
+        <article class="hr-day" data-day="03">
+          <div class="hr-day-tag">Day three</div>
+          <h3>People analytics, performance &amp; strategic HR</h3>
+          <p>See how AI can help turn workforce information into useful insights.</p>
           <ul>
             <li>Employee feedback and engagement analysis</li>
             <li>Performance review and development support</li>
             <li>Workforce trends and retention signals</li>
             <li>HR reporting and management summaries</li>
-            <li>Privacy, human oversight and responsible use</li>
+            <li>Privacy, human oversight and responsible AI</li>
           </ul>
-        </li>
-      </ol>
+        </article>
+      </div>
     </div>
   </section>
 
 
-  <!-- ====== WHAT YOU LEAVE WITH ====== -->
+  <!-- ====== PRACTICAL TAKEAWAYS ====== -->
   <section class="hr-sec">
     <div class="hr-wrap">
-      <h2 class="hr-h2">What you leave with</h2>
-      <p class="hr-p">
-        The point is not a tour of the tools. It is knowing where they fit in work you are
-        already accountable for.
-      </p>
-      <ul class="hr-take">
-        <li>Practical uses for AI across recruitment and people operations.</li>
-        <li>Clearer prompts for the HR writing you do every week.</li>
-        <li>An eye for which of your processes is worth automating.</li>
-        <li>Ways to read employee and workforce information more usefully.</li>
-        <li>The risks around privacy, bias and sensitive employee data.</li>
-        <li>A clear line where human judgement has to stay.</li>
-      </ul>
+      <div class="hr-head">
+        <div class="hr-kicker">Practical takeaways</div>
+        <h2 class="hr-h2">Leave with ideas you can put to work.</h2>
+        <p class="hr-lead">The goal is not simply to introduce AI tools. It is to help you understand where they
+          fit into real HR responsibilities.</p>
+      </div>
+      <div class="hr-outcomes">
+        <div class="hr-outcome"><span class="hr-tick" aria-hidden="true">&#8599;</span><span>Understand practical AI use cases across recruitment and people operations.</span></div>
+        <div class="hr-outcome"><span class="hr-tick" aria-hidden="true">&#8599;</span><span>Write clearer prompts for common HR tasks and documentation.</span></div>
+        <div class="hr-outcome"><span class="hr-tick" aria-hidden="true">&#8599;</span><span>Identify repetitive processes that could be simplified or automated.</span></div>
+        <div class="hr-outcome"><span class="hr-tick" aria-hidden="true">&#8599;</span><span>Explore how to interpret employee and workforce information more effectively.</span></div>
+        <div class="hr-outcome"><span class="hr-tick" aria-hidden="true">&#8599;</span><span>Recognise risks around privacy, bias and the use of sensitive employee data.</span></div>
+        <div class="hr-outcome"><span class="hr-tick" aria-hidden="true">&#8599;</span><span>Know where human judgement must remain central to HR decisions.</span></div>
+      </div>
     </div>
   </section>
 
 
-  <!-- ====== WHO IT IS FOR ====== -->
-  <section class="hr-sec">
-    <div class="hr-wrap hr-split">
+  <!-- ====== WHO SHOULD APPLY ====== -->
+  <section class="hr-sec hr-audience">
+    <div class="hr-wrap hr-aud-grid">
       <div>
-        <h2 class="hr-h2">For people whose work is people</h2>
-        <p class="hr-p">
-          It is built for professionals currently working in HR and the functions around it.
-        </p>
+        <div class="hr-kicker">Who should apply?</div>
+        <h2 class="hr-h2">For people whose work is people.</h2>
+        <p class="hr-lead">This masterclass is intended for professionals currently working in HR and closely
+          related people functions.</p>
         <div class="hr-chips">
-          <span>HR Managers and Officers</span>
-          <span>Talent Acquisition and Recruiters</span>
-          <span>People Operations</span>
-          <span>Learning and Development</span>
-          <span>Employee Experience</span>
+          <span>HR Managers &amp; HR Officers</span>
+          <span>Talent Acquisition &amp; Recruiters</span>
+          <span>People Operations Teams</span>
+          <span>Learning &amp; Development</span>
+          <span>Employee Experience Professionals</span>
           <span>HR Business Partners</span>
         </div>
       </div>
 
       <aside class="hr-verify">
-        <div class="hr-label">Applications and selection</div>
-        <h3>Open to HR professionals</h3>
-        <p>
-          Apply with your work email and the function you sit in. Applications are reviewed, and a
-          place is not guaranteed by applying.
-        </p>
+        <div class="hr-label">Important &middot; Application &amp; selection</div>
+        <h3>Exclusive to HR professionals.</h3>
+        <p>All applicants will undergo professional verification. You will be asked to provide your work details
+          and professional email address. Applications will be reviewed, and participation is subject to approval.
+          Places are limited.</p>
         <div class="hr-steps">
-          <div class="hr-step"><b>01 &middot; Apply</b><span>Your name, work email and HR function.</span></div>
-          <div class="hr-step"><b>02 &middot; Review</b><span>We check the role you work in.</span></div>
-          <div class="hr-step"><b>03 &middot; Confirmation</b><span>Approved applicants get the joining details.</span></div>
+          <div class="hr-step"><b>01 &middot; Apply</b><span>Submit your professional details.</span></div>
+          <div class="hr-step"><b>02 &middot; Verification</b><span>We review your HR role and work information.</span></div>
+          <div class="hr-step"><b>03 &middot; Confirmation</b><span>Approved applicants receive next steps.</span></div>
         </div>
       </aside>
     </div>
@@ -469,42 +518,97 @@
 
 
   <!-- ====== APPLY ====== -->
-  <section class="hr-apply" id="apply">
-    <div class="hr-wrap hr-apply-in">
-      <div>
-        <h2 class="hr-h2">Apply for a place</h2>
-        <p class="hr-p">It is free to attend, and the places are reviewed rather than first-come.</p>
-
-        <!-- A recap at the decision point, so nobody has to scroll back up
-             to check what they are applying for. Every line restates
-             something already on this page: no new claim enters here. -->
-        <dl class="hr-recap">
-          <div>
-            <dt>When</dt>
-            <dd data-dates>January &middot; three days &middot; live<span class="hr-hint">The exact dates are announced in the group.</span></dd>
-          </div>
-          <div>
-            <dt>What's covered</dt>
-            <dd>Recruitment, the HR work you repeat every week, and the people data you already hold.</dd>
-          </div>
-          <div>
-            <dt>Cost</dt>
-            <dd>Free. There is nothing to pay at any point.</dd>
-          </div>
-          <div>
-            <dt>After you apply</dt>
-            <dd>We review it and send the joining details to your work email.</dd>
-          </div>
-        </dl>
+  <section class="hr-sec hr-apply" id="apply">
+    <div class="hr-wrap">
+      <div class="hr-head">
+        <div class="hr-kicker">Applications are open</div>
+        <h2 class="hr-h2">Take your place in the conversation.</h2>
+        <p class="hr-lead">The masterclass is free, but participation is selective. Complete the short application
+          below to be considered.</p>
       </div>
 
-      <aside>
-        <div class="hr-card" id="hr-box">
-          <div class="hr-state">
-            <h2>Loading&hellip;</h2>
-          </div>
+      <div class="hr-apply-grid">
+        <aside class="hr-aside">
+          <div class="hr-small-red">Brixgate &middot; AI in Human Resources</div>
+          <h3>Bring AI into the work you already do.</h3>
+          <p>Three days of practical learning focused on recruitment, HR operations and people analytics.</p>
+          <p><strong>Free masterclass. Limited places.</strong></p>
+          <p>Professional verification is required. Submission of an application does not guarantee admission.</p>
+        </aside>
+
+        <div class="hr-form" id="hr-box">
+          <h3>Apply for a place</h3>
+          <p>Tell us a little about your current professional role.</p>
+
+          <form id="hr-form" novalidate>
+            <div class="hr-grid">
+              <div class="hr-field">
+                <label for="hr-name">Full name *</label>
+                <input id="hr-name" name="fullName" autocomplete="name" placeholder="Your full name" required>
+                <div class="hr-err" data-for="name"></div>
+              </div>
+              <div class="hr-field">
+                <label for="hr-email">Work email address *</label>
+                <input id="hr-email" name="workEmail" type="email" autocomplete="email" placeholder="name@organisation.com" required>
+                <small>Please use your organisation&rsquo;s email address.</small>
+                <div class="hr-err" data-for="email"></div>
+              </div>
+              <div class="hr-field">
+                <label for="hr-title">Current job title *</label>
+                <input id="hr-title" name="jobTitle" autocomplete="organization-title" placeholder="e.g. HR Manager" required>
+                <div class="hr-err" data-for="job_title"></div>
+              </div>
+              <div class="hr-field">
+                <label for="hr-org">Organisation *</label>
+                <input id="hr-org" name="organisation" autocomplete="organization" placeholder="Company or organisation name" required>
+                <div class="hr-err" data-for="organisation"></div>
+              </div>
+              <div class="hr-field">
+                <label for="hr-function">Your HR function *</label>
+                <select id="hr-function" name="function" required>
+                  <option value="">Select your function</option>
+                  <option>Human Resources / HR Management</option>
+                  <option>Talent Acquisition / Recruitment</option>
+                  <option>People Operations</option>
+                  <option>Learning &amp; Development</option>
+                  <option>Employee Experience / Engagement</option>
+                  <option>HR Business Partner</option>
+                  <option>Other HR function</option>
+                </select>
+                <div class="hr-err" data-for="current_role"></div>
+              </div>
+              <div class="hr-field">
+                <label for="hr-exp">Years of HR experience *</label>
+                <select id="hr-exp" name="experience" required>
+                  <option value="">Select experience</option>
+                  <option>Less than 1 year</option>
+                  <option>1&ndash;3 years</option>
+                  <option>4&ndash;6 years</option>
+                  <option>7&ndash;10 years</option>
+                  <option>More than 10 years</option>
+                </select>
+                <div class="hr-err" data-for="years_of_experience"></div>
+              </div>
+              <div class="hr-field full">
+                <label for="hr-linkedin">LinkedIn profile (optional)</label>
+                <input id="hr-linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/your-profile">
+                <div class="hr-err" data-for="linkedin_url"></div>
+              </div>
+            </div>
+
+            <label class="hr-consent"><input type="checkbox" id="hr-agree" required>
+              <span>I confirm that the professional information provided is accurate and understand that
+                applications are subject to verification and approval.</span></label>
+            <div class="hr-err" data-for="agreed"></div>
+
+            <button class="hr-submit" id="hr-go" type="submit">Submit application
+              <span aria-hidden="true">&rarr;</span></button>
+            <div class="hr-msg" id="hr-msg"></div>
+            <p class="hr-form-note">Your details should only be used to assess your application and communicate
+              about this masterclass.</p>
+          </form>
         </div>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -512,32 +616,26 @@
   <!-- ====== FAQ ====== -->
   <section class="hr-sec">
     <div class="hr-wrap">
-      <h2 class="hr-h2">A few things worth knowing</h2>
+      <div class="hr-head">
+        <div class="hr-kicker">A few things to know</div>
+        <h2 class="hr-h2">Frequently asked questions.</h2>
+      </div>
       <div class="hr-faq">
-        <div>
-          <h3>Is it really free?</h3>
-          <p>Yes. There is no fee and nothing to pay at any stage.</p>
-        </div>
-        <div>
-          <h3>Can anyone apply?</h3>
-          <p>It is built for people currently working in HR and related people functions. Applications are reviewed.</p>
-        </div>
-        <div>
-          <h3>Does applying guarantee a place?</h3>
-          <p>No. Every application is read, and a place depends on that review.</p>
-        </div>
-        <div>
-          <h3>Do I need a technical background?</h3>
-          <p>No. Nothing here assumes you can code. It is about applying AI to HR work.</p>
-        </div>
-        <div>
-          <h3>What do the three days cover?</h3>
-          <p>Recruitment and talent acquisition, HR automation and everyday operations, then people analytics and strategic HR.</p>
-        </div>
-        <div>
-          <h3>How do I get the joining details?</h3>
-          <p>They go to the work email you apply with, and the sessions themselves run in the WhatsApp group.</p>
-        </div>
+        <div><h3>Is the masterclass free?</h3>
+          <p>Yes. The three-day AI in Human Resources masterclass is free for approved participants. Places are limited.</p></div>
+        <div><h3>Can anyone apply?</h3>
+          <p>The programme is intended for current HR professionals and people working in recognised HR and
+            people-related functions. Applications are professionally verified.</p></div>
+        <div><h3>Does applying guarantee a place?</h3>
+          <p>No. Every application is reviewed. Participation is subject to professional verification and approval.</p></div>
+        <div><h3>Do I need technical or AI experience?</h3>
+          <p>No advanced technical background is required. The focus is on practical applications of AI in HR work.</p></div>
+        <div><h3>What will I learn?</h3>
+          <p>The three days cover AI-powered recruitment, HR automation and intelligent operations, and people
+            analytics and strategic HR.</p></div>
+        <div><h3>How will approved applicants receive details?</h3>
+          <p>Approved applicants will receive confirmation and instructions for joining the Brixgate AI learning
+            community and accessing the sessions.</p></div>
       </div>
     </div>
   </section>
@@ -546,24 +644,33 @@
   <!-- ====== CLOSING ====== -->
   <section class="hr-end">
     <div class="hr-wrap">
-      <h2 class="hr-h2">Make AI work for the people side of the business</h2>
-      <p class="hr-p">
-        Three days, free, for people who do HR for a living. The group is where it all happens.
-      </p>
+      <div class="hr-kicker">Applications are open</div>
+      <h2>Make AI work for the people behind your organisation.</h2>
+      <p>Apply for Brixgate&rsquo;s free three-day AI in Human Resources practical masterclass. Exclusive to HR
+        professionals. Verification and approval required.</p>
       <div class="hr-actions">
-        <a class="hr-btn" data-group href="https://chat.whatsapp.com/CMDsYKEaErP18CcbS1u5Hi?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
-          Join the group
+        <a class="hr-btn" href="#apply">Apply for a place
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="18" y2="12"/><polyline points="12 6 18 12 12 18"/>
           </svg>
         </a>
-        <a class="hr-btn hr-btn-ghost" href="#apply">Apply for a place</a>
       </div>
+      <p class="hr-disclaimer">AI in Human Resources &middot; A Brixgate practical masterclass.
+        Admission is subject to professional verification and approval.</p>
     </div>
   </section>
 
 </main>
+
+<div class="hr-bar" id="hr-bar">
+  <a class="hr-btn" href="#apply">Apply for a place
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="5" y1="12" x2="18" y2="12"/><polyline points="12 6 18 12 12 18"/>
+    </svg>
+  </a>
+</div>
 
 <footer class="footer">
   <div class="container">
@@ -630,7 +737,6 @@
     </div>
   </div>
 </footer>
-
 <script src="/script.js"></script>
 <script src="/nav-programmes.js"></script>
 <script src="/access-fee.js"></script>
@@ -638,30 +744,25 @@
 /* ============================================================
    AI IN HUMAN RESOURCES — the application
 
-   This programme is free, so it does not touch the payment path.
-   POST /waitlist WITHOUT access_fee is the free registration: the
-   same endpoint the paid pages use, minus the one flag that sends
-   someone to checkout. access-fee.js is loaded for the API base and
-   the two normalisations the API is fussy about (one name field,
-   E.164 phone) — not for anything to do with money.
+   The form is in the HTML, not built here: the team's template is the
+   source of truth for what it asks, and markup that only exists
+   inside a string is markup nobody can proofread. This file does
+   three things to it — validate, submit, and swap the card for a
+   state when there is nothing to submit to or nothing left to do.
 
-   PROGRAM_ID is what ties an application to this programme. Until
-   the programme exists in the backend there is nothing to tie it to,
-   and a signup that lands in the general waitlist is indistinguishable
-   from every other one — so the form holds rather than quietly
-   collecting leads nobody can find. The group button still works, and
-   the group is where this masterclass runs anyway.
+   Free programme, so none of this touches the payment path. POST
+   /waitlist WITHOUT access_fee is the free registration: the same
+   endpoint the paid pages use, minus the one flag that sends someone
+   to checkout. access-fee.js is here for the API base and the name
+   normalisation, not for anything to do with money.
    ============================================================ */
 (function () {
   'use strict';
 
-  /* Set these once the programme exists. Same shape as the page keys
-     on /aimasterclass: per environment, because the ids differ and
-     hard-coding one leaves the other environment broken. */
   var PROGRAM_IDS = {
-    /* The programme exists on prod only. Pointing dev at any other id
+    /* The programme exists on prod only. Pointing dev at another id
        would file dev applications against the wrong programme, so dev
-       stays null and the card holds there — which is also a standing
+       stays null and the card holds there — which doubles as a
        reminder that this form cannot be exercised on dev until the
        programme is created there too. */
     dev:  null,
@@ -675,25 +776,10 @@
 
   var GROUP = 'https://chat.whatsapp.com/CMDsYKEaErP18CcbS1u5Hi?s=cl&p=a&iam=2';
 
-  var AF  = window.BxAccessFee;
-  var box = document.getElementById('hr-box');
-  if (!box) return;
-
-  var FUNCTIONS = [
-    'Human Resources / HR Management',
-    'Talent Acquisition / Recruitment',
-    'People Operations',
-    'Learning & Development',
-    'Employee Experience / Engagement',
-    'HR Business Partner',
-    'Other HR function'
-  ];
-
-  var CC = [
-    ['+234', '🇳🇬'], ['+1', '🇺🇸'],
-    ['+44', '🇬🇧'], ['+254', '🇰🇪'],
-    ['+233', '🇬🇭'], ['+27', '🇿🇦']
-  ];
+  var AF   = window.BxAccessFee;
+  var box  = document.getElementById('hr-box');
+  var form = document.getElementById('hr-form');
+  if (!box || !form) return;
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
@@ -706,96 +792,33 @@
     'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<line x1="5" y1="12" x2="18" y2="12"/><polyline points="12 6 18 12 12 18"/></svg>';
 
-  function state(title, body, withGroup) {
+  function state(title, body) {
     box.innerHTML =
-      '<div class="hr-state"><h2>' + esc(title) + '</h2>' +
-      (body ? '<p>' + body + '</p>' : '') +
-      (withGroup
-        ? '<a class="hr-btn" href="' + esc(GROUP) + '" target="_blank" rel="noopener">Join the group' + ARROW + '</a>'
-        : '') +
-      '</div>';
+      '<div class="hr-state"><h3>' + esc(title) + '</h3><p>' + body + '</p>' +
+      '<a class="hr-btn" href="' + esc(GROUP) + '" target="_blank" rel="noopener">' +
+      'Join the community' + ARROW + '</a></div>';
   }
-
-  /* ---------- no programme yet ---------- */
 
   if (!PROGRAM_ID) {
     state('Applications open shortly',
-      'The masterclass runs in the WhatsApp group, and the dates are announced there first. ' +
-      'Join now and you will have them before they are anywhere else.',
-      true);
+      'We are finishing the setup for this masterclass. In the meantime the Brixgate AI learning ' +
+      'community is where the sessions run and where dates are announced first.');
     return;
   }
 
-  /* ---------- the form ---------- */
-
-  render();
-
-  function render() {
-    box.innerHTML =
-      '<form id="hr-form" novalidate>' +
-        '<div class="hr-for">You are applying for</div>' +
-        '<div class="hr-prog">AI in Human Resources</div>' +
-
-        '<div class="hr-free">Free</div>' +
-        '<div class="hr-free-sub">Three days &middot; live &middot; places are reviewed</div>' +
-
-        '<div class="hr-row2">' +
-          '<div><label for="hr-first">First name</label>' +
-            '<input id="hr-first" type="text" autocomplete="given-name" placeholder="Adunola" required></div>' +
-          '<div><label for="hr-last">Last name</label>' +
-            '<input id="hr-last" type="text" autocomplete="family-name" placeholder="Okafor" required></div>' +
-        '</div>' +
-        '<div class="hr-err" data-for="name"></div>' +
-
-        '<label for="hr-email">Work email address</label>' +
-        '<input id="hr-email" type="email" autocomplete="email" placeholder="adunola.okafor@organisation.com" required>' +
-        '<p class="hr-hint">Please use your organisation&rsquo;s email. It is how we check the role you work in.</p>' +
-        '<div class="hr-err" data-for="email"></div>' +
-
-        '<label for="hr-phone">WhatsApp number</label>' +
-        '<div class="hr-phone">' +
-          '<select id="hr-cc" autocomplete="tel-country-code" aria-label="Country code">' +
-            CC.map(function (c) {
-              return '<option value="' + esc(c[0]) + '"' + (c[0] === '+234' ? ' selected' : '') + '>' +
-                       esc(c[1]) + ' ' + esc(c[0]) + '</option>';
-            }).join('') +
-          '</select>' +
-          '<input id="hr-phone" type="tel" autocomplete="tel-national" placeholder="801 234 5678" required>' +
-        '</div>' +
-        '<div class="hr-err" data-for="full_phone_number"></div>' +
-
-        '<label for="hr-function">Your HR function</label>' +
-        '<select id="hr-function" required>' +
-          '<option value="">Select your function</option>' +
-          FUNCTIONS.map(function (f) { return '<option value="' + esc(f) + '">' + esc(f) + '</option>'; }).join('') +
-        '</select>' +
-        '<div class="hr-err" data-for="current_role"></div>' +
-
-        '<label class="hr-agree"><input type="checkbox" id="hr-agree">' +
-          '<span>The details above are accurate, and I understand applications are reviewed ' +
-          'before a place is confirmed.</span></label>' +
-        '<div class="hr-err" data-for="agreed"></div>' +
-
-        '<button class="hr-submit" id="hr-go" type="submit">Submit application</button>' +
-        '<div class="hr-msg" id="hr-msg"></div>' +
-      '</form>';
-
-    document.getElementById('hr-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      submit();
-    });
-  }
+  /* ---------- validation ---------- */
 
   function clearErrors() {
-    [].forEach.call(document.querySelectorAll('.hr-err'), function (e) { e.classList.remove('on'); e.textContent = ''; });
-    [].forEach.call(document.querySelectorAll('.is-bad'), function (e) { e.classList.remove('is-bad'); });
+    [].forEach.call(box.querySelectorAll('.hr-err'), function (e) { e.classList.remove('on'); e.textContent = ''; });
+    [].forEach.call(box.querySelectorAll('.is-bad'), function (e) { e.classList.remove('is-bad'); });
     var m = document.getElementById('hr-msg'); if (m) m.classList.remove('on');
   }
 
   function fail(field, message, el) {
-    var slot = document.querySelector('.hr-err[data-for="' + field + '"]');
+    var slot = box.querySelector('.hr-err[data-for="' + field + '"]');
     if (slot) { slot.textContent = message; slot.classList.add('on'); }
     if (el) { el.classList.add('is-bad'); el.focus(); }
+    return false;
   }
 
   function say(text, kind) {
@@ -805,46 +828,62 @@
     m.innerHTML = text;
   }
 
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    submit();
+  });
+
   function submit() {
     clearErrors();
 
-    var first = document.getElementById('hr-first');
-    var last  = document.getElementById('hr-last');
+    var name  = document.getElementById('hr-name');
     var email = document.getElementById('hr-email');
-    var cc    = document.getElementById('hr-cc');
-    var phone = document.getElementById('hr-phone');
+    var title = document.getElementById('hr-title');
+    var org   = document.getElementById('hr-org');
     var fn    = document.getElementById('hr-function');
+    var exp   = document.getElementById('hr-exp');
+    var li    = document.getElementById('hr-linkedin');
     var agree = document.getElementById('hr-agree');
 
-    var name = AF.fullName(first.value, last.value);
-    if (!first.value.trim() || !last.value.trim()) return fail('name', 'Please give your first and last name.', first);
+    var full = String(name.value).replace(/\s+/g, ' ').trim();
+    if (!full) return fail('name', 'Please give your full name.', name);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) return fail('email', 'Please check this email address.', email);
-    if (!phone.value.replace(/\D/g, '')) return fail('full_phone_number', 'Please give a WhatsApp number.', phone);
-    if (!fn.value) return fail('current_role', 'Please choose the function you work in.', fn);
+    if (!title.value.trim()) return fail('job_title', 'Please give your current job title.', title);
+    if (!org.value.trim())   return fail('organisation', 'Please give your organisation.', org);
+    if (!fn.value)  return fail('current_role', 'Please choose your HR function.', fn);
+    if (!exp.value) return fail('years_of_experience', 'Please choose your years of experience.', exp);
     if (!agree.checked) return fail('agreed', 'Please confirm this before applying.', null);
 
     var btn = document.getElementById('hr-go');
     btn.disabled = true;
     btn.textContent = 'Sending\u2026';
 
-    /* No access_fee: that single flag is the difference between this
-       and a paid registration, and sending it here would push someone
-       towards a checkout for a programme that costs nothing. */
+    /* name, email, program_id and current_role are the fields this
+       endpoint is known to keep. The four below it are the ones the
+       template asks for and the backend has nowhere to put yet: they
+       are sent under the names those columns would most likely take,
+       so they start landing the day they exist, and are ignored
+       without error until then. */
+    var body = {
+      name: full,
+      email: email.value.trim(),
+      program_id: PROGRAM_ID,
+      current_role: fn.value,
+      job_title: title.value.trim(),
+      organisation: org.value.trim(),
+      years_of_experience: exp.value
+    };
+    if (li.value.trim()) body.linkedin_url = li.value.trim();
+
     fetch(AF.API + '/waitlist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({
-        name: name,
-        email: email.value.trim(),
-        program_id: PROGRAM_ID,
-        current_role: fn.value,
-        full_phone_number: AF.e164(cc.value, phone.value)
-      })
+      body: JSON.stringify(body)
     })
       .then(function (r) {
         return r.json().catch(function () { return {}; })
-          .then(function (body) { return { ok: r.ok, status: r.status, body: body }; });
+          .then(function (b) { return { ok: r.ok, status: r.status, body: b }; });
       })
       .then(function (r) {
         if (r.ok) {
@@ -852,22 +891,20 @@
             window.bxTrack('hr_masterclass_apply', { programme: 'ai-in-hr' }, 'Lead');
           }
           return state('Application received',
-            'We will review it and send the joining details to ' + esc(email.value.trim()) + '. ' +
-            'The sessions themselves run in the group, so join it now.',
-            true);
+            'We will review it and send next steps to ' + esc(email.value.trim()) +
+            '. Approved applicants join the Brixgate AI learning community, where the sessions run.');
         }
 
         btn.disabled = false;
-        btn.textContent = 'Submit application';
+        btn.innerHTML = 'Submit application <span aria-hidden="true">&rarr;</span>';
 
-        /* The API answers 422 with errors keyed by field, so each one
-           is put back against the box it came from rather than summed
-           up in a single line above the form. */
+        /* 422 comes back keyed by field, so each message goes under the
+           box it belongs to rather than being summed up in one line. */
         var errs = (r.body && r.body.errors) || null;
         if (r.status === 422 && errs) {
           var shown = false;
           Object.keys(errs).forEach(function (k) {
-            var slot = document.querySelector('.hr-err[data-for="' + k + '"]');
+            var slot = box.querySelector('.hr-err[data-for="' + k + '"]');
             if (slot) { slot.textContent = [].concat(errs[k])[0]; slot.classList.add('on'); shown = true; }
           });
           if (shown) return;
@@ -876,10 +913,24 @@
       })
       .catch(function () {
         btn.disabled = false;
-        btn.textContent = 'Submit application';
+        btn.innerHTML = 'Submit application <span aria-hidden="true">&rarr;</span>';
         say('We could not reach our server. Please check your connection and try again.', 'err');
       });
   }
+}());
+</script>
+
+<script>
+/* The bar steps aside once the apply section is in view. Without
+   IntersectionObserver it simply stays, which is the template's own
+   behaviour. */
+(function () {
+  var bar = document.getElementById('hr-bar');
+  var apply = document.getElementById('apply');
+  if (!bar || !apply || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    bar.classList.toggle('is-down', entries[0].isIntersecting);
+  }, { rootMargin: '0px 0px -40% 0px' }).observe(apply);
 }());
 </script>
 
