@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI in Human Resources | Brixgate</title>
-  <meta name="description" content="A free three-day practical masterclass on using AI across recruitment, HR operations and people analytics. Open to working HR professionals." />
+  <meta name="description" content="A free three-day practical masterclass in January on using AI across recruitment, HR operations and people analytics. Open to working HR professionals." />
   <link rel="canonical" href="https://brixgate.com/ai-in-hr/" />
   <link rel="icon" type="image/png" href="/assets/faviii.png" />
   <link rel="stylesheet" href="/styles.css" />
@@ -213,6 +213,9 @@
 .hr-phone { display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:start; }
 .hr-phone select { padding-left:12px; padding-right:30px; background-position:right 10px center; }
 .hr-hint { margin-top:6px; font-size:.76rem; color:var(--hr-muted); line-height:1.55; }
+/* The same hint inside a recap row is a <span>, which is inline: without
+   this it runs on from the end of the line above it. */
+.hr-recap .hr-hint { display:block; }
 
 .hr-err { display:none; color:#FF8FA3; font-size:.76rem; font-weight:600; margin-top:5px; }
 .hr-err.on { display:block; }
@@ -307,7 +310,7 @@
       <dl class="hr-facts">
         <!-- DATES: set in two places on this page, here and in the recap
              beside the form, plus the card in community-sessions.json. -->
-        <div class="hr-fact"><dt>Dates</dt><dd data-dates>Announced in the group</dd></div>
+        <div class="hr-fact"><dt>Dates</dt><dd data-dates>January</dd></div>
         <div class="hr-fact"><dt>Length</dt><dd>Three days</dd></div>
         <div class="hr-fact"><dt>Format</dt><dd>Live</dd></div>
         <div class="hr-fact"><dt>Cost</dt><dd>Free</dd></div>
@@ -478,7 +481,7 @@
         <dl class="hr-recap">
           <div>
             <dt>When</dt>
-            <dd data-dates>Announced in the group &middot; three days &middot; live</dd>
+            <dd data-dates>January &middot; three days &middot; live<span class="hr-hint">The exact dates are announced in the group.</span></dd>
           </div>
           <div>
             <dt>What's covered</dt>
@@ -656,8 +659,13 @@
      on /aimasterclass: per environment, because the ids differ and
      hard-coding one leaves the other environment broken. */
   var PROGRAM_IDS = {
-    dev:  null,   /* ← programme id on dev.api.brixgate.com */
-    prod: null    /* ← programme id on api.brixgate.com */
+    /* The programme exists on prod only. Pointing dev at any other id
+       would file dev applications against the wrong programme, so dev
+       stays null and the card holds there — which is also a standing
+       reminder that this form cannot be exercised on dev until the
+       programme is created there too. */
+    dev:  null,
+    prod: 38      /* AI in Human Resources · PUBLISHED · 0.00 */
   };
 
   var onDev = /(^|\.)dev\./.test(location.hostname) ||
